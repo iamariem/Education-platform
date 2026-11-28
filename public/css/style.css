@@ -10871,3 +10871,156 @@ html[dir="rtl"] .about-content {
 .student-courses-page .sc-load-more-btn[hidden] {
   display: none;
 }
+
+/* ==========================================
+   RAG CHAT HISTORY SIDEBAR
+========================================== */
+
+.rag-history-page .rag-history-sidebar {
+    background: #1F2D3D;
+    color: white;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+}
+
+.rag-history-page .rag-history-back,
+.rag-history-page .rag-history-new,
+.rag-history-page .rag-history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    border-radius: 10px;
+    padding: 12px;
+    transition: background 0.2s ease;
+}
+
+.rag-history-page .rag-history-back:hover,
+.rag-history-page .rag-history-item:hover,
+.rag-history-page .rag-history-item.active {
+    background: #35495B;
+}
+
+.rag-history-page .rag-history-new {
+    background: #F0787B;
+    border: 0;
+    cursor: pointer;
+    justify-content: center;
+    width: 100%;
+    color: #1F2D3D;
+    font-weight: 600;
+}
+
+.rag-history-page .rag-history-new:hover {
+    background: #E96C70;
+}
+
+.rag-history-page .rag-history-sidebar h2 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #B5C1CE;
+    margin: 8px 12px 0;
+}
+
+.rag-history-page #ragHistoryList {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.rag-history-page .rag-history-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.rag-history-page .rag-history-sidebar svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.rag-history-page .rag-history-item.active svg {
+    color: #62C4B5;
+}
+
+.rag-history-page .rag-history-sidebar :focus-visible {
+    outline: 2px solid #62C4B5;
+    outline-offset: 2px;
+}
+
+.rag-history-page #sdBackdrop[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   RAG COURSE SIDEBAR SWITCHING
+========================================== */
+
+.rag-history-page #ragHistorySidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--rag-sidebar-width, 260px);
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.rag-history-page #ragHistorySidebar[hidden] {
+    display: none !important;
+}
+
+.rag-history-page.rag-chat-open #sdSidebar {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.rag-history-page .rag-history-back {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.rag-history-page #ragHistoryCourseName {
+    color: #62C4B5;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 12px;
+    margin: 8px 0 0;
+}
+
+.rag-history-page .rag-history-empty {
+    color: #B5C1CE;
+    font-size: 12px;
+    line-height: 1.8;
+    padding: 12px;
+}
+
+@media (max-width: 768px) {
+
+    .rag-history-page #ragHistorySidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .rag-history-page.rag-chat-open
+    #sdSidebar.open ~ #ragHistorySidebar,
+    .rag-history-page.rag-chat-open
+    #ragHistorySidebar.open {
+        transform: translateX(0);
+    }
+
+}

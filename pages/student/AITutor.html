@@ -19,11 +19,41 @@
 
 </head>
 
-<body class="student-dashboard">
+<body class="student-dashboard rag-history-page">
 
     <div class="sd-app">
 
-        <div data-layout="sidebar" data-layout-variant="student-ai"></div>
+        <!-- ORIGINAL STUDENT SIDEBAR -->
+
+        <div data-layout="sidebar" data-layout-variant="student-ai">
+        </div>
+
+        <!-- COURSE CHAT HISTORY SIDEBAR -->
+
+        <aside class="rag-history-sidebar" id="ragHistorySidebar" hidden>
+
+            <button class="rag-history-back" id="ragHistoryBack" type="button">
+
+                <i data-lucide="arrow-left"></i>
+                <span>Back to Courses</span>
+
+            </button>
+
+            <button class="rag-history-new" id="ragNewChatBtn" type="button">
+
+                <i data-lucide="plus"></i>
+                <span>New Chat</span>
+
+            </button>
+
+            <p id="ragHistoryCourseName"></p>
+
+            <h2>Recent Chats</h2>
+
+            <nav id="ragHistoryList" aria-label="Recent chats">
+            </nav>
+
+        </aside>
 
         <!-- =========================
              PAGE
@@ -249,13 +279,6 @@
                                 <p id="ragChatCourseId"></p>
 
                             </div>
-
-                            <button class="rag-new-chat-btn" id="ragNewChatBtn" type="button" aria-label="New chat">
-
-                                <i data-lucide="plus"></i>
-                                <span>New Chat</span>
-
-                            </button>
 
                         </header>
 

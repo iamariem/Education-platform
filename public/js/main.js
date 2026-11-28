@@ -2737,6 +2737,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
       sidebar?.classList.toggle("open", open);
 
+      if (
+        document.body.classList.contains("rag-history-page")
+      ) {
+
+        $("#ragHistorySidebar")?.classList.toggle(
+          "open",
+          open &&
+          document.body.classList.contains("rag-chat-open")
+        );
+
+      }
+
       backdrop?.classList.toggle("open", open);
 
       if (backdrop) {
@@ -3253,8 +3265,328 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* SEPARATE CHAT FOR EACH COURSE */
 
-      const conversations = new Map();
+      const historyList = $("#ragHistoryList");
 
+      const historySidebar = $("#ragHistorySidebar");
+
+      const historyBack = $("#ragHistoryBack");
+
+      const historyCourseName =
+        $("#ragHistoryCourseName");
+
+
+      function switchRagSidebar(isChatOpen) {
+
+        document.body.classList.toggle(
+          "rag-chat-open",
+          isChatOpen
+        );
+
+        historySidebar.hidden = !isChatOpen;
+
+        historyCourseName.textContent =
+          isChatOpen && selectedCourse
+            ? selectedCourse.title
+            : "";
+
+        historySidebar.classList.remove("open");
+
+        refreshIcons();
+
+      }
+
+
+      historyBack.addEventListener("click", () => {
+
+        showCourses();
+
+      });
+
+      const storageKey = "edusaas.rag.chats.v1";
+
+      let activeChatId = null;
+
+      let chats = [];
+
+      try {
+
+        const saved = JSON.parse(
+          localStorage.getItem(storageKey) || "null"
+        );
+
+        if (Array.isArray(saved)) {
+
+          chats = saved;
+
+        } else {
+
+          throw new Error("No saved history");
+
+        }
+
+      } catch {
+
+        chats = [
+          {
+            id: "chat-001",
+            courseId: "neural-networks",
+            title: "Understanding Neural Networks",
+            messages: [
+              {
+                role: "user",
+                text: "What is a neural network?",
+                time: "10:00 AM"
+              },
+              {
+                role: "assistant",
+                text: "A neural network is a model made of connected layers that learn patterns from data.",
+                time: "10:00 AM"
+              }
+            ]
+          },
+
+          {
+            id: "chat-002",
+            courseId: "operating-systems",
+            title: "Operating Systems Basics",
+            messages: [
+              {
+                role: "user",
+                text: "What is an operating system?",
+                time: "10:15 AM"
+              },
+              {
+                role: "assistant",
+                text: "An operating system manages hardware and provides services to applications.",
+                time: "10:15 AM"
+              }
+            ]
+          },
+
+          {
+            id: "chat-003",
+            courseId: "data-structures",
+            title: "Data Structures Explained",
+            messages: [
+              {
+                role: "user",
+                text: "What is a stack?",
+                time: "10:30 AM"
+              },
+              {
+                role: "assistant",
+                text: "A stack is a last-in, first-out data structure.",
+                time: "10:30 AM"
+              }
+            ]
+          }
+        ];
+
+      }
+
+
+      /* SAVE CHAT HISTORY */
+
+      function saveChats() {
+
+        try {
+
+          localStorage.setItem(
+            storageKey,
+            JSON.stringify(chats)
+          );
+
+        } catch (error) {
+
+          console.warn(
+            "Chat history could not be saved",
+            error
+          );
+
+        }
+
+      }
+
+
+      /* UPDATE CHAT URL */
+
+      function updateChatUrl(id) {
+
+        const url = new URL(window.location.href);
+
+        if (selectedCourse) {
+
+          url.searchParams.set(
+            "courseId",
+            selectedCourse.id
+          );
+
+        } else {
+
+          url.searchParams.delete("courseId");
+
+        }
+
+        if (id) {
+
+          url.searchParams.set("chatId", id);
+
+        } else {
+
+          url.searchParams.delete("chatId");
+
+        }
+
+        if (url.href !== location.href) {
+
+          history.pushState(null, "", url);
+
+        }
+
+      }
+
+
+      /* RENDER CHAT HISTORY */
+
+      function renderHistory() {
+
+        historyList.replaceChildren();
+
+        if (!selectedCourse) return;
+
+        const courseChats = chats.filter(chat =>
+
+          chat.courseId === selectedCourse.id &&
+          chat.messages.length > 0
+
+        );
+
+        if (!courseChats.length) {
+
+          historyList.append(
+            make(
+              "p",
+              "rag-history-empty",
+              "No conversations yet. Start a chat to see it here."
+            )
+          );
+
+          return;
+
+        }
+
+        courseChats.forEach(chat => {
+
+          const course = selectedCourse;
+
+          const link = make(
+            "a",
+            "rag-history-item"
+          );
+
+          const url = new URL(location.href);
+
+          url.searchParams.set(
+            "courseId",
+            course.id
+          );
+
+          url.searchParams.set(
+            "chatId",
+            chat.id
+          );
+
+          link.href = url.href;
+
+          link.title = chat.title;
+
+          link.append(
+            makeIcon("message-square"),
+            make("span", "", chat.title)
+          );
+
+          if (chat.id === activeChatId) {
+
+            link.classList.add("active");
+
+            link.setAttribute(
+              "aria-current",
+              "page"
+            );
+
+          }
+
+          link.addEventListener("click", event => {
+
+            if (
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            ) return;
+
+            event.preventDefault();
+
+            openChat(course, chat.id);
+
+          });
+
+          historyList.append(link);
+
+        });
+
+        refreshIcons();
+
+      }
+
+
+      /* RESTORE CHAT FROM URL */
+
+      function restoreChatFromUrl() {
+
+        const params = new URLSearchParams(
+          location.search
+        );
+
+        const requestedCourseId =
+          params.get("courseId");
+
+        const requestedChatId =
+          params.get("chatId");
+
+        const chat = chats.find(item =>
+
+          item.id === requestedChatId &&
+          (
+            !requestedCourseId ||
+            item.courseId === requestedCourseId
+          )
+
+        );
+
+        const course = data.courses.find(item =>
+
+          item.id === (
+            requestedCourseId ||
+            chat?.courseId
+          )
+
+        );
+
+        if (course) {
+
+          openChat(
+            course,
+            chat?.id || null
+          );
+
+        } else {
+
+          showCourses();
+
+        }
+
+      }
 
       /* ==========================================
          RENDER ENROLLED COURSES
@@ -3411,14 +3743,34 @@ document.addEventListener("DOMContentLoaded", () => {
          OPEN CHAT
       ========================================== */
 
-      function openChat(course) {
+      function openChat(course, chatId = null) {
 
         if (!course) return;
 
-        coursesScrollPosition = window.scrollY;
+        if (!coursesView.hidden) {
+
+          coursesScrollPosition = window.scrollY;
+
+        }
 
         selectedCourse = course;
 
+        const existingChat = chats.find(chat =>
+
+          chat.id === chatId &&
+          chat.courseId === course.id
+
+        );
+
+        activeChatId = existingChat
+          ? existingChat.id
+          : null;
+
+        updateChatUrl(activeChatId);
+
+        switchRagSidebar(true);
+
+        renderHistory();
 
         /* UPDATE COURSE HEADER */
 
@@ -3537,6 +3889,14 @@ document.addEventListener("DOMContentLoaded", () => {
         /* RESET CURRENT COURSE */
 
         selectedCourse = null;
+
+        activeChatId = null;
+
+        updateChatUrl(null);
+
+        switchRagSidebar(false);
+
+        renderHistory();
 
         messageInput.value = "";
 
@@ -3927,20 +4287,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       function getConversation() {
 
-        if (!selectedCourse) return [];
-
-        if (!conversations.has(selectedCourse.id)) {
-
-          conversations.set(
-            selectedCourse.id,
-            []
-          );
-
-        }
-
-        return conversations.get(
-          selectedCourse.id
-        );
+        return chats.find(
+          chat => chat.id === activeChatId
+        )?.messages || [];
 
       }
 
@@ -4050,6 +4399,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!selectedCourse) return;
 
+        /* CREATE CHAT ON FIRST MESSAGE */
+
+        if (!activeChatId) {
+
+          if (role !== "user") return;
+
+          activeChatId = "chat-" + (
+            globalThis.crypto?.randomUUID?.() ||
+            Date.now() + "-" +
+            Math.random().toString(36).slice(2)
+          );
+
+          chats.unshift({
+
+            id: activeChatId,
+
+            courseId: selectedCourse.id,
+
+            title:
+              text.trim().slice(0, 55) ||
+              "Image question",
+
+            messages: []
+
+          });
+
+          updateChatUrl(activeChatId);
+
+        }
+
         const message = {
 
           role,
@@ -4071,7 +4450,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
         /* SAVE IN CURRENT COURSE CHAT */
 
-        getConversation().push(message);
+        const conversation = getConversation();
+
+        const chat = chats.find(
+          item => item.id === activeChatId
+        );
+
+        if (
+          chat &&
+          role === "user" &&
+          !conversation.length
+        ) {
+
+          chat.title =
+            text.trim().slice(0, 55) ||
+            "Image question";
+
+        }
+
+        conversation.push(message);
+
+        saveChats();
+
+        renderHistory();
 
 
         /* HIDE WELCOME SCREEN */
@@ -4230,56 +4631,15 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
 
-      /* ==========================================
-         NEW CHAT
-      ========================================== */
+      newChatBtn.addEventListener("click", () => {
 
-      newChatBtn.addEventListener(
-        "click",
-        () => {
+        if (!selectedCourse) return;
 
-          if (!selectedCourse) return;
+        openChat(selectedCourse);
 
-          const conversation = getConversation();
+        messageInput.focus();
 
-          if (conversation.length > 0) {
-
-            const confirmed = window.confirm(
-              "Start a new conversation?"
-            );
-
-            if (!confirmed) return;
-
-          }
-
-
-          /* CLEAR CURRENT COURSE CONVERSATION */
-
-          conversations.set(
-            selectedCourse.id,
-            []
-          );
-
-
-          /* RESET CHAT */
-
-          messageInput.value = "";
-
-          clearImage();
-
-          clearError();
-
-          resizeTextarea();
-
-          renderConversation();
-
-          updateSendButton();
-
-          messageInput.focus();
-
-        }
-      );
-
+      });
 
       /* ==========================================
          INITIAL RAG STATE
@@ -4287,11 +4647,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       renderRagCourses();
 
-      showCourses();
+      renderHistory();
+
+      restoreChatFromUrl();
+
+      window.addEventListener(
+        "popstate",
+        restoreChatFromUrl
+      );
 
       updateSendButton();
-
-      refreshIcons();
 
     }
 
