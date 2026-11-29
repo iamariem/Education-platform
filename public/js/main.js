@@ -2210,11 +2210,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    /* SHARE ENROLLED COURSES */
+
+    window.eduStudentCourses = data.courses;
+
+    sessionStorage.setItem(
+      "edusaas.course-details.courses",
+      JSON.stringify(data.courses)
+    );
+
+    document.dispatchEvent(
+      new CustomEvent("edu-student-courses-ready")
+    );
+
     /* MY COURSES PAGINATION */
 
     const scPageSize = 6;
 
     let scVisibleCount = scPageSize;
+
+    const homePageSize = 6;
+
+    let homeExpanded = false;
+
+    $("#homeLoadMore")?.addEventListener("click", () => {
+
+      homeExpanded = !homeExpanded;
+
+      renderCourses(
+        $("#sdSearchInput")?.value || ""
+      );
+
+    });
 
     /* ENROLLED COURSES */
 
@@ -2264,9 +2291,52 @@ document.addEventListener("DOMContentLoaded", () => {
           "student-courses-page"
         );
 
+      const isHomePage = Boolean(
+        document.getElementById("homeLoadMore")
+      );
+
       const visibleCourses = isMyCoursesPage
+
         ? filteredCourses.slice(0, scVisibleCount)
-        : filteredCourses;
+
+        : isHomePage && !homeExpanded
+
+          ? filteredCourses.slice(0, homePageSize)
+
+          : filteredCourses;
+
+
+      /* HOME SHOW MORE / SHOW LESS */
+
+      const homeWrapper =
+        document.getElementById("homeLoadMoreWrapper");
+
+      const homeButton =
+        document.getElementById("homeLoadMore");
+
+      const homeCount =
+        document.getElementById("homeShowingCount");
+
+      if (homeWrapper && homeButton && homeCount) {
+
+        homeWrapper.hidden =
+          filteredCourses.length <= homePageSize;
+
+        homeButton.innerHTML = homeExpanded
+
+          ? `Show Less <i data-lucide="chevron-up"></i>`
+
+          : `Show More <i data-lucide="chevron-down"></i>`;
+
+        homeButton.setAttribute(
+          "aria-expanded",
+          String(homeExpanded)
+        );
+
+        homeCount.textContent =
+          `Showing ${visibleCourses.length} of ${filteredCourses.length} courses`;
+
+      }
 
       visibleCourses.forEach(course => {
 
@@ -2296,17 +2366,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const button = make(
           "a",
           "sd-course-continue-btn",
-          "Continue Learning"
+          course.progress >= 100
+            ? "Review Course"
+            : course.progress > 0
+              ? "Continue Learning"
+              : "Start Learning"
         );
 
-        // Demo link until lesson pages are created
-
-        button.href = "#";
-
-        button.addEventListener("click", (event) => {
-          event.preventDefault();
-          window.alert("Course details are coming soon.");
-        });
+        button.href =
+          "CourseDetails.html?courseId=" +
+          encodeURIComponent(course.id);
 
         button.append(makeIcon("arrow-right"));
 
@@ -2451,10 +2520,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.href = "#";
 
-      button.addEventListener("click", (event) => {
-        event.preventDefault();
-        window.alert("Course details are coming soon.");
-      });
+      button.href =
+        "CourseDetails.html?courseId=" +
+        encodeURIComponent(course.id);
 
       button.append(makeIcon("arrow-right"));
 
@@ -10875,5 +10943,912 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", renderCourses);
 
   renderCourses();
+
+});
+
+
+
+/* ==========================================
+   STUDENT COURSE DETAILS
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  if (!document.body.classList.contains(
+    "course-details-page"
+  )) return;
+
+  const $ = id => document.getElementById(id);
+
+  const courseId = new URLSearchParams(
+    window.location.search
+  ).get("courseId");
+
+  let course = null;
+  let partitions = [];
+  let currentVideo = null;
+  let selectedMaterial = null;
+  let selectedPartition = null;
+
+  const completedMaterials = new Set();
+
+  const player = $("cdVideoPlayer");
+  const dialog = $("cdAiDialog");
+
+  function refreshIcons() {
+    window.lucide?.createIcons();
+  }
+
+  function make(tag, className = "", text = "") {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+    element.textContent = text;
+
+    return element;
+
+  }
+
+  function icon(name) {
+
+    const element = document.createElement("i");
+
+    element.setAttribute("data-lucide", name);
+
+    return element;
+
+  }
+
+  function button(className, iconName, text = "") {
+
+    const element = make(
+      "button",
+      className
+    );
+
+    element.type = "button";
+
+    element.append(icon(iconName));
+
+    if (text) {
+      element.append(
+        document.createTextNode(text)
+      );
+    }
+
+    return element;
+
+  }
+
+  /* ==========================================
+     DEMO COURSE MATERIALS
+  ========================================== */
+
+
+  function getCoursePartitions(course) {
+
+    if (
+      Array.isArray(course.partitions) &&
+      course.partitions.length > 0
+    ) {
+      return course.partitions;
+    }
+
+    const demoVideos = [
+
+      "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+
+      "https://media.w3.org/2010/05/bunny/trailer.mp4",
+
+      "https://media.w3.org/2010/05/sintel/trailer.mp4"
+
+    ];
+
+    const demoPdf =
+      "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf";
+
+    const topics = [
+      "Introduction",
+      "Core Concepts",
+      "Advanced Topics"
+    ];
+
+    return topics.map((topic, index) => {
+
+      const number = index + 1;
+
+      return {
+
+        id: `part-${number}`,
+
+        title: `Part ${number} — ${topic}`,
+
+        materials: [
+
+          {
+
+            id: `video-${number}`,
+
+            type: "video",
+
+            title: `${topic} — Video Lecture`,
+
+            description:
+              `Demo video for ${course.title}`,
+
+            url: demoVideos[index]
+
+          },
+
+          {
+
+            id: `pdf-${number}`,
+
+            type: "pdf",
+
+            title:
+              `Lecture ${number} — ${topic}.pdf`,
+
+            description: "Demo PDF Document",
+
+            url: demoPdf
+
+          }
+
+        ]
+
+      };
+
+    });
+
+  }
+
+
+  /* ==========================================
+     COURSE INFORMATION
+  ========================================== */
+
+  function initialize() {
+
+    const courses = window.eduStudentCourses ||
+      JSON.parse(
+        sessionStorage.getItem(
+          "edusaas.course-details.courses"
+        ) || "[]"
+      );
+
+    course = courses.find(
+      item => String(item.id) === String(courseId)
+    ) || null;
+
+    if (!course) {
+
+      $("cdCourseTitle").textContent =
+        "Course not found";
+
+      $("cdCourseDescription").textContent =
+        "Please select a course from My Courses.";
+
+      $("cdContentEmpty").hidden = false;
+
+      refreshIcons();
+
+      return;
+
+    }
+
+    partitions = getCoursePartitions(course);
+
+    document.title =
+      `${course.title} | EduSaaS`;
+
+    $("cdCourseTitle").textContent =
+      course.title;
+
+    $("cdCourseDescription").textContent =
+      course.description;
+
+    $("cdInstructor").textContent =
+      course.instructor || "Course Instructor";
+
+    $("cdPartCount").textContent =
+      `${partitions.length} Parts`;
+
+    const total = getAllMaterials().length;
+
+    $("cdMaterialCount").textContent =
+      `${total} Materials`;
+
+    $("cdContentCount").textContent =
+      `${total} Materials`;
+
+    loadProgress();
+
+    renderPartitions();
+
+    updateProgress();
+
+    refreshIcons();
+
+  }
+
+  function getAllMaterials() {
+
+    return partitions.flatMap(
+      part => part.materials
+    );
+
+  }
+
+  /* ==========================================
+     COURSE PROGRESS
+  ========================================== */
+
+  function getProgressKey() {
+
+    return "edusaas.course-material-progress." +
+      courseId;
+
+  }
+
+  function loadProgress() {
+
+    try {
+
+      const saved = JSON.parse(
+        localStorage.getItem(
+          getProgressKey()
+        ) || "[]"
+      );
+
+      const validIds = new Set(
+        getAllMaterials().map(item => item.id)
+      );
+
+      if (Array.isArray(saved)) {
+
+        saved.forEach(id => {
+
+          if (validIds.has(id)) {
+            completedMaterials.add(id);
+          }
+
+        });
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "Unable to load course progress:",
+        error
+      );
+
+    }
+
+  }
+
+  function updateProgress() {
+
+    const total = getAllMaterials().length;
+
+    const completed =
+      completedMaterials.size;
+
+    const percent = total
+      ? Math.round(completed / total * 100)
+      : 0;
+
+    $("cdProgressText").textContent =
+      `${completed} of ${total} materials completed`;
+
+    $("cdProgressPercent").textContent =
+      `${percent}%`;
+
+    $("cdProgressFill").style.width =
+      `${percent}%`;
+
+    $("cdProgressTrack").setAttribute(
+      "aria-valuenow",
+      String(percent)
+    );
+
+    if (currentVideo) {
+
+      const isCompleted =
+        completedMaterials.has(
+          currentVideo.id
+        );
+
+      $("cdMarkComplete").disabled =
+        isCompleted;
+
+      $("cdMarkComplete").replaceChildren(
+        icon("check-circle"),
+        document.createTextNode(
+          isCompleted
+            ? "Completed"
+            : "Mark as Complete"
+        )
+      );
+
+    }
+
+    refreshIcons();
+
+  }
+
+  function markCompleted(material) {
+
+    completedMaterials.add(material.id);
+
+    try {
+
+      localStorage.setItem(
+        getProgressKey(),
+        JSON.stringify(
+          [...completedMaterials]
+        )
+      );
+
+    } catch (error) {
+
+      console.error(error);
+
+    }
+
+    renderPartitions();
+
+    updateProgress();
+
+  }
+
+  /* ==========================================
+     VIDEO PLAYER
+  ========================================== */
+
+  function playVideo(material, part) {
+
+    currentVideo = material;
+
+    player.pause();
+
+    player.src = material.url;
+
+    player.hidden = false;
+
+    $("cdVideoPlaceholder").hidden = true;
+
+    $("cdVideoTitle").textContent =
+      material.title;
+
+    $("cdVideoDescription").textContent =
+      material.description || "";
+
+    $("cdCurrentPart").textContent =
+      part.title;
+
+    $("cdMarkComplete").disabled = false;
+
+    player.load();
+
+    player.play().catch(() => {
+
+      // Student can use the native play button.
+
+    });
+
+    renderPartitions();
+
+    updateProgress();
+
+    player.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  }
+
+  $("cdInitialPlay")?.addEventListener("click", () => {
+
+    for (const part of partitions) {
+
+      const firstVideo = part.materials.find(
+        material => material.type === "video"
+      );
+
+      if (firstVideo) {
+
+        playVideo(firstVideo, part);
+
+        return;
+
+      }
+
+    }
+
+  });
+
+  player.addEventListener("error", () => {
+
+    $("cdVideoDescription").textContent =
+      "This video is currently unavailable.";
+
+    $("cdMarkComplete").disabled = true;
+
+  });
+
+  player.addEventListener("ended", () => {
+
+    if (currentVideo) {
+      markCompleted(currentVideo);
+    }
+
+  });
+
+  $("cdMarkComplete").addEventListener(
+    "click",
+    () => {
+
+      if (currentVideo) {
+        markCompleted(currentVideo);
+      }
+
+    }
+  );
+
+  /* ==========================================
+     RENDER COURSE MATERIALS
+  ========================================== */
+
+  const expandedParts = new Set(["part-1"]);
+
+  function renderPartitions() {
+
+    const container = $("cdPartitions");
+
+    container.replaceChildren();
+
+    $("cdContentEmpty").hidden =
+      getAllMaterials().length > 0;
+
+    partitions.forEach((part, index) => {
+
+      const section = make(
+        "article",
+        "cd-partition"
+      );
+
+      const header = button(
+        "cd-partition-header",
+        "layers"
+      );
+
+      const partIcon = make(
+        "span",
+        "cd-partition-icon"
+      );
+
+      partIcon.append(icon("layers"));
+
+      const info = make(
+        "div",
+        "cd-partition-info"
+      );
+
+      const completedCount =
+        part.materials.filter(
+          item => completedMaterials.has(item.id)
+        ).length;
+
+      info.append(
+
+        make("strong", "", part.title),
+
+        make(
+          "small",
+          "",
+          `${part.materials.length} materials · ${completedCount} completed`
+        )
+
+      );
+
+      const chevron = make(
+        "span",
+        "cd-partition-chevron"
+      );
+
+      chevron.append(icon("chevron-down"));
+
+      header.replaceChildren(
+        partIcon,
+        info,
+        chevron
+      );
+
+      const body = make(
+        "div",
+        "cd-partition-body"
+      );
+
+      body.id = `cdPartitionBody-${index}`;
+
+      body.hidden =
+        !expandedParts.has(part.id);
+
+      header.setAttribute(
+        "aria-expanded",
+        String(!body.hidden)
+      );
+
+      header.setAttribute(
+        "aria-controls",
+        body.id
+      );
+
+      header.addEventListener("click", () => {
+
+        body.hidden = !body.hidden;
+
+        if (body.hidden) {
+          expandedParts.delete(part.id);
+        } else {
+          expandedParts.add(part.id);
+        }
+
+        header.setAttribute(
+          "aria-expanded",
+          String(!body.hidden)
+        );
+
+      });
+
+      part.materials.forEach(material => {
+
+        body.append(
+          createMaterialRow(material, part)
+        );
+
+      });
+
+      section.append(header, body);
+
+      container.append(section);
+
+    });
+
+    refreshIcons();
+
+  }
+
+  function createMaterialRow(material, part) {
+
+    const isVideo =
+      material.type === "video";
+
+    const isPdf =
+      material.type === "pdf";
+
+    const row = make(
+      "div",
+      "cd-material-row"
+    );
+
+    if (currentVideo?.id === material.id) {
+      row.classList.add("active");
+    }
+
+    const materialIcon = make(
+      "span",
+      "cd-material-icon " +
+      (isVideo
+        ? "cd-video-icon"
+        : "cd-pdf-icon")
+    );
+
+    materialIcon.append(
+      icon(
+        isVideo
+          ? "play-circle"
+          : "file-text"
+      )
+    );
+
+    const info = make(
+      "div",
+      "cd-material-info"
+    );
+
+    info.append(
+
+      make(
+        "strong",
+        "",
+        material.title
+      ),
+
+      make(
+        "small",
+        "",
+        isVideo
+          ? "Video Lecture"
+          : isPdf
+            ? "PDF Document"
+            : "Course Material"
+      )
+
+    );
+
+    const actions = make(
+      "div",
+      "cd-material-actions"
+    );
+
+    if (completedMaterials.has(material.id)) {
+
+      const check = make(
+        "span",
+        "cd-completed-icon"
+      );
+
+      check.append(icon("check-circle"));
+
+      actions.append(check);
+
+    }
+
+    if (isVideo) {
+
+      const play = button(
+        "cd-secondary-btn",
+        "play",
+        "Watch"
+      );
+
+      play.addEventListener("click", () => {
+
+        playVideo(material, part);
+
+      });
+
+      actions.append(play);
+
+    } else {
+
+      if (isPdf) {
+
+        const ai = button(
+          "cd-ai-btn",
+          "sparkles",
+          "Summary"
+        );
+
+        ai.addEventListener("click", () => {
+
+          openAiDialog(material, part);
+
+        });
+
+        actions.append(ai);
+
+      }
+
+      const open = make(
+        "a",
+        "cd-icon-btn"
+      );
+
+      open.href = material.url;
+
+      open.target = "_blank";
+
+      open.rel = "noopener noreferrer";
+
+      open.title = "Open material";
+
+      open.setAttribute(
+        "aria-label",
+        "Open material in new tab"
+      );
+
+      open.append(icon("external-link"));
+
+      const download = make(
+        "a",
+        "cd-icon-btn"
+      );
+
+      download.href = material.url;
+
+      download.download = material.title;
+
+      download.title = "Download material";
+
+      download.setAttribute(
+        "aria-label",
+        "Download material"
+      );
+
+      download.append(icon("download"));
+
+      actions.append(open, download);
+
+      if (!completedMaterials.has(material.id)) {
+
+        const complete = button(
+          "cd-icon-btn",
+          "check"
+        );
+
+        complete.title = "Mark as complete";
+
+        complete.setAttribute(
+          "aria-label",
+          "Mark material as complete"
+        );
+
+        complete.addEventListener("click", () => {
+
+          markCompleted(material);
+
+        });
+
+        actions.append(complete);
+
+      }
+
+    }
+
+    row.append(
+      materialIcon,
+      info,
+      actions
+    );
+
+    return row;
+
+  }
+
+  /* ==========================================
+     AI SUMMARIZATION POPUP
+  ========================================== */
+
+  function showAiState(state) {
+
+    const states = {
+
+      preferences: "cdAiPreferences",
+
+      loading: "cdAiLoading",
+
+      success: "cdAiSuccess",
+
+      error: "cdAiError"
+
+    };
+
+    Object.entries(states).forEach(
+      ([name, id]) => {
+
+        $(id).hidden = name !== state;
+
+      }
+    );
+
+    refreshIcons();
+
+  }
+
+  function openAiDialog(material, part) {
+
+    selectedMaterial = material;
+
+    selectedPartition = part;
+
+    $("cdAiFileName").textContent =
+      material.title;
+
+    $("cdAiPartName").textContent =
+      part.title;
+
+    document.querySelector(
+      'input[name="cdSummaryLength"][value="medium"]'
+    ).checked = true;
+
+    document.querySelector(
+      'input[name="cdSummaryLanguage"][value="en"]'
+    ).checked = true;
+
+    showAiState("preferences");
+
+    dialog.showModal();
+
+  }
+
+  $("cdCloseAiDialog").addEventListener(
+    "click",
+    () => dialog.close()
+  );
+
+  $("cdCancelAi").addEventListener(
+    "click",
+    () => dialog.close()
+  );
+
+  $("cdRetrySummary").addEventListener(
+    "click",
+    () => showAiState("preferences")
+  );
+
+  /* ==========================================
+     GENERATE AI SUMMARY
+  ========================================== */
+
+  $("cdGenerateSummary").addEventListener(
+    "click",
+    async () => {
+
+      if (!selectedMaterial) return;
+
+      const length = document.querySelector(
+        'input[name="cdSummaryLength"]:checked'
+      ).value;
+
+      const language = document.querySelector(
+        'input[name="cdSummaryLanguage"]:checked'
+      ).value;
+
+      const request = {
+
+        courseId: course.id,
+
+        partitionId: selectedPartition.id,
+
+        materialId: selectedMaterial.id,
+
+        length,
+
+        language
+
+      };
+
+      showAiState("loading");
+
+      console.log(
+        "AI Summary Request:",
+        request
+      );
+
+      // Temporary until the AI API is connected.
+
+      await new Promise(
+        resolve => setTimeout(resolve, 800)
+      );
+
+      if (!dialog.open) return;
+
+      $("cdAiErrorMessage").textContent =
+        "The AI summarization service is not connected yet.";
+
+      showAiState("error");
+
+    }
+  );
+
+  /* ==========================================
+     INITIALIZE PAGE
+  ========================================== */
+
+  eduLayoutReady
+    .then(() => {
+      initialize();
+    })
+    .catch(error => {
+      console.error(
+        "Unable to initialize course details:",
+        error
+      );
+    });
 
 });

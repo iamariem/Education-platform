@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Details | EduSaaS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../styles/tokens.css">
+
+    <link rel="stylesheet" href="../../public/css/components.css">
+
+    <link rel="stylesheet" href="../../public/css/style.css">
+
+    <link rel="stylesheet" href="../../public/css/responsive.css">
+
+</head>
+
+<body class="student-dashboard course-details-page">
+
+    <div class="sd-app">
+
+        <div data-layout="sidebar" data-layout-variant="student-course-details">
+        </div>
+
+        <div class="sd-page">
+
+            <div data-layout="navbar" data-layout-variant="student-dashboard">
+            </div>
+
+            <main class="sd-main">
+
+                <!-- BACK TO COURSES -->
+
+                <a class="cd-back-link" href="Student-courses.html">
+
+                    <i data-lucide="arrow-left"></i>
+
+                    Back to My Courses
+
+                </a>
+
+                <!-- COURSE HEADER -->
+
+                <section class="cd-hero">
+
+                    <div class="cd-hero-content">
+
+                        <p class="sd-eyebrow">
+                            YOUR LEARNING SPACE
+                        </p>
+
+                        <h1 id="cdCourseTitle">
+                            Course Details
+                        </h1>
+
+                        <p id="cdCourseDescription">
+                            Explore your course materials
+                            and continue learning.
+                        </p>
+
+                        <div class="cd-course-meta">
+
+                            <span>
+                                <i data-lucide="user-round"></i>
+                                <span id="cdInstructor">
+                                    Instructor
+                                </span>
+                            </span>
+
+                            <span>
+                                <i data-lucide="layers"></i>
+                                <span id="cdPartCount">
+                                    0 Parts
+                                </span>
+                            </span>
+
+                            <span>
+                                <i data-lucide="book-open"></i>
+                                <span id="cdMaterialCount">
+                                    0 Materials
+                                </span>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cd-hero-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+
+                </section>
+
+                <!-- COURSE PROGRESS -->
+
+                <section class="cd-progress-card">
+
+                    <div class="cd-progress-heading">
+
+                        <div>
+                            <h2>Course Progress</h2>
+
+                            <p id="cdProgressText">
+                                0 materials completed
+                            </p>
+                        </div>
+
+                        <strong id="cdProgressPercent">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="cd-progress-track" role="progressbar" id="cdProgressTrack" aria-label="Course progress"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+
+                        <div id="cdProgressFill"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- VIDEO PLAYER -->
+
+                <section class="cd-player-card">
+
+                    <div class="cd-video-container">
+
+                        <video id="cdVideoPlayer" controls playsinline preload="metadata" hidden>
+                        </video>
+
+                        <div class="cd-video-placeholder" id="cdVideoPlaceholder">
+
+                            <button type="button" class="cd-center-play" id="cdInitialPlay"
+                                aria-label="Play first lesson">
+
+                                <i data-lucide="play"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cd-video-details">
+
+                        <div>
+
+                            <p class="sd-eyebrow" id="cdCurrentPart">
+                                COURSE VIDEO
+                            </p>
+
+                            <h2 id="cdVideoTitle">
+                                Select a lesson
+                            </h2>
+
+                            <p id="cdVideoDescription">
+                                Your selected video will appear here.
+                            </p>
+
+                        </div>
+
+                        <button class="cd-secondary-btn" id="cdMarkComplete" type="button" disabled>
+
+                            <i data-lucide="check-circle"></i>
+
+                            Mark as Complete
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- COURSE CONTENT -->
+
+                <section class="cd-content-section">
+
+                    <div class="sd-section-heading">
+
+                        <div>
+
+                            <p class="sd-eyebrow">
+                                EXPLORE YOUR MATERIALS
+                            </p>
+
+                            <h2>Course Content</h2>
+
+                            <p>
+                                Access videos, lecture notes
+                                and study materials.
+                            </p>
+
+                        </div>
+
+                        <span class="sd-count-chip" id="cdContentCount">
+
+                            0 Materials
+
+                        </span>
+
+                    </div>
+
+                    <!-- PARTITIONS GENERATED BY JS -->
+
+                    <div id="cdPartitions" class="cd-partitions">
+                    </div>
+
+                    <div class="cd-empty-state" id="cdContentEmpty" hidden>
+
+                        <i data-lucide="folder-open"></i>
+
+                        <h3>No materials available yet</h3>
+
+                        <p>
+                            Course materials will appear here
+                            once your instructor adds them.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- AI SUMMARIZATION DIALOG -->
+
+                <dialog class="cd-ai-dialog" id="cdAiDialog">
+
+                    <div class="cd-dialog-heading">
+
+                        <div class="cd-ai-heading-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+
+                        <div class="cd-dialog-title">
+
+                            <h2>AI Summarization</h2>
+
+                            <p>
+                                Create personalized study notes.
+                            </p>
+
+                        </div>
+
+                        <button class="cd-icon-btn" id="cdCloseAiDialog" type="button" aria-label="Close dialog">
+
+                            <i data-lucide="x"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- PREFERENCES VIEW -->
+
+                    <div id="cdAiPreferences">
+
+                        <div class="cd-selected-material">
+
+                            <div class="cd-material-icon cd-pdf-icon">
+                                <i data-lucide="file-text"></i>
+                            </div>
+
+                            <div>
+
+                                <strong id="cdAiFileName"></strong>
+
+                                <small id="cdAiPartName"></small>
+
+                            </div>
+
+                        </div>
+
+                        <h3 class="cd-field-heading">
+                            Summary Length
+                        </h3>
+
+                        <p class="cd-field-description">
+                            Choose how detailed your summary should be.
+                        </p>
+
+                        <div class="cd-length-grid">
+
+                            <label class="cd-length-option">
+
+                                <input type="radio" name="cdSummaryLength" value="short">
+
+                                <div>
+
+                                    <i data-lucide="align-left"></i>
+
+                                    <strong>Short</strong>
+
+                                    <small>Quick revision</small>
+
+                                </div>
+
+                            </label>
+
+                            <label class="cd-length-option">
+
+                                <input type="radio" name="cdSummaryLength" value="medium" checked>
+
+                                <div>
+
+                                    <i data-lucide="list"></i>
+
+                                    <strong>Medium</strong>
+
+                                    <small>Key concepts</small>
+
+                                </div>
+
+                            </label>
+
+                            <label class="cd-length-option">
+
+                                <input type="radio" name="cdSummaryLength" value="detailed">
+
+                                <div>
+
+                                    <i data-lucide="align-justify"></i>
+
+                                    <strong>Detailed</strong>
+
+                                    <small>Full explanation</small>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+                        <!-- LANGUAGE -->
+
+                        <h3 class="cd-field-heading">
+                            Summary Language
+                        </h3>
+
+                        <div class="cd-language-list">
+
+                            <label class="cd-language-option">
+
+                                <input type="radio" name="cdSummaryLanguage" value="en" checked>
+
+                                <span>English</span>
+
+                            </label>
+
+                            <label class="cd-language-option">
+
+                                <input type="radio" name="cdSummaryLanguage" value="ar">
+
+                                <span>Arabic — العربية</span>
+
+                            </label>
+
+                            <label class="cd-language-option">
+
+                                <input type="radio" name="cdSummaryLanguage" value="ar-EG">
+
+                                <span>
+                                    Egyptian Arabic + English Terms
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                        <div class="cd-dialog-actions">
+
+                            <button class="cd-secondary-btn" id="cdCancelAi" type="button">
+
+                                Cancel
+
+                            </button>
+
+                            <button class="cd-primary-btn" id="cdGenerateSummary" type="button">
+
+                                <i data-lucide="sparkles"></i>
+
+                                Generate Summary
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LOADING VIEW -->
+
+                    <div class="cd-ai-state" id="cdAiLoading" role="status" hidden>
+
+                        <div class="cd-spinner"></div>
+
+                        <h3>Generating your summary...</h3>
+
+                        <p>
+                            AI is analyzing your lecture material
+                            and preparing your PDF.
+                        </p>
+
+                    </div>
+
+                    <!-- SUCCESS VIEW -->
+
+                    <div class="cd-ai-state" id="cdAiSuccess" hidden>
+
+                        <div class="cd-success-icon">
+                            <i data-lucide="check-circle"></i>
+                        </div>
+
+                        <h3>Your summary is ready!</h3>
+
+                        <p>
+                            Your personalized PDF has been generated.
+                        </p>
+
+                        <div class="cd-generated-file">
+
+                            <i data-lucide="file-text"></i>
+
+                            <div>
+
+                                <strong id="cdGeneratedFileName">
+                                    Lecture Summary.pdf
+                                </strong>
+
+                                <small id="cdGeneratedFileMeta"></small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="cd-dialog-actions">
+
+                            <button class="cd-secondary-btn" id="cdOpenSummary" type="button">
+
+                                <i data-lucide="external-link"></i>
+
+                                Open PDF
+
+                            </button>
+
+                            <button class="cd-primary-btn" id="cdDownloadSummary" type="button">
+
+                                <i data-lucide="download"></i>
+
+                                Download PDF
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ERROR VIEW -->
+
+                    <div class="cd-ai-state" id="cdAiError" role="alert" hidden>
+
+                        <div class="cd-error-icon">
+                            <i data-lucide="alert-circle"></i>
+                        </div>
+
+                        <h3>Something went wrong</h3>
+
+                        <p id="cdAiErrorMessage">
+                            Unable to generate your summary.
+                        </p>
+
+                        <button class="cd-primary-btn" id="cdRetrySummary" type="button">
+
+                            <i data-lucide="refresh-cw"></i>
+
+                            Try Again
+
+                        </button>
+
+                    </div>
+
+                </dialog>
+
+                <div data-layout="footer" data-layout-variant="student">
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <script src="../../public/js/layout.js" defer></script>
+
+    <script src="../../public/js/main.js" defer></script>
+
+</body>
+
+</html>

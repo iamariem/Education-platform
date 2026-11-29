@@ -36,6 +36,25 @@
   }
 
   function applyPageSpecificSidebarVariant(sidebarTemplate, variant) {
+    /* STUDENT COURSE DETAILS */
+
+    if (variant === "student-course-details") {
+
+      const coursesLink = sidebarTemplate.querySelector(
+        '[data-layout-active="student-courses"]'
+      );
+
+      coursesLink?.classList.add("active");
+
+      coursesLink?.setAttribute(
+        "aria-current",
+        "page"
+      );
+
+      return;
+
+    }
+
     if (variant?.startsWith("teacher-")) {
       const activeLink = sidebarTemplate.querySelector(
         `[data-layout-active="${CSS.escape(variant)}"]`
@@ -110,6 +129,7 @@
       );
 
     }
+   
 
     if (variant === "student-ai") {
       const aiLink = sidebarTemplate.querySelector('[data-layout-active="ai-tutor"]');
