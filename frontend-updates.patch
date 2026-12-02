@@ -1,0 +1,1929 @@
+diff --git a/includes/navbar.html b/includes/navbar.html
+index e36a61f..01a1393 100644
+--- a/includes/navbar.html
++++ b/includes/navbar.html
+@@ -1,264 +1,297 @@
+ <!doctype html>
+ <html lang="en">
++
+ <head>
+   <meta charset="UTF-8">
+ </head>
++
+ <body>
+-<template id="public-navbar-template">
+-  <header class="navbar">
+-    <a class="brand" href="#home" aria-label="EduSaaS Home">
+-      <span class="brand-icon">
+-        <svg
+-          xmlns="http://www.w3.org/2000/svg"
+-          viewBox="0 0 24 24"
+-          fill="none"
+-          stroke="currentColor"
+-          stroke-width="2"
+-          stroke-linecap="round"
+-          stroke-linejoin="round"
+-          aria-hidden="true"
+-        >
+-          <path d="M22 10L12 5L2 10L12 15L22 10Z"/>
+-          <path d="M6 12V17C9 20 15 20 18 17V12"/>
+-          <path d="M22 10V16"/>
+-        </svg>
+-      </span>
+-      <span>EduSaaS</span>
+-    </a>
+-
+-    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+-      aria-controls="navbarMenu">
+-      <span></span>
+-      <span></span>
+-      <span></span>
+-    </button>
+-
+-    <div class="navbar-menu" id="navbarMenu">
+-      <nav class="nav-links" aria-label="Main navigation">
+-        <a href="#home">Home</a>
+-        <a href="#courses">Courses</a>
+-        <a href="#subjects">Subjects</a>
+-        <a href="#teachers">Teacher</a>
+-        <a href="#about">About</a>
+-      </nav>
+-
+-      <div class="nav-actions">
+-        <button class="search-btn" type="button" aria-label="Search">
+-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+-            stroke-linejoin="round">
+-            <circle cx="11" cy="11" r="7"></circle>
+-            <path d="m20 20-4-4"></path>
++  <template id="public-navbar-template">
++    <header class="navbar">
++      <a class="brand" href="#home" aria-label="EduSaaS Home">
++        <span class="brand-icon">
++          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
++            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
++            <path d="M22 10L12 5L2 10L12 15L22 10Z" />
++            <path d="M6 12V17C9 20 15 20 18 17V12" />
++            <path d="M22 10V16" />
+           </svg>
++        </span>
++        <span>EduSaaS</span>
++      </a>
++
++      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
++        aria-controls="navbarMenu">
++        <span></span>
++        <span></span>
++        <span></span>
++      </button>
++
++      <div class="navbar-menu" id="navbarMenu">
++        <nav class="nav-links" aria-label="Main navigation">
++          <a href="#home">Home</a>
++          <a href="#courses">Courses</a>
++          <a href="#subjects">Subjects</a>
++          <a href="#teachers">Teacher</a>
++          <a href="#about">About</a>
++        </nav>
++
++        <div class="nav-actions">
++          <button class="search-btn" type="button" aria-label="Search">
++            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
++              stroke-linejoin="round">
++              <circle cx="11" cy="11" r="7"></circle>
++              <path d="m20 20-4-4"></path>
++            </svg>
++          </button>
++
++          <a class="btn btn-secondary" href="../Login.html">Log In</a>
++          <a class="btn btn-primary" href="../Signup.html">Sign Up</a>
++        </div>
++      </div>
++    </header>
++  </template>
++
++  <template id="student-dashboard-topbar-template">
++    <header class="sd-topbar">
++      <div class="sd-top-left">
++        <button class="sd-icon-btn sd-menu-btn" id="sdMenuBtn" type="button" aria-label="Open sidebar"
++          aria-expanded="false">
++          <i data-lucide="menu"></i>
+         </button>
+ 
+-        <a class="btn btn-secondary" href="../Login.html">Log In</a>
+-        <a class="btn btn-primary" href="../Signup.html">Sign Up</a>
++        <a class="sd-mobile-brand" href="StudentDashboard.html">
++          Edu<span>SaaS</span>
++        </a>
++
++        <label class="sd-search">
++          <i data-lucide="search"></i>
++          <input type="search" id="sdSearchInput" placeholder="Search your courses..." aria-label="Search your courses">
++        </label>
+       </div>
+-    </div>
+-  </header>
+-</template>
+-
+-<template id="student-dashboard-topbar-template">
+-  <header class="sd-topbar">
+-    <div class="sd-top-left">
+-      <button class="sd-icon-btn sd-menu-btn" id="sdMenuBtn" type="button" aria-label="Open sidebar"
+-        aria-expanded="false">
+-        <i data-lucide="menu"></i>
+-      </button>
+ 
+-      <a class="sd-mobile-brand" href="StudentDashboard.html">
+-        Edu<span>SaaS</span>
+-      </a>
++      <div class="sd-top-actions">
+ 
+-      <label class="sd-search">
+-        <i data-lucide="search"></i>
+-        <input type="search" id="sdSearchInput" placeholder="Search your courses..."
+-          aria-label="Search your courses">
+-      </label>
+-    </div>
+-
+-    <div class="sd-top-actions">
+-      <div class="sd-notification-wrapper">
+-        <button class="sd-icon-btn sd-bell-btn" id="sdNotificationBtn" type="button"
+-          aria-label="Notifications" aria-expanded="false" aria-controls="sdNotificationDropdown">
+-          <i data-lucide="bell"></i>
+-          <span class="sd-notification-dot" id="sdTopDot"></span>
+-        </button>
++        <div class="sd-notification-wrapper">
++
++          <button class="sd-icon-btn sd-bell-btn" id="sdNotificationBtn" type="button" aria-label="Notifications"
++            aria-expanded="false" aria-controls="sdNotificationDropdown">
++
++            <i data-lucide="bell"></i>
++            <span class="sd-notification-dot" id="sdTopDot"></span>
++
++          </button>
+ 
+-        <section class="sd-notification-dropdown" id="sdNotificationDropdown" aria-label="Notifications" hidden>
+-          <div class="sd-dropdown-header">
+-            <div>
+-              <h3>Notifications</h3>
+-              <p id="sdDropdownUnread">2 unread notifications</p>
++          <section class="sd-notification-dropdown" id="sdNotificationDropdown" aria-label="Notifications" hidden>
++
++            <div class="sd-dropdown-header">
++              <div>
++                <h3>Notifications</h3>
++                <p id="sdDropdownUnread">2 unread notifications</p>
++              </div>
++
++              <button class="sd-icon-btn" id="sdCloseNotifications" type="button" aria-label="Close notifications">
++                <i data-lucide="x"></i>
++              </button>
+             </div>
+-            <button class="sd-icon-btn" id="sdCloseNotifications" type="button" aria-label="Close notifications">
+-              <i data-lucide="x"></i>
+-            </button>
+-          </div>
+-          <div class="sd-dropdown-list" id="sdDropdownNotificationList"></div>
+-          <div class="sd-dropdown-footer">
+-            <button class="sd-text-btn" id="sdDropdownMarkRead" type="button">
+-              <i data-lucide="check-check"></i>
+-              Mark all as read
+-            </button>
+-          </div>
+-        </section>
+-      </div>
+-      <a href="student-profile.html" class="sd-top-user">
+-        <span class="sd-avatar" data-sd-avatar>ST</span>
+-        <span class="sd-top-user-text">
+-          <strong data-sd-name>Student</strong>
+-          <small>Student</small>
+-        </span>
+-        <i data-lucide="chevron-down"></i>
+-      </a>
+-    </div>
+-  </header>
+-</template>
+-
+-<template id="student-ai-topbar-template">
+-  <header class="sd-topbar">
+-    <div class="sd-top-left">
+-      <button class="sd-icon-btn sd-menu-btn" id="sdMenuBtn" type="button" aria-label="Open sidebar"
+-        aria-expanded="false">
+-        <i data-lucide="menu"></i>
+-      </button>
+ 
+-      <a class="sd-mobile-brand" href="StudentDashboard.html">
+-        Edu<span>SaaS</span>
+-      </a>
++            <div class="sd-dropdown-list" id="sdDropdownNotificationList">
++            </div>
+ 
+-      <label class="sd-search" id="ragSearchWrapper">
+-        <i data-lucide="search"></i>
+-        <input type="search" id="ragSearchInput" placeholder="Search your courses..."
+-          aria-label="Search your courses">
+-      </label>
++            <div class="sd-dropdown-footer">
++              <button class="sd-text-btn" id="sdDropdownMarkRead" type="button">
++                <i data-lucide="check-check"></i>
++                Mark all as read
++              </button>
++            </div>
++
++          </section>
++
++        </div>
++
++        <a href="student-profile.html" class="sd-top-user">
++          <span class="sd-avatar" data-sd-avatar>ST</span>
++
++          <span class="sd-top-user-text">
++            <strong data-sd-name>Student</strong>
++            <small>Student</small>
++          </span>
++
++          <i data-lucide="chevron-down"></i>
++        </a>
+ 
+-      <div class="rag-topbar-title" id="ragTopbarTitle" hidden>
+-        <i data-lucide="sparkles"></i>
+-        <span>AI Assistant</span>
+       </div>
+-    </div>
+-
+-    <div class="sd-top-actions">
+-      <div class="sd-notification-wrapper">
+-        <button class="sd-icon-btn sd-bell-btn" id="sdNotificationBtn" type="button"
+-          aria-label="Notifications" aria-expanded="false" aria-controls="sdNotificationDropdown">
+-          <i data-lucide="bell"></i>
+-          <span class="sd-notification-dot" id="sdTopDot"></span>
++    </header>
++  </template>
++
++  <template id="student-ai-topbar-template">
++    <header class="sd-topbar">
++      <div class="sd-top-left">
++        <button class="sd-icon-btn sd-menu-btn" id="sdMenuBtn" type="button" aria-label="Open sidebar"
++          aria-expanded="false">
++          <i data-lucide="menu"></i>
+         </button>
+ 
+-        <section class="sd-notification-dropdown" id="sdNotificationDropdown" aria-label="Notifications" hidden>
+-          <div class="sd-dropdown-header">
+-            <div>
+-              <h3>Notifications</h3>
+-              <p id="sdDropdownUnread">2 unread notifications</p>
++        <a class="sd-mobile-brand" href="StudentDashboard.html">
++          Edu<span>SaaS</span>
++        </a>
++
++        <label class="sd-search" id="ragSearchWrapper">
++          <i data-lucide="search"></i>
++          <input type="search" id="ragSearchInput" placeholder="Search your courses..."
++            aria-label="Search your courses">
++        </label>
++
++        <div class="rag-topbar-title" id="ragTopbarTitle" hidden>
++          <i data-lucide="sparkles"></i>
++          <span>AI Assistant</span>
++        </div>
++      </div>
++
++      <div class="sd-top-actions">
++        <div class="sd-notification-wrapper">
++          <button class="sd-icon-btn sd-bell-btn" id="sdNotificationBtn" type="button" aria-label="Notifications"
++            aria-expanded="false" aria-controls="sdNotificationDropdown">
++            <i data-lucide="bell"></i>
++            <span class="sd-notification-dot" id="sdTopDot"></span>
++          </button>
++
++          <section class="sd-notification-dropdown" id="sdNotificationDropdown" aria-label="Notifications" hidden>
++            <div class="sd-dropdown-header">
++              <div>
++                <h3>Notifications</h3>
++                <p id="sdDropdownUnread">2 unread notifications</p>
++              </div>
++              <button class="sd-icon-btn" id="sdCloseNotifications" type="button" aria-label="Close notifications">
++                <i data-lucide="x"></i>
++              </button>
++            </div>
++            <div class="sd-dropdown-list" id="sdDropdownNotificationList"></div>
++            <div class="sd-dropdown-footer">
++              <button class="sd-text-btn" id="sdDropdownMarkRead" type="button">
++                <i data-lucide="check-check"></i>
++                Mark all as read
++              </button>
+             </div>
+-            <button class="sd-icon-btn" id="sdCloseNotifications" type="button" aria-label="Close notifications">
+-              <i data-lucide="x"></i>
+-            </button>
+-          </div>
+-          <div class="sd-dropdown-list" id="sdDropdownNotificationList"></div>
+-          <div class="sd-dropdown-footer">
+-            <button class="sd-text-btn" id="sdDropdownMarkRead" type="button">
+-              <i data-lucide="check-check"></i>
+-              Mark all as read
+-            </button>
+-          </div>
+-        </section>
++          </section>
++        </div>
++        <a href="student-profile.html" class="sd-top-user">
++          <span class="sd-avatar" data-sd-avatar>ST</span>
++          <span class="sd-top-user-text">
++            <strong data-sd-name>Student</strong>
++            <small>Student</small>
++          </span>
++          <i data-lucide="chevron-down"></i>
++        </a>
+       </div>
+-      <a href="student-profile.html" class="sd-top-user">
+-        <span class="sd-avatar" data-sd-avatar>ST</span>
+-        <span class="sd-top-user-text">
+-          <strong data-sd-name>Student</strong>
+-          <small>Student</small>
+-        </span>
+-        <i data-lucide="chevron-down"></i>
+-      </a>
+-    </div>
+-  </header>
+-</template>
++    </header>
++  </template>
+ 
+-<!-- ========================================
++  <!-- ========================================
+      Teacher Shared Topbar
+      ======================================== -->
+ 
+-<template id="teacher-topbar-template">
++  <template id="teacher-topbar-template">
+ 
+-  <header class="sd-topbar">
++    <header class="sd-topbar">
+ 
+-    <div class="sd-top-left">
++      <div class="sd-top-left">
+ 
+-      <button class="sd-icon-btn sd-menu-btn"
+-              id="teacherMenuBtn"
+-              type="button"
+-              aria-label="Open sidebar"
+-              aria-expanded="false"
+-              aria-controls="teacherSidebar">
++        <button class="sd-icon-btn sd-menu-btn" id="teacherMenuBtn" type="button" aria-label="Open sidebar"
++          aria-expanded="false" aria-controls="teacherSidebar">
+ 
+-        <i data-lucide="menu"></i>
++          <i data-lucide="menu"></i>
+ 
+-      </button>
++        </button>
+ 
+-      <a class="sd-mobile-brand"
+-         href="Assessment.html">
++        <a class="sd-mobile-brand" href="Assessment.html">
++          Edu<span>SaaS</span>
++        </a>
+ 
+-        Edu<span>SaaS</span>
++        <label class="sd-search">
+ 
+-      </a>
++          <i data-lucide="search"></i>
+ 
+-      <label class="sd-search">
++          <input type="search" id="teacherSearchInput" placeholder="Search assessments..."
++            aria-label="Search assessments">
+ 
+-        <i data-lucide="search"></i>
++        </label>
+ 
+-        <input type="search"
+-               id="teacherSearchInput"
+-               placeholder="Search assessments..."
+-               aria-label="Search assessments">
++      </div>
+ 
+-      </label>
++      <div class="sd-top-actions">
+ 
+-    </div>
++        <div class="sd-notification-wrapper">
+ 
+-    <div class="sd-top-actions">
++          <button class="sd-icon-btn sd-bell-btn" id="teacherNotificationBtn" type="button" aria-label="Notifications"
++            aria-expanded="false" aria-controls="teacherNotificationDropdown">
+ 
+-      <div class="sd-notification-wrapper">
++            <i data-lucide="bell"></i>
+ 
+-        <button class="sd-icon-btn sd-bell-btn"
+-                id="teacherNotificationBtn"
+-                type="button"
+-                aria-label="Mock notifications"
+-                aria-expanded="false"
+-                aria-controls="teacherMockNotifications"
+-                data-teacher-notifications>
++            <span class="sd-notification-dot" id="teacherTopDot" hidden>
++            </span>
+ 
+-          <i data-lucide="bell"></i>
++          </button>
+ 
+-        </button>
++          <section class="sd-notification-dropdown" id="teacherNotificationDropdown" aria-label="Notifications" hidden>
+ 
+-      </div>
++            <div class="sd-dropdown-header">
+ 
+-      <div class="sd-top-user">
++              <div>
++                <h3>Notifications</h3>
++                <p id="teacherDropdownUnread">
++                  You're all caught up!
++                </p>
++              </div>
+ 
+-        <span class="sd-avatar" data-teacher-avatar>
+-          TE
+-        </span>
++              <button class="sd-icon-btn" id="teacherCloseNotifications" type="button" aria-label="Close notifications">
+ 
+-        <span class="sd-top-user-text">
++                <i data-lucide="x"></i>
+ 
+-          <strong data-teacher-name>Teacher</strong>
++              </button>
+ 
+-          <small>Teacher</small>
++            </div>
+ 
+-        </span>
++            <div class="sd-dropdown-list" id="teacherDropdownList">
++            </div>
+ 
+-      </div>
++            <div class="sd-dropdown-footer">
++
++              <button class="sd-text-btn" id="teacherDropdownMarkRead" type="button">
++
++                <i data-lucide="check-check"></i>
++                Mark all as read
++
++              </button>
++
++              <a class="sd-text-btn" href="Notifications.html">
++                View all notifications
++              </a>
++
++            </div>
+ 
+-    </div>
++          </section>
+ 
+-  </header>
++        </div>
+ 
+-</template>
++        <div class="sd-top-user">
+ 
++          <span class="sd-avatar" data-teacher-avatar>
++            TE
++          </span>
++
++          <span class="sd-top-user-text">
++            <strong data-teacher-name>Teacher</strong>
++            <small>Teacher</small>
++          </span>
++
++        </div>
++
++      </div>
++
++    </header>
++
++  </template>
+ </body>
++
+ </html>
+\ No newline at end of file
+diff --git a/includes/sidebar.html b/includes/sidebar.html
+index 5406233..817f9ac 100644
+--- a/includes/sidebar.html
++++ b/includes/sidebar.html
+@@ -42,12 +42,14 @@
+           <i data-lucide="clipboard-check"></i>
+           <span>Assessment</span>
+         </a>
+-        <button class="sd-side-link" id="sdSidebarNotificationBtn" type="button" aria-expanded="false"
+-          aria-controls="sdNotificationDropdown">
++        <a class="sd-side-link" data-layout-active="student-notifications" href="Notifications.html">
++
+           <i data-lucide="bell"></i>
+           <span>Notifications</span>
+-          <span class="sd-nav-badge" id="sdNavUnread">2</span>
+-        </button>
++
++          <span class="sd-nav-badge" id="sdNavUnread" hidden>0</span>
++
++        </a>
+         <a class="sd-side-link" href="student-profile.html">
+           <i data-lucide="user-round"></i>
+           <span>Profile</span>
+@@ -95,15 +97,20 @@
+ 
+       <nav class="sd-side-nav" aria-label="Teacher navigation">
+ 
+-        <button class="sd-side-link" type="button" data-coming-soon>
++        <a class="sd-side-link" data-layout-active="teacher-dashboard" href="Dashboard.html">
++
+           <i data-lucide="layout-dashboard"></i>
++
+           <span>Dashboard</span>
+-        </button>
+ 
+-        <button class="sd-side-link" type="button" data-coming-soon>
++        </a>
++
++        <a class="sd-side-link" data-layout-active="teacher-courses" href="MyCourses.html">
++
+           <i data-lucide="book-open"></i>
+-          <span>Courses</span>
+-        </button>
++          <span>My Courses</span>
++
++        </a>
+ 
+         <button class="sd-side-link" type="button" data-coming-soon>
+           <i data-lucide="users"></i>
+@@ -120,11 +127,14 @@
+           <span>Analytics</span>
+         </button>
+ 
+-        <button class="sd-side-link" id="teacherSidebarNotificationBtn" type="button" aria-expanded="false"
+-          aria-controls="teacherMockNotifications" data-teacher-notifications>
++        <a class="sd-side-link" data-layout-active="teacher-notifications" href="Notifications.html">
++
+           <i data-lucide="bell"></i>
+           <span>Notifications</span>
+-        </button>
++
++          <span class="sd-nav-badge" id="teacherNavUnread" hidden>0</span>
++
++        </a>
+ 
+         <button class="sd-side-link" type="button" data-coming-soon>
+           <i data-lucide="user-round"></i>
+diff --git a/public/css/style.css b/public/css/style.css
+index 09069d7..e56e463 100644
+--- a/public/css/style.css
++++ b/public/css/style.css
+@@ -12018,4 +12018,251 @@ html[dir="rtl"] .about-content {
+ .course-details-page #cdVideoPlayer[hidden],
+ .course-details-page #cdVideoPlaceholder[hidden] {
+     display: none !important;
++}
++
++/* =========================================
++   TEACHER NAVBAR NOTIFICATIONS
++========================================= */
++
++.teacher-dashboard .sd-notification-wrapper {
++    position: relative;
++    flex-shrink: 0;
++}
++
++.teacher-dashboard .sd-notification-wrapper[hidden],
++.teacher-dashboard #teacherNotificationDropdown[hidden],
++.teacher-dashboard #teacherTopDot[hidden] {
++    display: none !important;
++}
++
++.teacher-dashboard .sd-bell-btn[aria-expanded="true"] {
++    background-color: var(--color-pale-aqua);
++    color: var(--color-navy);
++}
++
++.teacher-dashboard #teacherNotificationDropdown {
++    position: absolute;
++    top: calc(100% + var(--space-4));
++    right: 0;
++    z-index: 100;
++
++    width: 380px;
++    max-width: calc(100vw - 32px);
++
++    background: var(--color-white);
++    border: 1px solid var(--color-border);
++    border-radius: var(--radius-lg);
++    box-shadow: var(--shadow-modal);
++
++    overflow: hidden;
++
++    animation: sdDropdownAppear 0.2s ease;
++}
++
++/* Dropdown Header */
++
++.teacher-dashboard .sd-dropdown-header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++
++    padding: var(--space-5);
++    gap: var(--space-3);
++
++    border-bottom: 1px solid var(--color-border);
++}
++
++.teacher-dashboard .sd-dropdown-header h3 {
++    margin: 0;
++
++    color: var(--color-navy);
++    font-size: var(--font-size-lg);
++    font-weight: 600;
++}
++
++.teacher-dashboard .sd-dropdown-header p {
++    margin: var(--space-1) 0 0;
++
++    color: var(--color-text-muted);
++    font-size: var(--font-size-xs);
++}
++
++/* Notifications List */
++
++.teacher-dashboard #teacherDropdownList {
++    max-height: 340px;
++    overflow-y: auto;
++    padding: var(--space-2);
++}
++
++.teacher-dashboard .teacher-popup-item {
++    position: relative;
++
++    display: flex;
++    align-items: center;
++    gap: var(--space-3);
++
++    width: 100%;
++    padding: var(--space-4) var(--space-3);
++    margin-bottom: var(--space-1);
++
++    background: transparent;
++    border: 0;
++    border-radius: var(--radius-md);
++
++    font-family: inherit;
++    text-align: left;
++    cursor: pointer;
++
++    transition: background 0.2s ease;
++}
++
++.teacher-dashboard .teacher-popup-item.is-unread {
++    background: var(--color-pale-aqua);
++    padding-right: 28px;
++}
++
++.teacher-dashboard .teacher-popup-item:hover {
++    background: var(--color-background);
++}
++
++.teacher-dashboard .teacher-popup-item.is-unread::after {
++    content: "";
++    position: absolute;
++    top: 50%;
++    right: 12px;
++
++    width: 8px;
++    height: 8px;
++
++    border-radius: 50%;
++    background: var(--color-primary);
++
++    transform: translateY(-50%);
++}
++
++/* Notification Icon */
++
++.teacher-dashboard .teacher-popup-icon {
++    display: grid;
++    place-items: center;
++
++    width: 38px;
++    height: 38px;
++    flex-shrink: 0;
++
++    border-radius: 10px;
++    background: #FDEBEC;
++    color: #D96870;
++}
++
++.teacher-dashboard .teacher-popup-icon svg {
++    width: 20px;
++    height: 20px;
++}
++
++/* Notification Content */
++
++.teacher-dashboard .teacher-popup-content {
++    flex: 1;
++    min-width: 0;
++}
++
++.teacher-dashboard .teacher-popup-content strong {
++    display: block;
++    margin-bottom: 4px;
++
++    color: var(--color-navy);
++    font-size: var(--font-size-xs);
++    font-weight: 600;
++
++    overflow-wrap: anywhere;
++}
++
++.teacher-dashboard .teacher-popup-content p {
++    margin: 0;
++
++    color: var(--color-text-muted);
++    font-size: var(--font-size-xs);
++    line-height: 1.7;
++
++    overflow-wrap: anywhere;
++
++    display: -webkit-box;
++    -webkit-line-clamp: 2;
++    -webkit-box-orient: vertical;
++    overflow: hidden;
++}
++
++.teacher-dashboard .teacher-popup-content small {
++    display: block;
++    margin-top: var(--space-1);
++
++    color: var(--color-text-muted);
++    font-size: var(--font-size-xs);
++}
++
++/* Dropdown Footer */
++
++.teacher-dashboard #teacherNotificationDropdown .sd-dropdown-footer {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    flex-wrap: wrap;
++
++    gap: 10px;
++    padding: var(--space-4);
++
++    border-top: 1px solid var(--color-border);
++}
++
++.teacher-dashboard #teacherNotificationDropdown .sd-text-btn {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++
++    gap: var(--space-2);
++    padding: 0;
++
++    border: none;
++    background: transparent;
++
++    color: var(--color-primary);
++    font-size: var(--font-size-xs);
++    font-weight: 600;
++
++    text-decoration: none;
++    cursor: pointer;
++}
++
++.teacher-dashboard #teacherNotificationDropdown .sd-text-btn svg {
++    width: 16px;
++    height: 16px;
++}
++
++.teacher-dashboard #teacherDropdownMarkRead:disabled {
++    opacity: 0.5;
++    cursor: not-allowed;
++}
++
++/* Responsive Notifications */
++
++@media (max-width: 720px) {
++
++    .teacher-dashboard .sd-notification-wrapper {
++        position: static;
++    }
++
++    .teacher-dashboard #teacherNotificationDropdown {
++        top: calc(100% + var(--space-2));
++        right: var(--space-4);
++        left: var(--space-4);
++
++        width: auto;
++        max-width: none;
++    }
++
++    .teacher-dashboard #teacherDropdownList {
++        max-height: 50vh;
++    }
+ }
+\ No newline at end of file
+diff --git a/public/js/layout.js b/public/js/layout.js
+index 8660eb8..b555c91 100644
+--- a/public/js/layout.js
++++ b/public/js/layout.js
+@@ -1,9 +1,12 @@
+ "use strict";
+ 
+ (() => {
++
+   const scriptUrl = new URL(document.currentScript.src);
+   const rootUrl = new URL("../../", scriptUrl);
+-  const includeUrl = (name) => new URL(`includes/${name}.html`, rootUrl);
++
++  const includeUrl = (name) =>
++    new URL(`includes/${name}.html`, rootUrl);
+ 
+   function refreshIcons() {
+     if (window.lucide?.createIcons) {
+@@ -13,132 +16,141 @@
+ 
+   function showLoadingFailure(placeholder, error, name) {
+     placeholder.dataset.layoutError = "true";
+-    placeholder.textContent = `Unable to load shared layout: ${name}`;
++    placeholder.textContent =
++      `Unable to load shared layout: ${name}`;
++
+     placeholder.setAttribute("role", "alert");
+-    console.error(`Failed to load shared layout "${name}":`, error);
++
++    console.error(
++      `Failed to load shared layout "${name}":`,
++      error
++    );
+   }
+ 
+   async function loadInclude(name) {
+-    const response = await fetch(includeUrl(name), { cache: "no-store" });
++
++    const response = await fetch(
++      includeUrl(name),
++      { cache: "no-store" }
++    );
+ 
+     if (!response.ok) {
+-      throw new Error(`HTTP ${response.status} ${response.statusText}`);
++      throw new Error(
++        `HTTP ${response.status} ${response.statusText}`
++      );
+     }
+ 
+     const html = await response.text();
+-    const documentFragment = new DOMParser().parseFromString(html, "text/html");
+-
+-    if (!documentFragment.body) {
+-      throw new Error("The include response did not contain a valid HTML body");
+-    }
+ 
+-    return documentFragment;
++    return new DOMParser().parseFromString(
++      html,
++      "text/html"
++    );
+   }
+ 
+-  function applyPageSpecificSidebarVariant(sidebarTemplate, variant) {
+-    /* STUDENT COURSE DETAILS */
++  /* ========================================
++     SIDEBAR ACTIVE LINKS
++  ======================================== */
+ 
+-    if (variant === "student-course-details") {
++  function applyPageSpecificSidebarVariant(
++    sidebarTemplate,
++    variant
++  ) {
+ 
+-      const coursesLink = sidebarTemplate.querySelector(
+-        '[data-layout-active="student-courses"]'
+-      );
++    let activeSelector = null;
+ 
+-      coursesLink?.classList.add("active");
++    /* TEACHER PAGES */
+ 
+-      coursesLink?.setAttribute(
+-        "aria-current",
+-        "page"
+-      );
++    if (variant?.startsWith("teacher-")) {
+ 
+-      return;
++      activeSelector =
++        `[data-layout-active="${CSS.escape(variant)}"]`;
+ 
+-    }
++    } else {
+ 
+-    if (variant?.startsWith("teacher-")) {
+-      const activeLink = sidebarTemplate.querySelector(
+-        `[data-layout-active="${CSS.escape(variant)}"]`
+-      );
++      /* STUDENT PAGES */
+ 
+-      activeLink?.classList.add("active");
+-      activeLink?.setAttribute("aria-current", "page");
++      switch (variant) {
+ 
+-      return;
+-    }
+-    if (variant === "student-dashboard") {
+-      const homeLink = sidebarTemplate.querySelector('[data-layout-active="dashboard-home"]');
+-      const progressLink = sidebarTemplate.querySelector('[data-layout-active="dashboard-progress"]');
+-      homeLink?.classList.add("active");
+-      homeLink?.setAttribute("href", "#home");
+-      progressLink?.setAttribute("href", "#progress");
+-    }
++        case "student-dashboard":
+ 
+-    /* STUDENT COURSES NAVIGATION */
++          activeSelector =
++            '[data-layout-active="dashboard-home"]';
+ 
+-    if (
+-      variant === "student-courses" ||
+-      variant === "student-browse-courses"
+-    ) {
++          sidebarTemplate
++            .querySelector(activeSelector)
++            ?.setAttribute("href", "#home");
+ 
+-      const coursesLink = sidebarTemplate.querySelector(
+-        `[data-layout-active="${variant}"]`
+-      );
++          sidebarTemplate
++            .querySelector(
++              '[data-layout-active="dashboard-progress"]'
++            )
++            ?.setAttribute("href", "#progress");
+ 
+-      coursesLink?.classList.add("active");
++          break;
+ 
+-      coursesLink?.setAttribute(
+-        "aria-current",
+-        "page"
+-      );
++        case "student-course-details":
++        case "student-courses":
+ 
+-    }
++          activeSelector =
++            '[data-layout-active="student-courses"]';
+ 
+-    /* STUDENT COURSES */
++          break;
+ 
+-    if (
+-      variant === "student-courses" ||
+-      variant === "student-browse-courses"
+-    ) {
++        case "student-browse-courses":
+ 
+-      const coursesLink = sidebarTemplate.querySelector(
+-        '[data-layout-active="student-courses"]'
+-      );
++          activeSelector =
++            '[data-layout-active="student-browse-courses"]';
+ 
+-      coursesLink?.classList.add("active");
++          break;
+ 
+-      coursesLink?.setAttribute(
+-        "aria-current",
+-        "page"
+-      );
++        case "student-assessment":
+ 
+-    }
++          activeSelector =
++            'a[href$="Student-assessment.html"]';
+ 
+-    /* STUDENT ASSESSMENT */
++          break;
+ 
+-    if (variant === "student-assessment") {
++        case "student-ai":
+ 
+-      const assessmentLink = sidebarTemplate.querySelector(
+-        'a[href$="Student-assessment.html"]'
+-      );
++          activeSelector =
++            '[data-layout-active="ai-tutor"]';
++
++          break;
++
++        case "student-notifications":
++
++          activeSelector =
++            '[data-layout-active="student-notifications"]';
++
++          break;
++
++      }
++
++    }
++
++    if (activeSelector) {
+ 
+-      assessmentLink?.classList.add("active");
++      const activeLink =
++        sidebarTemplate.querySelector(activeSelector);
+ 
+-      assessmentLink?.setAttribute(
++      activeLink?.classList.add("active");
++
++      activeLink?.setAttribute(
+         "aria-current",
+         "page"
+       );
+ 
+     }
+-   
+ 
+-    if (variant === "student-ai") {
+-      const aiLink = sidebarTemplate.querySelector('[data-layout-active="ai-tutor"]');
+-      aiLink?.classList.add("active");
+-      sidebarTemplate.querySelector(".sd-side-nav")?.removeAttribute("aria-label");
+-    }
+   }
+ 
++  /* ========================================
++     LOAD SHARED LAYOUT
++  ======================================== */
++
+   async function injectLayouts() {
++
+     const placeholders = Array.from(
+       document.querySelectorAll("[data-layout]")
+     );
+@@ -146,86 +158,700 @@
+     if (placeholders.length === 0) return;
+ 
+     const includeNames = [
+-      ...new Set(placeholders.map((placeholder) => placeholder.dataset.layout))
++      ...new Set(
++        placeholders.map(
++          placeholder => placeholder.dataset.layout
++        )
++      )
+     ];
++
+     const includeDocuments = new Map();
+ 
+-    await Promise.all(includeNames.map(async (name) => {
+-      try {
+-        includeDocuments.set(name, await loadInclude(name));
+-      } catch (error) {
+-        for (const placeholder of placeholders.filter(
+-          (item) => item.dataset.layout === name
+-        )) {
+-          showLoadingFailure(placeholder, error, name);
++    await Promise.all(
++      includeNames.map(async name => {
++
++        try {
++
++          const includeDocument =
++            await loadInclude(name);
++
++          includeDocuments.set(
++            name,
++            includeDocument
++          );
++
++        } catch (error) {
++
++          for (const placeholder of placeholders.filter(
++            item => item.dataset.layout === name
++          )) {
++
++            showLoadingFailure(
++              placeholder,
++              error,
++              name
++            );
++
++          }
++
++          throw error;
++
+         }
+-        throw error;
+-      }
+-    }));
++
++      })
++    );
+ 
+     for (const placeholder of placeholders) {
++
+       const name = placeholder.dataset.layout;
+-      const variant = placeholder.dataset.layoutVariant;
++
++      const variant =
++        placeholder.dataset.layoutVariant;
+ 
+       if (!includeDocuments.has(name)) continue;
+ 
+       let templateId;
+ 
++      /* NAVBAR */
++
+       if (name === "navbar") {
+-        templateId = `${variant}-navbar-template`;
+ 
+-        if (variant?.startsWith("student-")) {
+-          templateId = `${variant}-topbar-template`;
+-        } else if (variant?.startsWith("teacher-")) {
+-          templateId = "teacher-topbar-template";
++        if (variant?.startsWith("teacher-")) {
++
++          templateId =
++            "teacher-topbar-template";
++
++        } else if (variant === "student-ai") {
++
++          templateId =
++            "student-ai-topbar-template";
++
++        } else if (variant?.startsWith("student-")) {
++
++          templateId =
++            "student-dashboard-topbar-template";
++
++        } else {
++
++          templateId =
++            `${variant}-navbar-template`;
++
+         }
+-      } else if (name === "footer") {
+-        templateId = `${variant}-footer-template`;
+-      } else if (name === "sidebar") {
+-        templateId = variant?.startsWith("teacher-")
+-          ? "teacher-sidebar-template"
+-          : "student-sidebar-template";
++
++      }
++
++      /* SIDEBAR */
++
++      else if (name === "sidebar") {
++
++        templateId =
++          variant?.startsWith("teacher-")
++
++            ? "teacher-sidebar-template"
++
++            : "student-sidebar-template";
++
++      }
++
++      /* FOOTER */
++
++      else if (name === "footer") {
++
++        templateId =
++          variant?.startsWith("teacher")
++
++            ? "student-footer-template"
++
++            : `${variant}-footer-template`;
++
+       }
+ 
+       const template = templateId
+-        ? includeDocuments.get(name).querySelector(`#${CSS.escape(templateId)}`)
++
++        ? includeDocuments
++          .get(name)
++          .querySelector(
++            `#${CSS.escape(templateId)}`
++          )
++
+         : null;
+ 
+       if (!(template instanceof HTMLTemplateElement)) {
+-        const error = new Error(`Missing template "#${templateId}"`);
+-        showLoadingFailure(placeholder, error, name);
++
++        const error = new Error(
++          `Missing template "#${templateId}"`
++        );
++
++        showLoadingFailure(
++          placeholder,
++          error,
++          name
++        );
++
+         throw error;
++
+       }
+ 
+-      const fragment = template.content.cloneNode(true);
+-      const sidebar = fragment.querySelector(".sd-sidebar");
++      const fragment =
++        template.content.cloneNode(true);
++
++      const sidebar =
++        fragment.querySelector(".sd-sidebar");
+ 
+       if (sidebar && variant) {
+-        applyPageSpecificSidebarVariant(sidebar, variant);
++
++        applyPageSpecificSidebarVariant(
++          sidebar,
++          variant
++        );
++
+       }
+ 
+       placeholder.replaceWith(fragment);
++
+     }
+ 
+     refreshIcons();
+-    document.dispatchEvent(new CustomEvent("edu-layouts-ready"));
+-  }
+ 
+-  let ready;
++    document.dispatchEvent(
++      new CustomEvent("edu-layouts-ready")
++    );
+ 
+-  try {
+-    ready = injectLayouts();
+-  } catch (error) {
+-    ready = Promise.reject(error);
+   }
+ 
++  /* ========================================
++     INITIALIZATION
++  ======================================== */
++
++  const ready = injectLayouts();
++
+   window.eduLayouts = Object.freeze({
+     ready
+   });
+ 
+-  ready.catch((error) => {
+-    document.dispatchEvent(new CustomEvent("edu-layouts-error", {
+-      detail: error
+-    }));
++  ready.catch(error => {
++
++    console.error(
++      "Shared layout initialization failed:",
++      error
++    );
++
++    document.dispatchEvent(
++      new CustomEvent(
++        "edu-layouts-error",
++        {
++          detail: error
++        }
++      )
++    );
++
+   });
++
++})();
++
++/* =========================================
++   SHARED TEACHER NAVBAR NOTIFICATIONS
++========================================= */
++
++(() => {
++
++  const NOTIFICATIONS_KEY =
++    "edusaas.teacher.notifications.v1";
++
++  const ANNOUNCEMENTS_KEY =
++    "edusaas.announcements.v1";
++
++  const $ = id => document.getElementById(id);
++
++  function readArray(key) {
++
++    try {
++
++      const data = JSON.parse(
++        localStorage.getItem(key) || "[]"
++      );
++
++      return Array.isArray(data) ? data : [];
++
++    } catch (error) {
++
++      console.error(error);
++      return [];
++
++    }
++
++  }
++
++  function getNotifications() {
++
++    const notifications = readArray(
++      NOTIFICATIONS_KEY
++    ).filter(item => item && item.type !== "announcement");
++
++    const announcements = readArray(
++      ANNOUNCEMENTS_KEY
++    ).filter(Boolean).map(item => ({
++
++      ...item,
++
++      type: "announcement",
++
++      read: true
++
++    }));
++
++    return [
++      ...notifications,
++      ...announcements
++    ].sort((a, b) =>
++      new Date(b.createdAt) -
++      new Date(a.createdAt)
++    );
++
++  }
++
++  function getIcon(type) {
++
++    const icons = {
++
++      announcement: "megaphone",
++
++      enrollment: "users",
++
++      assessment: "clipboard-check",
++
++      submission: "file-check",
++
++      material: "book-open",
++
++      system: "bell"
++
++    };
++
++    return icons[type] || "bell";
++
++  }
++
++  function formatTime(value) {
++
++    const date = new Date(value);
++
++    if (Number.isNaN(date.getTime())) {
++
++      return "";
++
++    }
++
++    const minutes = Math.max(
++      0,
++      Math.floor(
++        (Date.now() - date.getTime()) / 60000
++      )
++    );
++
++    if (minutes < 1) return "Just now";
++
++    if (minutes < 60) {
++
++      return `${minutes} min ago`;
++
++    }
++
++    const hours = Math.floor(minutes / 60);
++
++    if (hours < 24) {
++
++      return `${hours}h ago`;
++
++    }
++
++    return date.toLocaleDateString("en-US", {
++
++      month: "short",
++
++      day: "numeric"
++
++    });
++
++  }
++
++  function refreshIcons() {
++
++    window.lucide?.createIcons();
++
++  }
++
++  function setPopup(open) {
++
++    const popup = $("teacherNotificationDropdown");
++
++    const bell = $("teacherNotificationBtn");
++
++    if (!popup || !bell) return;
++
++    popup.hidden = !open;
++
++    bell.setAttribute(
++      "aria-expanded",
++      String(open)
++    );
++
++  }
++
++  function markAsRead(id) {
++
++    try {
++
++      const notifications =
++        readArray(NOTIFICATIONS_KEY);
++
++      notifications.forEach(item => {
++
++        if (
++          item &&
++          String(item.id) === String(id)
++        ) {
++
++          item.read = true;
++
++        }
++
++      });
++
++      localStorage.setItem(
++
++        NOTIFICATIONS_KEY,
++
++        JSON.stringify(notifications)
++
++      );
++
++      renderNotifications();
++
++    } catch (error) {
++
++      console.error(error);
++
++    }
++
++  }
++
++  function markAllAsRead() {
++
++    try {
++
++      const notifications =
++        readArray(NOTIFICATIONS_KEY);
++
++      notifications.forEach(item => {
++
++        if (item) item.read = true;
++
++      });
++
++      localStorage.setItem(
++
++        NOTIFICATIONS_KEY,
++
++        JSON.stringify(notifications)
++
++      );
++
++      renderNotifications();
++
++    } catch (error) {
++
++      console.error(error);
++
++    }
++
++  }
++
++  function renderNotifications() {
++
++    const notifications = getNotifications();
++
++    const unread = notifications.filter(
++      item => !item.read
++    ).length;
++
++    const badge = $("teacherNavUnread");
++
++    if (badge) {
++
++      badge.textContent = unread;
++
++      badge.hidden = unread === 0;
++
++    }
++
++    const dot = $("teacherTopDot");
++
++    if (dot) {
++
++      dot.hidden = unread === 0;
++
++    }
++
++    const list = $("teacherDropdownList");
++
++    if (!list) return;
++
++    $("teacherDropdownUnread").textContent =
++
++      unread === 0
++
++        ? "You're all caught up!"
++
++        : `${unread} unread notification${unread === 1 ? "" : "s"
++        }`;
++
++    $("teacherDropdownMarkRead").disabled =
++      unread === 0;
++
++    list.replaceChildren();
++
++    if (!notifications.length) {
++
++      const empty = document.createElement("p");
++
++      empty.textContent = "No notifications yet.";
++
++      empty.style.padding = "24px";
++
++      empty.style.textAlign = "center";
++
++      empty.style.fontSize = "13px";
++
++      empty.style.color = "#64748B";
++
++      list.append(empty);
++
++      return;
++
++    }
++
++    notifications.slice(0, 5).forEach(item => {
++
++      const row = document.createElement("button");
++
++      row.type = "button";
++
++      row.className = "teacher-popup-item";
++
++      row.classList.toggle(
++        "is-unread",
++        !item.read
++      );
++
++      const iconBox =
++        document.createElement("span");
++
++      iconBox.className =
++        "teacher-popup-icon";
++
++      if (item.type === "announcement") {
++
++        iconBox.classList.add(
++          "is-announcement"
++        );
++
++      }
++
++      const icon = document.createElement("i");
++
++      icon.setAttribute(
++        "data-lucide",
++        getIcon(item.type)
++      );
++
++      iconBox.append(icon);
++
++      const content =
++        document.createElement("div");
++
++      content.className =
++        "teacher-popup-content";
++
++      const title =
++        document.createElement("strong");
++
++      title.textContent =
++        item.title || "Notification";
++
++      const message =
++        document.createElement("p");
++
++      message.textContent =
++        item.message || "";
++
++      const time =
++        document.createElement("small");
++
++      time.textContent =
++        formatTime(item.createdAt);
++
++      content.append(
++        title,
++        message,
++        time
++      );
++
++      row.append(iconBox, content);
++
++      row.addEventListener("click", () => {
++
++        if (!item.read) {
++
++          markAsRead(item.id);
++
++        }
++
++        setPopup(false);
++
++        if (item.courseId) {
++
++          window.location.href =
++            "MyCourses.html?courseId=" +
++            encodeURIComponent(item.courseId);
++
++        } else {
++
++          window.location.href =
++            "Notifications.html";
++
++        }
++
++      });
++
++      list.append(row);
++
++    });
++
++    refreshIcons();
++
++  }
++
++  function initialize() {
++
++    if (!document.body.classList.contains("teacher-dashboard")) {
++      return;
++    }
++
++    const bell = $("teacherNotificationBtn");
++
++    const popup = $("teacherNotificationDropdown");
++
++    if (!bell || !popup) return;
++
++    /* Keep the bell hidden on Notifications page */
++
++    if (
++      document.body.classList.contains(
++        "teacher-notifications-page"
++      )
++    ) {
++
++      bell.closest(
++        ".sd-notification-wrapper"
++      ).hidden = true;
++
++      return;
++
++    }
++
++    const wrapper = bell.closest(
++      ".sd-notification-wrapper"
++    );
++
++    if (!wrapper) return;
++
++    bell.addEventListener("click", () => {
++
++      renderNotifications();
++
++      setPopup(popup.hidden);
++
++    });
++
++    $("teacherCloseNotifications")
++      ?.addEventListener("click", () => {
++
++        setPopup(false);
++
++        bell.focus();
++
++      });
++
++    $("teacherDropdownMarkRead")
++      ?.addEventListener(
++        "click",
++        markAllAsRead
++      );
++
++    document.addEventListener("click", event => {
++
++      if (!wrapper.contains(event.target)) {
++
++        setPopup(false);
++
++      }
++
++    });
++
++    document.addEventListener("keydown", event => {
++
++      if (
++        event.key === "Escape" &&
++        !popup.hidden
++      ) {
++
++        setPopup(false);
++
++        bell.focus();
++
++      }
++
++    });
++
++    window.addEventListener("storage", event => {
++
++      if (
++
++        event.key === NOTIFICATIONS_KEY ||
++
++        event.key === ANNOUNCEMENTS_KEY ||
++
++        event.key === null
++
++      ) {
++
++        renderNotifications();
++
++      }
++
++    });
++
++    window.addEventListener(
++      "pageshow",
++      renderNotifications
++    );
++
++    renderNotifications();
++
++  }
++
++  window.eduLayouts?.ready
++
++    .then(initialize)
++
++    .catch(error => {
++
++      console.error(
++        "Teacher notifications initialization failed:",
++        error
++      );
++
++    });
++
+ })();
+diff --git a/public/js/main.js b/public/js/main.js
+index 86c9551..c37156e 100644
+--- a/public/js/main.js
++++ b/public/js/main.js
+@@ -7647,25 +7647,6 @@ function initTeacherAssessment() {
+     if (event.target.closest("#teacherLogoutBtn")) {
+       setFeedback("Sign-out is not connected for the teacher demo, so no account state was changed.", "info");
+     }
+-    if (event.target.closest("#teacherNotificationBtn, #teacherSidebarNotificationBtn")) {
+-      setFeedback("Teacher notifications are a mock panel. No notifications are connected yet.", "info");
+-      const current = $("#teacherNotificationBtn");
+-      const sidebarNotification = $("#teacherSidebarNotificationBtn");
+-      const panel = $("#teacherMockNotifications");
+-      const expanded = !panel;
+-      if (panel) panel.remove();
+-      else {
+-        const popover = el("section", {
+-          id: "teacherMockNotifications",
+-          className: "as-notification-popover",
+-          role: "status",
+-          text: "Mock notifications: teacher notifications are not connected yet."
+-        });
+-        current.closest(".sd-topbar")?.append(popover);
+-      }
+-      current?.setAttribute("aria-expanded", String(expanded));
+-      sidebarNotification?.setAttribute("aria-expanded", String(expanded));
+-    }
+   });
+ 
+   document.addEventListener("change", (event) => {
+@@ -7677,18 +7658,82 @@ function initTeacherAssessment() {
+   async function start() {
+     try {
+       const result = await api.getCourses();
++
+       courses = result.data;
++
+       lectures = (await api.getAvailableLectures()).data;
++
+       const continueButton = byId("assessmentContinue");
++
+       continueButton.dataset.action = "continue";
+       continueButton.disabled = true;
+-      document.querySelectorAll('input[name="assessmentMethod"]').forEach((radio) => {
++
++      document.querySelectorAll(
++        'input[name="assessmentMethod"]'
++      ).forEach((radio) => {
+         radio.dataset.method = radio.value;
+       });
++
+       await loadSaved();
++
++      /* OPEN ASSESSMENT FROM TEACHER DASHBOARD */
++
++      const params = new URLSearchParams(
++        window.location.search
++      );
++
++      const requestedAssessmentId =
++        params.get("assessmentId");
++
++      if (requestedAssessmentId) {
++
++        const controls = Array.from(
++          savedList.querySelectorAll(
++            "[data-assessment-id]"
++          )
++        );
++
++        const editButton = controls.find(
++          control =>
++            control.dataset.assessmentId ===
++            requestedAssessmentId &&
++            control.dataset.action === "edit-saved"
++        );
++
++        const previewButton = controls.find(
++          control =>
++            control.dataset.assessmentId ===
++            requestedAssessmentId &&
++            control.dataset.action === "preview-saved"
++        );
++
++        const targetButton =
++          editButton || previewButton;
++
++        if (targetButton) {
++
++          targetButton.click();
++
++        } else {
++
++          setFeedback(
++            "The requested assessment could not be found.",
++            "error"
++          );
++
++        }
++
++      }
++
+       refreshIcons();
++
+     } catch (error) {
+-      setFeedback(`Could not load assessment data: ${error.message}`, "error");
++
++      setFeedback(
++        `Could not load assessment data: ${error.message}`,
++        "error"
++      );
++
+     }
+   }
+ 
