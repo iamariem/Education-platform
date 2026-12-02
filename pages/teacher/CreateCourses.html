@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Course | EduSaaS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- SHARED PROJECT STYLES -->
+
+    <link rel="stylesheet" href="../../styles/tokens.css">
+    <link rel="stylesheet" href="../../public/css/components.css">
+    <link rel="stylesheet" href="../../public/css/style.css">
+    <link rel="stylesheet" href="../../public/css/responsive.css">
+
+    <style>
+        /* =========================================
+           CREATE / EDIT COURSE
+        ========================================= */
+
+        .create-course-page {
+            --cc-navy: #1F2D3D;
+            --cc-coral: #F0787B;
+            --cc-mint: #62C4B5;
+            --cc-aqua: #DFF3F2;
+            --cc-muted: #64748B;
+            --cc-border: #E2E8F0;
+            --cc-white: #FFFFFF;
+        }
+
+        .create-course-page .cc-main {
+            min-width: 0;
+            font-family: "Poppins", sans-serif;
+            color: var(--cc-navy);
+        }
+
+        .create-course-page .cc-main * {
+            box-sizing: border-box;
+        }
+
+        .create-course-page [hidden] {
+            display: none !important;
+        }
+
+        .cc-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-width: 0;
+        }
+
+        /* BACK LINK */
+
+        .cc-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            color: var(--cc-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .cc-back-link:hover {
+            color: var(--cc-coral);
+        }
+
+        .cc-back-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* PAGE HEADER */
+
+        .cc-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 30px;
+            margin-bottom: 26px;
+            border-radius: 20px;
+            background: var(--cc-aqua);
+        }
+
+        .cc-eyebrow {
+            margin: 0 0 8px;
+            color: #398C80;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.6px;
+        }
+
+        .cc-hero h1 {
+            margin: 0 0 8px;
+            color: var(--cc-navy);
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .cc-hero p:not(.cc-eyebrow) {
+            margin: 0;
+            color: var(--cc-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .cc-hero-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.65);
+            color: #398C80;
+        }
+
+        .cc-hero-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke-width: 1.6;
+        }
+
+        /* FORM LAYOUT */
+
+        .cc-form {
+            display: grid;
+            gap: 24px;
+        }
+
+        .cc-form-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            align-items: start;
+            gap: 24px;
+        }
+
+        .cc-form-column {
+            display: grid;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        /* CARDS */
+
+        .cc-card {
+            min-width: 0;
+            padding: 26px;
+            background: var(--cc-white);
+            border: 1px solid var(--cc-border);
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(31, 45, 61, 0.03);
+        }
+
+        .cc-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--cc-border);
+        }
+
+        .cc-heading-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            background: var(--cc-aqua);
+            color: #398C80;
+            border-radius: 12px;
+        }
+
+        .cc-heading-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .cc-card-heading h2 {
+            margin: 0 0 4px;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--cc-navy);
+        }
+
+        .cc-card-heading p {
+            margin: 0;
+            font-size: 11px;
+            color: var(--cc-muted);
+            line-height: 1.7;
+        }
+
+        /* FORM FIELDS */
+
+        .cc-fields {
+            display: grid;
+            gap: 22px;
+        }
+
+        .cc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .cc-field-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .cc-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--cc-navy);
+        }
+
+        .cc-required {
+            color: var(--cc-coral);
+        }
+
+        .cc-input,
+        .cc-textarea,
+        .cc-select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 13px 14px;
+            background: #FFFFFF;
+            border: 1px solid var(--cc-border);
+            border-radius: 10px;
+            color: var(--cc-navy);
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .cc-input,
+        .cc-select {
+            min-height: 46px;
+        }
+
+        .cc-input::placeholder,
+        .cc-textarea::placeholder {
+            color: #94A3B8;
+        }
+
+        .cc-input:focus,
+        .cc-textarea:focus,
+        .cc-select:focus {
+            border-color: var(--cc-mint);
+            box-shadow: 0 0 0 3px rgba(98, 196, 181, 0.13);
+        }
+
+        .cc-textarea {
+            min-height: 145px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        .cc-field-hint {
+            margin: 0;
+            color: var(--cc-muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .cc-character-count {
+            align-self: flex-end;
+            color: var(--cc-muted);
+            font-size: 11px;
+        }
+
+        /* COURSE COVER */
+
+        .cc-upload-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 220px;
+            padding: 24px 16px;
+            background: #FAFCFC;
+            border: 1.5px dashed #B8D8D3;
+            border-radius: 14px;
+            cursor: pointer;
+            text-align: center;
+            font-family: "Poppins", sans-serif;
+            transition: background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .cc-upload-zone:hover,
+        .cc-upload-zone.cc-drag-active {
+            background: #EFF9F7;
+            border-color: var(--cc-mint);
+        }
+
+        .cc-upload-zone:focus-visible {
+            outline: 2px solid var(--cc-mint);
+            outline-offset: 3px;
+        }
+
+        .cc-upload-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            background: var(--cc-aqua);
+            color: #398C80;
+            border-radius: 14px;
+        }
+
+        .cc-upload-icon svg {
+            width: 27px;
+            height: 27px;
+        }
+
+        .cc-upload-zone strong {
+            color: var(--cc-navy);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .cc-upload-zone span:not(.cc-upload-icon) {
+            color: var(--cc-muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .cc-upload-zone .cc-browse-text {
+            color: #D45E63 !important;
+            font-weight: 600;
+        }
+
+        .cc-cover-preview {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            background: var(--cc-aqua);
+        }
+
+        .cc-cover-preview img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cc-remove-cover {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 9px;
+            background: rgba(31, 45, 61, 0.8);
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+
+        .cc-remove-cover svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .cc-cover-name {
+            margin: 12px 0 0;
+            color: var(--cc-muted);
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        /* VISIBILITY OPTIONS */
+
+        .cc-visibility-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .cc-radio-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid var(--cc-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .cc-radio-option:has(input:checked) {
+            border-color: var(--cc-mint);
+            background: #F2FAF8;
+        }
+
+        .cc-radio-option input {
+            width: 16px;
+            height: 16px;
+            margin: 3px 0 0;
+            accent-color: var(--cc-mint);
+            flex-shrink: 0;
+        }
+
+        .cc-radio-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cc-radio-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 5px;
+            color: var(--cc-navy);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .cc-radio-title svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .cc-radio-description {
+            display: block;
+            color: var(--cc-muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* INFORMATION BOX */
+
+        .cc-info-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #F0F9F7;
+            border: 1px solid #D4ECE7;
+            border-radius: 12px;
+        }
+
+        .cc-info-box>svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: #398C80;
+        }
+
+        .cc-info-box strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--cc-navy);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .cc-info-box p {
+            margin: 0;
+            color: var(--cc-muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* FORM ACTIONS */
+
+        .cc-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 20px 24px;
+            background: #FFFFFF;
+            border: 1px solid var(--cc-border);
+            border-radius: 16px;
+        }
+
+        .cc-actions-note {
+            margin: 0;
+            color: var(--cc-muted);
+            font-size: 12px;
+        }
+
+        .cc-action-buttons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cc-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 12px 20px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cc-btn svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .cc-btn-secondary {
+            background: #FFFFFF;
+            color: var(--cc-navy);
+            border-color: var(--cc-border);
+        }
+
+        .cc-btn-secondary:hover {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+        }
+
+        .cc-btn-draft {
+            background: #FFFFFF;
+            color: #D45E63;
+            border-color: var(--cc-coral);
+        }
+
+        .cc-btn-draft:hover {
+            background: #FFF4F4;
+        }
+
+        .cc-btn-primary {
+            background: var(--cc-coral);
+            color: #FFFFFF;
+            border-color: var(--cc-coral);
+        }
+
+        .cc-btn-primary:hover {
+            background: #E56B6F;
+            border-color: #E56B6F;
+        }
+
+        .cc-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ERROR MESSAGE */
+
+        .cc-error-message {
+            padding: 14px 18px;
+            background: #FFF1F2;
+            border: 1px solid #FECDD3;
+            border-radius: 10px;
+            color: #BE123C;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 1200px) {
+
+            .cc-form-layout {
+                grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+                gap: 18px;
+            }
+
+            .cc-card {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 1050px) {
+
+            .cc-form-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .cc-form-column {
+                gap: 20px;
+            }
+
+            .cc-cover-preview {
+                max-width: 500px;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .cc-hero {
+                padding: 22px;
+                border-radius: 16px;
+            }
+
+            .cc-hero h1 {
+                font-size: 24px;
+            }
+
+            .cc-hero-icon {
+                width: 58px;
+                height: 58px;
+                border-radius: 14px;
+            }
+
+            .cc-hero-icon svg {
+                width: 30px;
+                height: 30px;
+            }
+
+            .cc-card {
+                padding: 18px;
+            }
+
+            .cc-actions {
+                align-items: stretch;
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .cc-action-buttons {
+                justify-content: flex-end;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .cc-hero {
+                padding: 18px;
+            }
+
+            .cc-hero h1 {
+                font-size: 21px;
+            }
+
+            .cc-hero-icon {
+                display: none;
+            }
+
+            .cc-field-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .cc-card-heading h2 {
+                font-size: 15px;
+            }
+
+            .cc-action-buttons {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                width: 100%;
+            }
+
+            .cc-btn {
+                width: 100%;
+            }
+
+            .cc-upload-zone {
+                min-height: 190px;
+            }
+
+        }
+
+        /* CREATE COURSE SELECT FIELDS */
+
+        .create-course-page select.cc-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+
+            width: 100%;
+            height: 48px;
+            min-height: 48px;
+
+            padding: 12px 38px 12px 14px;
+
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+
+            background-color: #FFFFFF;
+
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 18px;
+
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            color: #1F2D3D;
+
+            cursor: pointer;
+        }
+
+        .create-course-page select.cc-select:focus {
+            border-color: #62C4B5;
+            box-shadow: 0 0 0 3px rgba(98, 196, 181, 0.13);
+            outline: none;
+        }
+
+        /* =========================================
+   CREATE COURSE SHARED LAYOUT OVERRIDES
+========================================= */
+
+        .create-course-page #teacherSidebar .sd-side-link.active {
+
+            background: #F0787B;
+            color: #FFFFFF;
+
+        }
+
+        .create-course-page #teacherSidebar .sd-side-link.active svg {
+
+            color: #FFFFFF;
+
+        }
+
+        .create-course-page #teacherSidebar .sd-side-link.active span {
+
+            color: #FFFFFF;
+
+        }
+
+        .create-course-page .sd-page {
+
+            min-width: 0;
+
+        }
+
+        .create-course-page .sd-main {
+
+            min-width: 0;
+
+        }
+
+        .create-course-page .sd-footer {
+
+            margin-top: 28px;
+            padding: 20px 0;
+
+            text-align: center;
+
+            font-size: 12px;
+            color: #64748B;
+
+        }
+
+        /* =========================================
+   RESPONSIVE SHARED LAYOUT
+========================================= */
+
+        @media (max-width: 900px) {
+
+            .create-course-page .sd-app {
+
+                display: block;
+
+            }
+
+            .create-course-page .sd-page {
+
+                width: 100%;
+                margin-left: 0;
+
+            }
+
+            .create-course-page #teacherSidebar {
+
+                position: fixed;
+
+                top: 0;
+                bottom: 0;
+                left: 0;
+
+                width: 260px;
+                max-width: 85vw;
+
+                height: 100dvh;
+
+                transform: translateX(-100%);
+
+                transition: transform 0.25s ease;
+
+                visibility: hidden;
+
+                z-index: 1100;
+
+                overflow-y: auto;
+
+            }
+
+            .create-course-page #teacherSidebar.cc-sidebar-open {
+
+                transform: translateX(0);
+
+                visibility: visible;
+
+            }
+
+            .create-course-page #teacherMenuBtn {
+
+                display: inline-flex;
+
+                align-items: center;
+                justify-content: center;
+
+            }
+
+            .create-course-page #teacherBackdrop {
+
+                position: fixed;
+
+                inset: 0;
+
+                background: rgba(31, 45, 61, 0.4);
+
+                z-index: 1090;
+
+            }
+
+            .create-course-page .sd-mobile-brand {
+
+                display: inline-flex;
+
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .create-course-page .cc-main {
+
+                padding-left: 16px;
+                padding-right: 16px;
+
+            }
+
+        }
+
+        /* =========================================
+            FULL WIDTH CREATE COURSE LAYOUT
+        ========================================= */
+
+        .create-course-page .cc-form-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 24px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .create-course-page .cc-form-layout>.cc-card {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            grid-column: 1 / -1;
+            box-sizing: border-box;
+        }
+
+
+        @media (max-width: 768px) {
+
+            .create-course-page .cc-form-layout {
+                gap: 16px;
+            }
+
+        }
+
+        /* =========================================
+       MATERIAL UPLOAD PROGRESS POPUP
+    ========================================= */
+
+        #eduUploadProgress {
+            position: fixed;
+            inset: 0;
+            width: min(380px, calc(100% - 32px));
+            max-height: 90vh;
+            margin: auto;
+            padding: 28px;
+            box-sizing: border-box;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            background: #FFFFFF;
+            color: #1F2D3D;
+            font-family: "Poppins", sans-serif;
+            text-align: center;
+            box-shadow: 0 20px 70px rgba(31, 45, 61, 0.18);
+        }
+
+        #eduUploadProgress::backdrop {
+            background: rgba(31, 45, 61, 0.45);
+            backdrop-filter: blur(3px);
+        }
+
+        #eduUploadProgress [hidden] {
+            display: none !important;
+        }
+
+        .edu-upload-loader {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 20px;
+            border: 5px solid #DFF3F2;
+            border-top-color: #62C4B5;
+            border-radius: 50%;
+            animation: eduUploadSpin 0.8s linear infinite;
+            box-sizing: border-box;
+        }
+
+        @keyframes eduUploadSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .edu-upload-result {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #DFF3F2;
+            color: #398C80;
+        }
+
+        .edu-upload-result svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        .edu-upload-result.is-error {
+            background: #FCE7E7;
+            color: #D45E63;
+        }
+
+        #eduUploadTitle {
+            margin: 0 0 10px;
+            font-size: 19px;
+            font-weight: 600;
+            color: #1F2D3D;
+        }
+
+        #eduUploadMessage {
+            margin: 0 0 20px;
+            color: #64748B;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .edu-upload-file {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            margin-bottom: 18px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .edu-upload-file-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #DFF3F2;
+            color: #398C80;
+        }
+
+        .edu-upload-file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #eduUploadFileName {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        #eduUploadFileSize {
+            display: block;
+            color: #64748B;
+            font-size: 11px;
+        }
+
+        .edu-upload-track {
+            height: 7px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #DFF3F2;
+        }
+
+        .edu-upload-bar {
+            width: 40%;
+            height: 100%;
+            border-radius: 20px;
+            background: #62C4B5;
+            animation: eduUploadProgress 1.2s ease-in-out infinite;
+        }
+
+        @keyframes eduUploadProgress {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(250%);
+            }
+        }
+
+        #eduUploadDone {
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #F0787B;
+            color: #FFFFFF !important;
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        #eduUploadDone:hover {
+            background: #E56B6F;
+        }
+
+        @media (max-width: 480px) {
+
+            #eduUploadProgress {
+                padding: 22px 18px;
+            }
+
+            #eduUploadTitle {
+                font-size: 17px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .edu-upload-loader,
+            .edu-upload-bar {
+                animation-duration: 3s;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body class="teacher-dashboard create-course-page">
+
+    <div class="sd-app">
+
+        <!-- SHARED SIDEBAR -->
+
+        <div data-layout="sidebar" data-layout-variant="teacher-courses">
+        </div>
+
+        <div class="sd-page">
+
+            <!-- SHARED NAVBAR -->
+
+            <div data-layout="navbar" data-layout-variant="teacher-assessment">
+            </div>
+
+            <main class="sd-main cc-main">
+
+                <div class="cc-container">
+
+                    <!-- BACK LINK -->
+
+                    <a href="MyCourses.html" class="cc-back-link">
+
+                        <i data-lucide="arrow-left"></i>
+
+                        Back to My Courses
+
+                    </a>
+
+                    <!-- PAGE HEADER -->
+
+                    <section class="cc-hero">
+
+                        <div>
+
+                            <p class="cc-eyebrow">
+                                TEACHER WORKSPACE
+                            </p>
+
+                            <h1 id="ccPageTitle">
+                                Create New Course
+                            </h1>
+
+                            <p id="ccPageDescription">
+                                Set up your course information and settings.
+                            </p>
+
+                        </div>
+
+                        <div class="cc-hero-icon">
+
+                            <i data-lucide="book-open"></i>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ERROR MESSAGE -->
+
+                    <div class="cc-error-message" id="ccErrorMessage" role="alert" hidden>
+                    </div>
+
+                    <!-- COURSE FORM -->
+
+                    <form class="cc-form" id="ccCourseForm">
+
+                        <div class="cc-form-layout">
+
+                            <!-- LEFT COLUMN -->
+
+                            <div class="cc-form-column">
+
+                                <!-- COURSE INFORMATION -->
+
+                                <section class="cc-card">
+
+                                    <div class="cc-card-heading">
+
+                                        <div class="cc-heading-icon">
+
+                                            <i data-lucide="book-open"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <h2>Course Information</h2>
+
+                                            <p>
+                                                Enter the basic details
+                                                of your course.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="cc-fields">
+
+                                        <!-- COURSE TITLE -->
+
+                                        <div class="cc-field">
+
+                                            <label class="cc-label" for="ccCourseTitle">
+
+                                                Course Title
+
+                                                <span class="cc-required">
+                                                    *
+                                                </span>
+
+                                            </label>
+
+                                            <input class="cc-input" id="ccCourseTitle" type="text" maxlength="100"
+                                                placeholder="e.g. Database Systems" required>
+
+                                            <p class="cc-field-hint">
+
+                                                Choose a clear and
+                                                descriptive course title.
+
+                                            </p>
+
+                                        </div>
+
+                                        <!-- DESCRIPTION -->
+
+                                        <div class="cc-field">
+
+                                            <label class="cc-label" for="ccCourseDescription">
+
+                                                Course Description
+
+                                                <span class="cc-required">
+                                                    *
+                                                </span>
+
+                                            </label>
+
+                                            <textarea class="cc-textarea" id="ccCourseDescription" maxlength="1000"
+                                                placeholder="Describe what students will learn in this course..."
+                                                required></textarea>
+
+                                            <span class="cc-character-count" id="ccDescriptionCount">
+
+                                                0 / 1000
+
+                                            </span>
+
+                                        </div>
+
+                                        <div class="cc-field-row">
+
+                                            <!-- CATEGORY -->
+
+                                            <div class="cc-field">
+
+                                                <label class="cc-label" for="ccCategory">
+
+                                                    Category
+
+                                                    <span class="cc-required">
+                                                        *
+                                                    </span>
+
+                                                </label>
+
+                                                <select class="cc-select" id="ccCategory" required>
+
+                                                    <option value="">
+                                                        Select category
+                                                    </option>
+
+                                                    <option value="Computer Science">
+                                                        Computer Science
+                                                    </option>
+
+                                                    <option value="Information Technology">
+                                                        Information Technology
+                                                    </option>
+
+                                                    <option value="Engineering">
+                                                        Engineering
+                                                    </option>
+
+                                                    <option value="Mathematics">
+                                                        Mathematics
+                                                    </option>
+
+                                                    <option value="Business">
+                                                        Business
+                                                    </option>
+
+                                                    <option value="Languages">
+                                                        Languages
+                                                    </option>
+
+                                                    <option value="Other">
+                                                        Other
+                                                    </option>
+
+                                                </select>
+
+                                            </div>
+
+                                            <!-- LEVEL -->
+
+                                            <div class="cc-field">
+
+                                                <label class="cc-label" for="ccLevel">
+
+                                                    Course Level
+
+                                                    <span class="cc-required">
+                                                        *
+                                                    </span>
+
+                                                </label>
+
+                                                <select class="cc-select" id="ccLevel" required>
+
+                                                    <option value="">
+                                                        Select level
+                                                    </option>
+
+                                                    <option value="Beginner">
+                                                        Beginner
+                                                    </option>
+
+                                                    <option value="Intermediate">
+                                                        Intermediate
+                                                    </option>
+
+                                                    <option value="Advanced">
+                                                        Advanced
+                                                    </option>
+
+                                                    <option value="All Levels">
+                                                        All Levels
+                                                    </option>
+
+                                                </select>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- LANGUAGE -->
+
+                                        <div class="cc-field">
+
+                                            <label class="cc-label" for="ccLanguage">
+
+                                                Course Language
+
+                                            </label>
+
+                                            <select class="cc-select" id="ccLanguage">
+
+                                                <option value="English">
+                                                    English
+                                                </option>
+
+                                                <option value="Arabic">
+                                                    Arabic
+                                                </option>
+
+                                                <option value="Arabic & English">
+                                                    Arabic &amp; English
+                                                </option>
+
+                                            </select>
+
+                                        </div>
+
+                                    </div>
+
+                                </section>
+
+
+                                <!-- COURSE VISIBILITY -->
+
+                                <section class="cc-card">
+
+                                    <div class="cc-card-heading">
+
+                                        <div class="cc-heading-icon">
+
+                                            <i data-lucide="globe"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <h2>Course Visibility</h2>
+
+                                            <p>
+                                                Control who can access
+                                                your course.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="cc-visibility-options">
+
+                                        <label class="cc-radio-option">
+
+                                            <input type="radio" name="ccVisibility" value="public" checked>
+
+                                            <span class="cc-radio-content">
+
+                                                <span class="cc-radio-title">
+
+                                                    <i data-lucide="globe"></i>
+
+                                                    Public Course
+
+                                                </span>
+
+                                                <span class="cc-radio-description">
+
+                                                    Students can discover
+                                                    and enroll in this course
+                                                    once it is published.
+
+                                                </span>
+
+                                            </span>
+
+                                        </label>
+
+                                        <label class="cc-radio-option">
+
+                                            <input type="radio" name="ccVisibility" value="private">
+
+                                            <span class="cc-radio-content">
+
+                                                <span class="cc-radio-title">
+
+                                                    <i data-lucide="lock"></i>
+
+                                                    Private Course
+
+                                                </span>
+
+                                                <span class="cc-radio-description">
+
+                                                    Access is limited to
+                                                    authorized students.
+
+                                                </span>
+
+                                            </span>
+
+                                        </label>
+
+                                    </div>
+
+                                </section>
+
+                            </div>
+
+                            <!-- RIGHT COLUMN -->
+
+                            <div class="cc-form-column">
+
+                                <!-- COURSE COVER -->
+
+                                <section class="cc-card">
+
+                                    <div class="cc-card-heading">
+
+                                        <div class="cc-heading-icon">
+
+                                            <i data-lucide="image"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <h2>Course Cover</h2>
+
+                                            <p>
+                                                Add an image for your course.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <input type="file" id="ccCoverInput" accept="image/jpeg,image/png,image/webp"
+                                        hidden>
+
+                                    <button type="button" class="cc-upload-zone" id="ccUploadZone">
+
+                                        <span class="cc-upload-icon">
+
+                                            <i data-lucide="image-plus"></i>
+
+                                        </span>
+
+                                        <strong>
+                                            Drag &amp; drop your image
+                                        </strong>
+
+                                        <span>
+                                            or
+                                            <span class="cc-browse-text">
+                                                browse files
+                                            </span>
+                                        </span>
+
+                                        <span>
+                                            JPG, PNG or WEBP
+                                            <br>
+                                            Maximum file size: 5 MB
+                                        </span>
+
+                                    </button>
+
+                                    <div class="cc-cover-preview" id="ccCoverPreview" hidden>
+
+                                        <img id="ccPreviewImage" alt="Course cover preview">
+
+                                        <button type="button" class="cc-remove-cover" id="ccRemoveCover"
+                                            aria-label="Remove course cover">
+
+                                            <i data-lucide="x"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                    <p class="cc-cover-name" id="ccCoverName" hidden>
+                                    </p>
+
+                                    <p class="cc-field-hint" style="margin-top: 14px;">
+
+                                        Recommended image ratio: 16:9.
+                                        A cover image is optional.
+
+                                    </p>
+
+                                </section>
+
+                                <!-- NEXT STEPS -->
+
+                                <section class="cc-info-box">
+
+                                    <i data-lucide="info"></i>
+
+                                    <div>
+
+                                        <strong>What's next?</strong>
+
+                                        <p>
+
+                                            After creating your course,
+                                            open it from My Courses to
+                                            add sections, upload videos
+                                            and PDF materials, and organize
+                                            your learning content.
+
+                                        </p>
+
+                                    </div>
+
+                                </section>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FORM ACTIONS -->
+
+                        <div class="cc-actions">
+
+                            <p class="cc-actions-note">
+
+                                <span class="cc-required">*</span>
+
+                                Required fields
+
+                            </p>
+
+                            <div class="cc-action-buttons">
+
+                                <a href="MyCourses.html" class="cc-btn cc-btn-secondary">
+
+                                    Cancel
+
+                                </a>
+
+                                <button type="submit" class="cc-btn cc-btn-draft" id="ccSaveDraft" data-status="draft">
+
+                                    <i data-lucide="file-text"></i>
+
+                                    Save as Draft
+
+                                </button>
+
+                                <button type="submit" class="cc-btn cc-btn-primary" id="ccCreateCourse"
+                                    data-status="published">
+
+                                    <i data-lucide="plus-circle"></i>
+
+                                    <span id="ccSubmitText">
+                                        Create Course
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- SHARED FOOTER -->
+
+                <div data-layout="footer" data-layout-variant="student">
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+     COURSE SAVING POPUP
+====================================== -->
+
+
+    <dialog id="eduUploadProgress" aria-labelledby="eduUploadTitle">
+
+        <div class="edu-upload-loader" id="eduUploadLoader">
+        </div>
+
+        <div class="edu-upload-result" id="eduUploadResult" hidden>
+        </div>
+
+        <h2 id="eduUploadTitle">
+            Saving Course...
+        </h2>
+
+        <p id="eduUploadMessage" role="status" aria-live="polite">
+            Please wait while your course information is being saved.
+        </p>
+
+        <div class="edu-upload-file">
+
+            <span class="edu-upload-file-icon">
+                <i data-lucide="file"></i>
+            </span>
+
+            <div class="edu-upload-file-info">
+
+                <strong id="eduUploadFileName"></strong>
+
+                <small id="eduUploadFileSize"></small>
+
+            </div>
+
+        </div>
+
+        <div class="edu-upload-track" id="eduUploadTrack">
+
+            <div class="edu-upload-bar"></div>
+
+        </div>
+
+        <button type="button" id="eduUploadDone" hidden>
+
+            Done
+
+        </button>
+
+    </dialog>
+
+    <!-- SHARED LIBRARIES -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer>
+    </script>
+
+    <script src="../../public/js/layout.js" defer></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+            (() => {
+
+                const $ = id => document.getElementById(id);
+
+                const popup = $("eduUploadProgress");
+
+                let busy = false;
+
+                function refreshIcons() {
+
+                    window.lucide?.createIcons();
+
+                }
+
+                function formatSize(bytes) {
+
+                    if (bytes < 1024) {
+                        return bytes + " B";
+                    }
+
+                    if (bytes < 1024 * 1024) {
+                        return (bytes / 1024).toFixed(1) + " KB";
+                    }
+
+                    return (
+                        bytes / (1024 * 1024)
+                    ).toFixed(1) + " MB";
+
+                }
+
+                function start(file, title, message) {
+
+                    busy = true;
+
+                    $("eduUploadTitle").textContent =
+                        title || "Saving Course...";
+
+                    $("eduUploadMessage").textContent =
+                        message || "Please wait.";
+
+                    $("eduUploadFileName").textContent =
+                        file?.name || "Course information";
+
+                    $("eduUploadFileSize").textContent =
+                        typeof file?.size === "number"
+                            ? formatSize(file.size)
+                            : "";
+
+                    $("eduUploadLoader").hidden = false;
+
+                    $("eduUploadTrack").hidden = false;
+
+                    $("eduUploadResult").hidden = true;
+
+                    $("eduUploadDone").hidden = true;
+
+                    if (!popup.open) {
+
+                        popup.showModal();
+
+                    }
+
+                    refreshIcons();
+
+                }
+
+                function finish(title, message, error = false) {
+
+                    busy = false;
+
+                    $("eduUploadLoader").hidden = true;
+
+                    $("eduUploadTrack").hidden = true;
+
+                    const result = $("eduUploadResult");
+
+                    result.hidden = false;
+
+                    result.classList.toggle(
+                        "is-error",
+                        error
+                    );
+
+                    result.innerHTML = error
+                        ? '<i data-lucide="circle-alert"></i>'
+                        : '<i data-lucide="circle-check"></i>';
+
+                    $("eduUploadTitle").textContent = title;
+
+                    $("eduUploadMessage").textContent = message;
+
+                    $("eduUploadDone").hidden = false;
+
+                    // REOPEN SUCCESS POPUP
+
+                    if (!popup.open) {
+
+                        popup.showModal();
+
+                    }
+
+                    refreshIcons();
+
+                }
+
+                function close() {
+
+                    busy = false;
+
+                    if (popup.open) {
+
+                        popup.close();
+
+                    }
+
+                }
+
+                $("eduUploadDone").addEventListener(
+                    "click",
+                    close
+                );
+
+                popup.addEventListener("cancel", event => {
+
+                    if (busy) {
+
+                        event.preventDefault();
+
+                    }
+
+                });
+
+                /* Allow the browser to display the loader
+                   before starting a file operation. */
+
+                function paint() {
+
+                    return new Promise(resolve => {
+
+                        requestAnimationFrame(() => {
+
+                            requestAnimationFrame(resolve);
+
+                        });
+
+                    });
+
+                }
+
+                window.eduMaterialUI = {
+
+                    start,
+                    finish,
+                    close,
+                    paint
+
+                };
+
+            })();
+
+            /* =========================================
+               STORAGE CONFIGURATION
+            ========================================= */
+
+            const STORAGE_KEY = "edusaas.teacher.courses.v1";
+            const DATABASE_NAME = "edusaas.teacher.files.v1";
+            const DATABASE_VERSION = 1;
+            const FILE_STORE = "files";
+
+            const MAX_COVER_SIZE = 5 * 1024 * 1024;
+
+            /* =========================================
+               DOM ELEMENTS
+            ========================================= */
+
+            const $ = id => document.getElementById(id);
+
+            const form = $("ccCourseForm");
+            const titleInput = $("ccCourseTitle");
+            const descriptionInput = $("ccCourseDescription");
+            const categoryInput = $("ccCategory");
+            const levelInput = $("ccLevel");
+            const languageInput = $("ccLanguage");
+
+            const coverInput = $("ccCoverInput");
+            const uploadZone = $("ccUploadZone");
+            const coverPreview = $("ccCoverPreview");
+            const previewImage = $("ccPreviewImage");
+            const coverName = $("ccCoverName");
+
+            const createButton = $("ccCreateCourse");
+            const draftButton = $("ccSaveDraft");
+            const errorMessage = $("ccErrorMessage");
+
+
+            /* =========================================
+               PAGE STATE
+            ========================================= */
+
+            const params = new URLSearchParams(window.location.search);
+
+            const courseId = params.get("courseId");
+            const isEditMode = Boolean(courseId);
+
+            let existingCourse = null;
+            let selectedCover = null;
+            let existingCoverId = null;
+            let coverRemoved = false;
+            let previewUrl = null;
+            let isSaving = false;
+            let isReady = false;
+
+
+            /* =========================================
+               GENERAL HELPERS
+            ========================================= */
+
+            function generateId() {
+
+                return window.crypto?.randomUUID?.() ||
+                    Date.now().toString(36) +
+                    Math.random().toString(36).slice(2);
+
+            }
+
+            function refreshIcons() {
+
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+
+            }
+
+            function showError(message) {
+
+                errorMessage.textContent = message;
+                errorMessage.hidden = false;
+
+                errorMessage.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
+
+            }
+
+            function clearError() {
+
+                errorMessage.hidden = true;
+                errorMessage.textContent = "";
+
+            }
+
+
+            function updateDescriptionCount() {
+
+                $("ccDescriptionCount").textContent =
+                    `${descriptionInput.value.length} / 1000`;
+
+            }
+
+            /* =========================================
+               COURSE STORAGE
+            ========================================= */
+
+            function getCourses() {
+
+                const stored = localStorage.getItem(STORAGE_KEY);
+
+                if (!stored) return [];
+
+                const courses = JSON.parse(stored);
+
+                if (!Array.isArray(courses)) {
+                    throw new Error("Invalid course storage.");
+                }
+
+                return courses;
+
+            }
+
+            function saveCourses(courses) {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(courses)
+                );
+
+            }
+
+            /* =========================================
+               INDEXEDDB FILE STORAGE
+            ========================================= */
+
+            function openDatabase() {
+
+                return new Promise((resolve, reject) => {
+
+                    const request = indexedDB.open(
+                        DATABASE_NAME,
+                        DATABASE_VERSION
+                    );
+
+                    request.onupgradeneeded = () => {
+
+                        const database = request.result;
+
+                        if (!database.objectStoreNames.contains(FILE_STORE)) {
+
+                            database.createObjectStore(FILE_STORE);
+
+                        }
+
+                    };
+
+                    request.onsuccess = () => {
+                        resolve(request.result);
+                    };
+
+                    request.onerror = () => {
+                        reject(request.error);
+                    };
+
+                });
+
+            }
+
+            async function fileOperation(mode, operation) {
+
+                const database = await openDatabase();
+
+                return new Promise((resolve, reject) => {
+
+                    try {
+
+                        const transaction = database.transaction(
+                            FILE_STORE,
+                            mode
+                        );
+
+                        const store = transaction.objectStore(FILE_STORE);
+
+                        const request = operation(store);
+
+                        transaction.oncomplete = () => {
+
+                            const result = request.result;
+
+                            database.close();
+
+                            resolve(result);
+
+                        };
+
+                        transaction.onerror = () => {
+
+                            database.close();
+
+                            reject(transaction.error);
+
+                        };
+
+                        transaction.onabort = () => {
+
+                            database.close();
+
+                            reject(
+                                transaction.error ||
+                                new Error("File operation cancelled.")
+                            );
+
+                        };
+
+                    } catch (error) {
+
+                        database.close();
+
+                        reject(error);
+
+                    }
+
+                });
+
+            }
+
+            function saveFile(id, file) {
+
+                return fileOperation(
+                    "readwrite",
+                    store => store.put(file, id)
+                );
+
+            }
+
+            function getFile(id) {
+
+                return fileOperation(
+                    "readonly",
+                    store => store.get(id)
+                );
+
+            }
+
+            function deleteFile(id) {
+
+                return fileOperation(
+                    "readwrite",
+                    store => store.delete(id)
+                );
+
+            }
+
+            /* =========================================
+               SAVING STATE
+            ========================================= */
+
+            function setSavingState(saving) {
+
+                isSaving = saving;
+
+                createButton.disabled = saving || !isReady;
+                draftButton.disabled = saving || !isReady;
+
+                $("ccSubmitText").textContent = saving
+                    ? "Saving..."
+                    : isEditMode
+                        ? "Save Changes"
+                        : "Create Course";
+
+            }
+
+            /* =========================================
+               COVER IMAGE
+            ========================================= */
+
+            function revokePreviewUrl() {
+
+                if (previewUrl) {
+
+                    URL.revokeObjectURL(previewUrl);
+
+                    previewUrl = null;
+
+                }
+
+            }
+
+            function displayCover(file, name) {
+
+                revokePreviewUrl();
+
+                previewUrl = URL.createObjectURL(file);
+
+                previewImage.src = previewUrl;
+
+                coverPreview.hidden = false;
+                uploadZone.hidden = true;
+
+                coverName.textContent = name || "Course cover";
+                coverName.hidden = false;
+
+            }
+
+            function handleCoverSelection(file) {
+
+                if (!file || isSaving) return;
+
+                clearError();
+
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+
+                    showError(
+                        "Please select a JPG, PNG or WEBP image."
+                    );
+
+                    coverInput.value = "";
+
+                    return;
+
+                }
+
+                if (file.size > MAX_COVER_SIZE) {
+
+                    showError(
+                        "The cover image must not exceed 5 MB."
+                    );
+
+                    coverInput.value = "";
+
+                    return;
+
+                }
+
+                selectedCover = file;
+                coverRemoved = false;
+
+                displayCover(file, file.name);
+
+            }
+
+            function removeCover() {
+
+                if (isSaving) return;
+
+                selectedCover = null;
+                coverRemoved = true;
+
+                coverInput.value = "";
+
+                revokePreviewUrl();
+
+                previewImage.removeAttribute("src");
+
+                coverPreview.hidden = true;
+                uploadZone.hidden = false;
+
+                coverName.hidden = true;
+                coverName.textContent = "";
+
+            }
+
+
+            /* =========================================
+               LOAD EXISTING COURSE
+            ========================================= */
+
+            async function loadExistingCourse() {
+
+                const courses = getCourses();
+
+                existingCourse = courses.find(
+                    course => String(course.id) === String(courseId)
+                );
+
+                if (!existingCourse) {
+
+                    throw new Error("This course could not be found.");
+
+                }
+
+                document.title = "Edit Course | EduSaaS";
+
+                $("ccPageTitle").textContent = "Edit Course";
+
+                $("ccPageDescription").textContent =
+                    "Update your course information and settings.";
+
+                titleInput.value = existingCourse.title || "";
+
+                descriptionInput.value =
+                    existingCourse.description || "";
+
+                categoryInput.value = existingCourse.category || "";
+
+                levelInput.value = existingCourse.level || "";
+
+                languageInput.value =
+                    existingCourse.language || "English";
+
+                const visibility = existingCourse.visibility || "public";
+
+                document.querySelectorAll(
+                    'input[name="ccVisibility"]'
+                ).forEach(input => {
+
+                    input.checked = input.value === visibility;
+
+                });
+
+
+                existingCoverId = existingCourse.coverId || null;
+
+                if (existingCoverId) {
+
+                    try {
+
+                        const file = await getFile(existingCoverId);
+
+                        if (file) {
+
+                            displayCover(
+                                file,
+                                existingCourse.coverName
+                            );
+
+                        }
+
+                    } catch (error) {
+
+                        console.error(
+                            "Unable to load course cover:",
+                            error
+                        );
+
+                    }
+
+                }
+
+            }
+
+            /* =========================================
+               CREATE / UPDATE COURSE
+            ========================================= */
+
+            async function handleSubmit(event) {
+
+                event.preventDefault();
+
+                if (isSaving || !isReady) return;
+
+                if (isEditMode && !existingCourse) {
+
+                    showError("Course not found.");
+
+                    return;
+
+                }
+
+                clearError();
+
+                const title = titleInput.value.trim();
+
+                const description = descriptionInput.value.trim();
+
+                if (!title || !description) {
+
+                    showError(
+                        "Please enter a course title and description."
+                    );
+
+                    return;
+
+                }
+
+                if (!form.reportValidity()) return;
+
+                const visibility = document.querySelector(
+                    'input[name="ccVisibility"]:checked'
+                )?.value || "public";
+
+                const status =
+                    event.submitter?.dataset.status === "draft"
+
+                        ? "draft"
+
+                        : "published";
+
+
+                const coverSnapshot = selectedCover;
+
+                const removeCoverSnapshot = coverRemoved;
+
+                const metadata = {
+
+                    title: title,
+
+                    description: description,
+
+                    category: categoryInput.value,
+
+                    level: levelInput.value,
+
+                    language: languageInput.value,
+
+                    visibility: visibility,
+
+                    status: status
+
+                };
+
+                let newCoverId = existingCoverId;
+
+                let newCoverName = existingCourse?.coverName || "";
+
+                const uploadedFileIds = [];
+
+                let courseSaved = false;
+
+                setSavingState(true);
+
+                window.eduMaterialUI.start(
+                    null,
+                    "Saving Course...",
+                    "Saving your course information and settings."
+                );
+
+                await window.eduMaterialUI.paint();
+
+                try {
+
+                    /* SAVE COVER */
+
+                    if (coverSnapshot) {
+
+                        newCoverId = generateId();
+
+                        await saveFile(newCoverId, coverSnapshot);
+
+                        uploadedFileIds.push(newCoverId);
+
+                        newCoverName = coverSnapshot.name;
+
+                    } else if (removeCoverSnapshot) {
+
+                        newCoverId = null;
+
+                        newCoverName = "";
+
+                    }
+
+
+                    /* GET LATEST COURSES */
+
+                    const courses = getCourses();
+
+                    const currentIndex = courses.findIndex(
+                        course => String(course.id) === String(courseId)
+                    );
+
+                    if (isEditMode && currentIndex === -1) {
+
+                        throw new Error("Course not found.");
+
+                    }
+
+                    const previousCourse = isEditMode
+                        ? courses[currentIndex]
+                        : null;
+
+                    /* BUILD COURSE DATA */
+
+                    const courseData = {
+
+                        ...(previousCourse || {}),
+
+                        id: previousCourse?.id || generateId(),
+
+                        ...metadata,
+
+                        coverId: newCoverId,
+
+                        coverName: newCoverName,
+
+                        partitions: previousCourse?.partitions || [],
+
+                        createdAt:
+                            previousCourse?.createdAt ||
+                            new Date().toISOString(),
+
+                        updatedAt: new Date().toISOString()
+
+                    };
+
+                    if (isEditMode) {
+
+                        courses[currentIndex] = courseData;
+
+                    } else {
+
+                        courses.unshift(courseData);
+
+                    }
+
+                    saveCourses(courses);
+
+                    courseSaved = true;
+
+                    /* CLEAN UP UNUSED FILES */
+
+                    const retainedIds = new Set();
+
+                    courses.forEach(course => {
+
+                        if (course.coverId) {
+
+                            retainedIds.add(course.coverId);
+
+                        }
+
+                        (course.partitions || []).forEach(section => {
+
+                            (section.materials || []).forEach(material => {
+
+                                if (material.fileId) {
+
+                                    retainedIds.add(material.fileId);
+
+                                }
+
+                            });
+
+                        });
+
+                    });
+
+                    const oldIds = new Set();
+
+                    if (previousCourse?.coverId) {
+
+                        oldIds.add(previousCourse.coverId);
+
+                    }
+
+                    (previousCourse?.partitions || []).forEach(section => {
+
+                        (section.materials || []).forEach(material => {
+
+                            if (material.fileId) {
+
+                                oldIds.add(material.fileId);
+
+                            }
+
+                        });
+
+                    });
+
+                    for (const id of oldIds) {
+
+                        if (!retainedIds.has(id)) {
+
+                            try {
+
+                                await deleteFile(id);
+
+                            } catch (error) {
+
+                                console.warn(
+                                    "Unable to remove old file:",
+                                    error
+                                );
+
+                            }
+
+                        }
+
+                    }
+
+
+                    /* REDIRECT */
+
+                    window.location.href = "MyCourses.html";
+
+                } catch (error) {
+
+                    if (!courseSaved) {
+
+                        for (const id of uploadedFileIds) {
+
+                            try {
+
+                                await deleteFile(id);
+
+                            } catch (cleanupError) {
+
+                                console.error(cleanupError);
+
+                            }
+
+                        }
+
+                    }
+
+                    console.error("Course save failed:", error);
+
+                    showError(
+                        "Unable to save the course. " +
+                        "Please check your browser storage and try again."
+                    );
+
+                } finally {
+
+                    window.eduMaterialUI.close();
+
+                    if (!courseSaved) {
+
+                        setSavingState(false);
+
+                    }
+
+                }
+
+            }
+
+            /* =========================================
+               COURSE VISIBILITY POSITION
+            ========================================= */
+
+            function updateCourseVisibilityPosition() {
+
+                const layout = document.querySelector(".cc-form-layout");
+
+                const coverCard = $("ccCoverInput")
+                    ?.closest(".cc-card");
+
+                const visibilityCard = document.querySelector(
+                    ".cc-visibility-options"
+                )?.closest(".cc-card");
+
+                const infoBox = document.querySelector(".cc-info-box");
+
+                if (!layout) return;
+
+                const columns = layout.querySelectorAll(".cc-form-column");
+
+                columns.forEach(column => {
+
+                    while (column.firstChild) {
+
+                        layout.insertBefore(column.firstChild, column);
+
+                    }
+
+                    column.remove();
+
+                });
+
+                if (coverCard) {
+                    layout.appendChild(coverCard);
+                }
+
+                if (infoBox) {
+                    infoBox.remove();
+                }
+
+                if (visibilityCard) {
+                    layout.appendChild(visibilityCard);
+                }
+
+            }
+
+            /* =========================================
+               PAGE SIDEBAR
+            ========================================= */
+
+            function updateSidebar() {
+
+                const sidebar = $("teacherSidebar");
+
+                if (!sidebar) return;
+
+                const links = sidebar.querySelectorAll(
+                    ".sd-side-nav .sd-side-link"
+                );
+
+                links.forEach(link => {
+
+                    link.classList.remove("active");
+
+                    link.removeAttribute("aria-current");
+
+                    const text = link.querySelector("span")
+                        ?.textContent.trim();
+
+                    if (text === "Courses" || text === "My Courses") {
+
+                        const courseLink = document.createElement("a");
+
+                        courseLink.className = "sd-side-link active";
+
+                        courseLink.href = "MyCourses.html";
+
+                        courseLink.setAttribute(
+                            "aria-current",
+                            "page"
+                        );
+
+                        courseLink.innerHTML = `
+
+                    <i data-lucide="book-open"></i>
+
+                    <span>My Courses</span>
+
+                `;
+
+                        link.replaceWith(courseLink);
+
+                    }
+
+                });
+
+                refreshIcons();
+
+            }
+
+            /* =========================================
+               PAGE NAVBAR
+            ========================================= */
+
+            function updateNavbar() {
+
+                const searchInput = $("teacherSearchInput");
+
+                if (searchInput) {
+
+                    const searchWrapper = searchInput.closest(
+                        ".sd-search"
+                    );
+
+                    if (searchWrapper) {
+
+                        searchWrapper.hidden = true;
+
+                    }
+
+                }
+
+                const mobileBrand = document.querySelector(
+                    ".sd-mobile-brand"
+                );
+
+                if (mobileBrand) {
+
+                    mobileBrand.href = "MyCourses.html";
+
+                }
+
+                refreshIcons();
+
+            }
+
+            /* =========================================
+               RESPONSIVE SIDEBAR
+            ========================================= */
+
+            function initializeSidebarControls() {
+
+                const sidebar = $("teacherSidebar");
+
+                const menuButton = $("teacherMenuBtn");
+
+                const backdrop = $("teacherBackdrop");
+
+                if (!sidebar || !menuButton || !backdrop) return;
+
+                function setSidebarOpen(open) {
+
+                    sidebar.classList.toggle(
+                        "cc-sidebar-open",
+                        open
+                    );
+
+                    backdrop.hidden = !open;
+
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        String(open)
+                    );
+
+                }
+
+                menuButton.addEventListener("click", () => {
+
+                    const open = sidebar.classList.contains(
+                        "cc-sidebar-open"
+                    );
+
+                    setSidebarOpen(!open);
+
+                });
+
+                backdrop.addEventListener("click", () => {
+
+                    setSidebarOpen(false);
+
+                });
+
+                document.addEventListener("keydown", event => {
+
+                    if (event.key === "Escape") {
+
+                        setSidebarOpen(false);
+
+                    }
+
+                });
+
+                window.addEventListener("resize", () => {
+
+                    if (window.innerWidth > 900) {
+
+                        setSidebarOpen(false);
+
+                    }
+
+                });
+
+            }
+
+            /* =========================================
+               COVER EVENT LISTENERS
+            ========================================= */
+
+            descriptionInput.addEventListener(
+                "input",
+                updateDescriptionCount
+            );
+
+            uploadZone.addEventListener("click", event => {
+
+                if (event.target === coverInput) return;
+
+                if (event.target.closest("label")) return;
+
+                if (!isSaving) {
+
+                    coverInput.click();
+
+                }
+
+            });
+
+            coverInput.addEventListener("change", () => {
+
+                handleCoverSelection(coverInput.files[0]);
+
+            });
+
+            $("ccRemoveCover").addEventListener(
+                "click",
+                removeCover
+            );
+
+            uploadZone.addEventListener("dragover", event => {
+
+                event.preventDefault();
+
+                uploadZone.classList.add("cc-drag-active");
+
+            });
+
+            uploadZone.addEventListener("dragleave", () => {
+
+                uploadZone.classList.remove("cc-drag-active");
+
+            });
+
+            uploadZone.addEventListener("drop", event => {
+
+                event.preventDefault();
+
+                uploadZone.classList.remove("cc-drag-active");
+
+                handleCoverSelection(
+                    event.dataTransfer.files[0]
+                );
+
+            });
+
+            /* =========================================
+               COURSE FORM SUBMIT
+            ========================================= */
+
+            form.addEventListener("submit", handleSubmit);
+
+            window.addEventListener(
+                "pagehide",
+                revokePreviewUrl
+            );
+
+            /* =========================================
+               INITIALIZATION
+            ========================================= */
+
+            async function initialize() {
+
+                try {
+
+                    setSavingState(false);
+
+                    if (isEditMode) {
+
+                        await loadExistingCourse();
+
+                    }
+
+                    updateDescriptionCount();
+
+                    updateCourseVisibilityPosition();
+
+                    isReady = true;
+
+                    setSavingState(false);
+
+                    refreshIcons();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showError(
+                        "Unable to initialize the course form."
+                    );
+
+                    isReady = false;
+
+                    setSavingState(false);
+
+                }
+
+                try {
+
+                    if (window.eduLayouts?.ready) {
+
+                        await window.eduLayouts.ready;
+
+                    }
+
+                    updateSidebar();
+
+                    updateNavbar();
+
+                    initializeSidebarControls();
+
+                    refreshIcons();
+
+                } catch (error) {
+
+                    console.error(
+                        "Layout initialization:",
+                        error
+                    );
+
+                    refreshIcons();
+
+                }
+
+            }
+
+            initialize();
+
+        });
+    </script>
+
+</body>
+
+</html>

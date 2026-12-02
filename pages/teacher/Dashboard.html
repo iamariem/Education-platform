@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | EduSaaS</title>
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="../../styles/tokens.css">
+
+    <link rel="stylesheet"
+        href="../../public/css/components.css">
+
+    <link rel="stylesheet"
+        href="../../public/css/style.css">
+
+    <link rel="stylesheet"
+        href="../../public/css/responsive.css">
+
+    <style>
+
+        /* =================================
+           TEACHER DASHBOARD
+        ================================= */
+
+        .teacher-home-page {
+            --td-navy: #1F2D3D;
+            --td-coral: #F0787B;
+            --td-mint: #62C4B5;
+            --td-aqua: #DFF3F2;
+            --td-muted: #64748B;
+            --td-border: #E2E8F0;
+        }
+
+        .teacher-home-page [hidden] {
+            display: none !important;
+        }
+
+        .td-container {
+            width: 100%;
+            min-width: 0;
+            max-width: 1440px;
+            margin: 0 auto;
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* INTRO */
+
+        .td-intro {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .td-eyebrow {
+            margin: 0 0 8px;
+            color: var(--td-coral);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .td-intro h1 {
+            margin: 0 0 8px;
+            color: var(--td-navy);
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .td-intro-description {
+            margin: 0;
+            color: var(--td-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .td-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            padding: 10px 14px;
+            background: #FFFFFF;
+            border: 1px solid var(--td-border);
+            border-radius: 10px;
+            color: var(--td-muted);
+            font-size: 12px;
+        }
+
+        .td-date svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* STATISTICS */
+
+        .td-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .td-stat-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            min-height: 112px;
+            padding: 20px;
+            background: #FFFFFF;
+            border: 1px solid var(--td-border);
+            border-radius: 16px;
+            box-shadow: 0 3px 10px rgba(31, 45, 61, 0.04);
+        }
+
+        .td-stat-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+        }
+
+        .td-stat-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .td-icon-mint {
+            background: #DFF3F2;
+            color: #398C80;
+        }
+
+        .td-icon-blue {
+            background: #E8EEFC;
+            color: #6485C4;
+        }
+
+        .td-icon-coral {
+            background: #FDEBEC;
+            color: #D96870;
+        }
+
+        .td-icon-orange {
+            background: #FFF0E3;
+            color: #C58B4C;
+        }
+
+        .td-stat-info {
+            min-width: 0;
+        }
+
+        .td-stat-info strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--td-navy);
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .td-stat-info span {
+            display: block;
+            color: var(--td-muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* SECTIONS */
+
+        .td-section {
+            margin-bottom: 28px;
+            padding: 24px;
+            background: #FFFFFF;
+            border: 1px solid var(--td-border);
+            border-radius: 18px;
+            box-shadow: 0 3px 10px rgba(31, 45, 61, 0.04);
+        }
+
+        .td-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .td-section-heading h2 {
+            margin: 0 0 5px;
+            color: var(--td-navy);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .td-section-heading p {
+            margin: 0;
+            color: var(--td-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .td-view-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            color: var(--td-coral);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .td-view-all:hover {
+            color: #D96870;
+        }
+
+        .td-view-all svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* LISTS */
+
+        .td-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .td-list-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            min-width: 0;
+            padding: 16px;
+            background: #FFFFFF;
+            border: 1px solid var(--td-border);
+            border-radius: 14px;
+            text-decoration: none;
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .td-list-item:hover {
+            background: #F6FBFA;
+            border-color: var(--td-mint);
+        }
+
+        .td-course-cover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 112px;
+            height: 82px;
+            overflow: hidden;
+            background: var(--td-aqua);
+            color: #398C80;
+            border-radius: 10px;
+        }
+
+        .td-course-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .td-course-cover svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .td-assessment-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 13px;
+            background: #FDEBEC;
+            color: #D96870;
+        }
+
+        .td-assessment-icon svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .td-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .td-category {
+            display: block;
+            margin-bottom: 5px;
+            color: #398C80;
+            font-size: 11px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .td-item-info h3 {
+            margin: 0 0 6px;
+            color: var(--td-navy);
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .td-item-meta {
+            margin: 0;
+            color: var(--td-muted);
+            font-size: 11px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .td-status {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            background: var(--td-aqua);
+            color: #398C80;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .td-status.is-draft {
+            background: #FFF0E3;
+            color: #B77936;
+        }
+
+        .td-item-arrow {
+            display: flex;
+            flex-shrink: 0;
+            color: var(--td-muted);
+        }
+
+        .td-item-arrow svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        /* EMPTY STATE */
+
+        .td-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 230px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .td-empty-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            margin-bottom: 16px;
+            border-radius: 18px;
+            background: var(--td-aqua);
+            color: #398C80;
+        }
+
+        .td-empty-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .td-empty h3 {
+            margin: 0 0 8px;
+            color: var(--td-navy);
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .td-empty p {
+            margin: 0 0 18px;
+            color: var(--td-muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .td-primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            background: var(--td-coral);
+            color: #FFFFFF;
+            border: 0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .td-primary-btn:hover {
+            background: #E66B70;
+            color: #FFFFFF;
+        }
+
+        .td-primary-btn svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* NAVBAR TITLE */
+
+        .td-topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--td-navy);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .td-topbar-title svg {
+            width: 21px;
+            height: 21px;
+            color: #398C80;
+        }
+
+        .td-feedback {
+            padding: 14px;
+            margin-bottom: 20px;
+            background: #FFF0E3;
+            color: #92602F;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1200px) {
+
+            .td-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .td-topbar-title {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .td-intro {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .td-intro h1 {
+                font-size: 26px;
+            }
+
+            .td-stats {
+                gap: 10px;
+            }
+
+            .td-stat-card {
+                min-height: 100px;
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .td-stat-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+            }
+
+            .td-stat-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .td-stat-info strong {
+                font-size: 21px;
+            }
+
+            .td-stat-info span {
+                font-size: 10px;
+            }
+
+            .td-section {
+                padding: 16px;
+                border-radius: 14px;
+            }
+
+            .td-section-heading h2 {
+                font-size: 17px;
+            }
+
+            .td-list-item {
+                padding: 12px;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .td-course-cover {
+                width: 68px;
+                height: 62px;
+            }
+
+            .td-item-info {
+                flex-basis: 50%;
+            }
+
+            .td-item-info h3 {
+                font-size: 13px;
+            }
+
+            .td-status {
+                padding: 5px 8px;
+            }
+
+            .td-item-arrow {
+                margin-left: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="teacher-dashboard teacher-home-page">
+
+    <div class="sd-app">
+
+        <!-- SHARED SIDEBAR -->
+
+        <div data-layout="sidebar"
+            data-layout-variant="teacher-dashboard">
+        </div>
+
+        <div class="sd-page">
+
+            <!-- SHARED NAVBAR -->
+
+            <div data-layout="navbar"
+                data-layout-variant="teacher-dashboard">
+            </div>
+
+            <main class="sd-main">
+
+                <div class="td-container">
+
+                    <!-- INTRO -->
+
+                    <section class="td-intro">
+
+                        <div>
+
+                            <p class="td-eyebrow">
+                                YOUR TEACHING SPACE
+                            </p>
+
+                            <h1 id="tdGreeting">
+                                Hi Teacher
+                            </h1>
+
+                            <p class="td-intro-description">
+                                Manage your courses and track
+                                your teaching activity.
+                            </p>
+
+                        </div>
+
+                        <div class="td-date">
+
+                            <i data-lucide="calendar-days"></i>
+
+                            <span id="tdDate"></span>
+
+                        </div>
+
+                    </section>
+
+                    <p class="td-feedback"
+                        id="tdFeedback"
+                        role="status"
+                        hidden>
+                    </p>
+
+                    <!-- STATISTICS -->
+
+                    <section class="td-stats"
+                        aria-label="Teaching statistics">
+
+                        <article class="td-stat-card">
+
+                            <div class="td-stat-icon td-icon-mint">
+                                <i data-lucide="book-open"></i>
+                            </div>
+
+                            <div class="td-stat-info">
+
+                                <strong id="tdTotalCourses">
+                                    0
+                                </strong>
+
+                                <span>Total Courses</span>
+
+                            </div>
+
+                        </article>
+
+                        <article class="td-stat-card">
+
+                            <div class="td-stat-icon td-icon-blue">
+                                <i data-lucide="users"></i>
+                            </div>
+
+                            <div class="td-stat-info">
+
+                                <strong id="tdTotalStudents">
+                                    —
+                                </strong>
+
+                                <span>Enrolled Students</span>
+
+                            </div>
+
+                        </article>
+
+                        <article class="td-stat-card">
+
+                            <div class="td-stat-icon td-icon-coral">
+                                <i data-lucide="clipboard-check"></i>
+                            </div>
+
+                            <div class="td-stat-info">
+
+                                <strong id="tdTotalAssessments">
+                                    0
+                                </strong>
+
+                                <span>Total Assessments</span>
+
+                            </div>
+
+                        </article>
+
+                        <article class="td-stat-card">
+
+                            <div class="td-stat-icon td-icon-orange">
+                                <i data-lucide="bell"></i>
+                            </div>
+
+                            <div class="td-stat-info">
+
+                                <strong id="tdTotalNotifications">
+                                    0
+                                </strong>
+
+                                <span>New Notifications</span>
+
+                            </div>
+
+                        </article>
+
+                    </section>
+
+                    <!-- MY COURSES -->
+
+                    <section class="td-section">
+
+                        <div class="td-section-heading">
+
+                            <div>
+
+                                <h2>My Courses</h2>
+
+                                <p>
+                                    Manage your recently created courses.
+                                </p>
+
+                            </div>
+
+                            <a href="MyCourses.html"
+                                class="td-view-all">
+
+                                View all
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </a>
+
+                        </div>
+
+                        <div class="td-list"
+                            id="tdCoursesList">
+                        </div>
+
+                        <div class="td-empty"
+                            id="tdCoursesEmpty"
+                            hidden>
+
+                            <div class="td-empty-icon">
+                                <i data-lucide="book-open"></i>
+                            </div>
+
+                            <h3>No courses yet</h3>
+
+                            <p>
+                                Create your first course
+                                and start sharing your knowledge.
+                            </p>
+
+                            <a href="CreateCourses.html"
+                                class="td-primary-btn">
+
+                                <i data-lucide="plus"></i>
+
+                                Create Course
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <!-- RECENT ASSESSMENTS -->
+
+                    <section class="td-section">
+
+                        <div class="td-section-heading">
+
+                            <div>
+
+                                <h2>Recent Assessments</h2>
+
+                                <p>
+                                    Manage your latest quizzes
+                                    and assignments.
+                                </p>
+
+                            </div>
+
+                            <a href="Assessment.html"
+                                class="td-view-all">
+
+                                View all
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </a>
+
+                        </div>
+
+                        <div class="td-list"
+                            id="tdAssessmentsList">
+                        </div>
+
+                        <div class="td-empty"
+                            id="tdAssessmentsEmpty"
+                            hidden>
+
+                            <div class="td-empty-icon">
+                                <i data-lucide="clipboard-list"></i>
+                            </div>
+
+                            <h3>No assessments yet</h3>
+
+                            <p>
+                                Create an assessment to
+                                evaluate your students.
+                            </p>
+
+                            <a href="Assessment.html"
+                                class="td-primary-btn">
+
+                                <i data-lucide="plus"></i>
+
+                                Create Assessment
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- SHARED FOOTER -->
+
+                <div data-layout="footer"
+                    data-layout-variant="student">
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- SHARED LIBRARIES -->
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer>
+    </script>
+
+    <script
+        src="../../public/js/layout.js"
+        defer>
+    </script>
+
+    <script
+        src="../../public/js/api.js"
+        defer>
+    </script>
+
+    <!-- TEACHER DASHBOARD JAVASCRIPT -->
+
+    <script>
+
+        "use strict";
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            async () => {
+
+                /* =============================
+                   STORAGE
+                ============================= */
+
+                const COURSES_KEY =
+                    "edusaas.teacher.courses.v1";
+
+                const NOTIFICATIONS_KEY =
+                    "edusaas.teacher.notifications.v1";
+
+                const ASSESSMENTS_KEY =
+                    "edusaas.assessments.v1";
+
+                const $ = id =>
+                    document.getElementById(id);
+
+                let courses = [];
+
+                let assessments = [];
+
+                let coverUrls = [];
+
+                let renderVersion = 0;
+
+                /* =============================
+                   HELPERS
+                ============================= */
+
+                function readArray(key) {
+
+                    try {
+
+                        const data = JSON.parse(
+                            localStorage.getItem(key)
+                            || "[]"
+                        );
+
+                        return Array.isArray(data)
+                            ? data.filter(Boolean)
+                            : [];
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        return [];
+
+                    }
+
+                }
+
+                function createElement(
+                    tag,
+                    className = "",
+                    text = ""
+                ) {
+
+                    const element =
+                        document.createElement(tag);
+
+                    if (className) {
+
+                        element.className = className;
+
+                    }
+
+                    if (text) {
+
+                        element.textContent = text;
+
+                    }
+
+                    return element;
+
+                }
+
+                function createIcon(name) {
+
+                    const icon =
+                        document.createElement("i");
+
+                    icon.setAttribute(
+                        "data-lucide",
+                        name
+                    );
+
+                    icon.setAttribute(
+                        "aria-hidden",
+                        "true"
+                    );
+
+                    return icon;
+
+                }
+
+                function refreshIcons() {
+
+                    window.lucide?.createIcons();
+
+                }
+
+                function showFeedback(message) {
+
+                    $("tdFeedback").textContent =
+                        message;
+
+                    $("tdFeedback").hidden =
+                        !message;
+
+                }
+
+                function sortRecent(items) {
+
+                    return [...items].sort((a, b) => {
+
+                        const dateA =
+                            Date.parse(
+                                a.createdAt || a.updatedAt
+                            ) || 0;
+
+                        const dateB =
+                            Date.parse(
+                                b.createdAt || b.updatedAt
+                            ) || 0;
+
+                        return dateB - dateA;
+
+                    });
+
+                }
+
+                function getCourseName(courseId) {
+
+                    const course = courses.find(item =>
+
+                        String(item.id)
+                        === String(courseId)
+
+                    );
+
+                    return course?.title
+                        || "Course";
+
+                }
+
+                /* =============================
+                   COURSE COVER - INDEXED DB
+                ============================= */
+
+                function revokeCoverUrls() {
+
+                    coverUrls.forEach(url => {
+
+                        URL.revokeObjectURL(url);
+
+                    });
+
+                    coverUrls = [];
+
+                }
+
+                function getCoverFile(fileId) {
+
+                    return new Promise(resolve => {
+
+                        if (!fileId || !window.indexedDB) {
+
+                            resolve(null);
+
+                            return;
+
+                        }
+
+                        const request =
+                            indexedDB.open(
+                                "edusaas.teacher.files.v1",
+                                1
+                            );
+
+                        request.onupgradeneeded = () => {
+
+                            const db = request.result;
+
+                            if (
+                                !db.objectStoreNames
+                                    .contains("files")
+                            ) {
+
+                                db.createObjectStore("files");
+
+                            }
+
+                        };
+
+                        request.onerror = () => {
+
+                            resolve(null);
+
+                        };
+
+                        request.onsuccess = () => {
+
+                            const db = request.result;
+
+                            try {
+
+                                const transaction =
+                                    db.transaction(
+                                        "files",
+                                        "readonly"
+                                    );
+
+                                const fileRequest =
+                                    transaction
+                                        .objectStore("files")
+                                        .get(fileId);
+
+                                fileRequest.onsuccess = () => {
+
+                                    resolve(
+                                        fileRequest.result
+                                        || null
+                                    );
+
+                                };
+
+                                fileRequest.onerror = () => {
+
+                                    resolve(null);
+
+                                };
+
+                                transaction.oncomplete = () => {
+
+                                    db.close();
+
+                                };
+
+                                transaction.onabort = () => {
+
+                                    db.close();
+
+                                    resolve(null);
+
+                                };
+
+                            } catch (error) {
+
+                                db.close();
+
+                                resolve(null);
+
+                            }
+
+                        };
+
+                    });
+
+                }
+
+                async function renderCover(
+                    container,
+                    course,
+                    version
+                ) {
+
+                    if (!course.coverId) return;
+
+                    const file = await getCoverFile(
+                        course.coverId
+                    );
+
+                    if (
+                        !(file instanceof Blob)
+                        || version !== renderVersion
+                        || !container.isConnected
+                    ) {
+
+                        return;
+
+                    }
+
+                    const url =
+                        URL.createObjectURL(file);
+
+                    coverUrls.push(url);
+
+                    const image =
+                        document.createElement("img");
+
+                    image.src = url;
+
+                    image.alt =
+                        course.title || "Course cover";
+
+                    image.onerror = () => {
+
+                        container.replaceChildren(
+                            createIcon("book-open")
+                        );
+
+                        refreshIcons();
+
+                    };
+
+                    container.replaceChildren(image);
+
+                }
+
+                /* =============================
+                   LOAD ASSESSMENTS
+                ============================= */
+
+                async function loadAssessments() {
+
+                    try {
+
+                        const api =
+                            window.eduApi?.assessment;
+
+                        if (api?.getSavedAssessments) {
+
+                            const result =
+                                await api.getSavedAssessments();
+
+                            if (Array.isArray(result.data)) {
+
+                                return result.data.filter(
+                                    Boolean
+                                );
+
+                            }
+
+                        }
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                    }
+
+                    return readArray(
+                        ASSESSMENTS_KEY
+                    );
+
+                }
+
+                /* =============================
+                   STATISTICS
+                ============================= */
+
+                function renderStatistics() {
+
+                    $("tdTotalCourses").textContent =
+                        courses.length;
+
+                    $("tdTotalAssessments").textContent =
+                        assessments.length;
+
+                    const notifications =
+                        readArray(NOTIFICATIONS_KEY);
+
+                    const unread =
+                        notifications.filter(item =>
+
+                            item.type !== "announcement"
+                            && !item.read
+
+                        ).length;
+
+                    $("tdTotalNotifications").textContent =
+                        unread;
+
+                    /*
+                       Enrollment records are not connected
+                       to a verified teacher data source yet.
+                    */
+
+                    $("tdTotalStudents").textContent =
+                        courses.length === 0
+                            ? "0"
+                            : "—";
+
+                    $("tdTotalStudents").title =
+                        courses.length === 0
+                            ? "No courses created yet"
+                            : "Enrollment data is not connected yet";
+
+                }
+
+                /* =============================
+                   STATUS BADGE
+                ============================= */
+
+                function createStatus(status) {
+
+                    const badge = createElement(
+                        "span",
+                        "td-status",
+                        status || "draft"
+                    );
+
+                    badge.classList.toggle(
+                        "is-draft",
+                        status !== "published"
+                    );
+
+                    return badge;
+
+                }
+
+                function createArrow() {
+
+                    const arrow = createElement(
+                        "span",
+                        "td-item-arrow"
+                    );
+
+                    arrow.append(
+                        createIcon("chevron-right")
+                    );
+
+                    return arrow;
+
+                }
+
+                /* =============================
+                   RECENT COURSES
+                ============================= */
+
+                function renderCourses() {
+
+                    revokeCoverUrls();
+
+                    const version = ++renderVersion;
+
+                    const list = $("tdCoursesList");
+
+                    list.replaceChildren();
+
+                    const recentCourses =
+                        sortRecent(courses).slice(0, 3);
+
+                    $("tdCoursesEmpty").hidden =
+                        recentCourses.length > 0;
+
+                    recentCourses.forEach(course => {
+
+                        const row = createElement(
+                            "a",
+                            "td-list-item"
+                        );
+
+                        row.href =
+                            "MyCourses.html?courseId="
+                            + encodeURIComponent(course.id);
+
+                        const cover = createElement(
+                            "div",
+                            "td-course-cover"
+                        );
+
+                        cover.append(
+                            createIcon("book-open")
+                        );
+
+                        const info = createElement(
+                            "div",
+                            "td-item-info"
+                        );
+
+                        const category = createElement(
+                            "span",
+                            "td-category",
+                            course.category || "Course"
+                        );
+
+                        const title = createElement(
+                            "h3",
+                            "",
+                            course.title || "Untitled course"
+                        );
+
+                        const partitions =
+                            Array.isArray(course.partitions)
+                                ? course.partitions
+                                : [];
+
+                        const materialsCount =
+                            partitions.reduce(
+
+                                (total, partition) =>
+
+                                    total + (
+                                        Array.isArray(
+                                            partition.materials
+                                        )
+
+                                            ? partition.materials.length
+
+                                            : 0
+                                    ),
+
+                                0
+
+                            );
+
+                        const meta = createElement(
+                            "p",
+                            "td-item-meta",
+                            `${partitions.length} Sections · `
+                            + `${materialsCount} Materials`
+                        );
+
+                        info.append(
+                            category,
+                            title,
+                            meta
+                        );
+
+                        row.append(
+                            cover,
+                            info,
+                            createStatus(course.status),
+                            createArrow()
+                        );
+
+                        list.append(row);
+
+                        renderCover(
+                            cover,
+                            course,
+                            version
+                        );
+
+                    });
+
+                }
+
+                /* =============================
+                   RECENT ASSESSMENTS
+                ============================= */
+
+                function renderAssessments() {
+
+                    const list =
+                        $("tdAssessmentsList");
+
+                    list.replaceChildren();
+
+                    const recentAssessments =
+                        sortRecent(assessments)
+                            .slice(0, 3);
+
+                    $("tdAssessmentsEmpty").hidden =
+                        recentAssessments.length > 0;
+
+                    recentAssessments.forEach(item => {
+
+                        const row = createElement(
+                            "a",
+                            "td-list-item"
+                        );
+
+                        row.href =
+                            "Assessment.html?assessmentId="
+                            + encodeURIComponent(item.id);
+
+                        const icon = createElement(
+                            "div",
+                            "td-assessment-icon"
+                        );
+
+                        icon.append(
+                            createIcon("clipboard-check")
+                        );
+
+                        const info = createElement(
+                            "div",
+                            "td-item-info"
+                        );
+
+                        const category = createElement(
+                            "span",
+                            "td-category",
+                            getCourseName(item.courseId)
+                        );
+
+                        const title = createElement(
+                            "h3",
+                            "",
+                            item.title
+                            || "Untitled assessment"
+                        );
+
+                        const questions =
+                            Array.isArray(item.questions)
+
+                                ? item.questions
+
+                                : [];
+
+                        const totalMarks =
+                            questions.reduce(
+
+                                (total, question) =>
+
+                                    total
+                                    + (Number(question.marks) || 0),
+
+                                0
+
+                            );
+
+                        const meta = createElement(
+                            "p",
+                            "td-item-meta",
+                            `${questions.length} Questions · `
+                            + `${totalMarks} Marks`
+                        );
+
+                        info.append(
+                            category,
+                            title,
+                            meta
+                        );
+
+                        row.append(
+                            icon,
+                            info,
+                            createStatus(item.status),
+                            createArrow()
+                        );
+
+                        list.append(row);
+
+                    });
+
+                }
+
+                /* =============================
+                   NAVBAR
+                ============================= */
+
+                function initializeNavbar() {
+
+                    const search =
+                        document.querySelector(
+                            ".sd-topbar .sd-search"
+                        );
+
+                    if (search) {
+
+                        const title = createElement(
+                            "div",
+                            "td-topbar-title"
+                        );
+
+                        title.append(
+
+                            createIcon("layout-dashboard"),
+
+                            document.createTextNode(
+                                "Dashboard"
+                            )
+
+                        );
+
+                        search.replaceWith(title);
+
+                    }
+
+                    const mobileBrand =
+                        document.querySelector(
+                            ".sd-mobile-brand"
+                        );
+
+                    if (mobileBrand) {
+
+                        mobileBrand.href =
+                            "TeacherDashboard.html";
+
+                    }
+
+                    const teacherName =
+                        document.querySelector(
+                            "[data-teacher-name]"
+                        )?.textContent.trim()
+                        || "Teacher";
+
+                    $("tdGreeting").textContent =
+                        `Hi ${teacherName}`;
+
+                    /*
+                       Keep the existing shared
+                       notification popup unchanged.
+                    */
+
+                }
+
+                /* =============================
+                   MOBILE SIDEBAR
+                ============================= */
+
+                function initializeSidebar() {
+
+                    const sidebar =
+                        $("teacherSidebar");
+
+                    const menu =
+                        $("teacherMenuBtn");
+
+                    const backdrop =
+                        $("teacherBackdrop");
+
+                    if (
+                        !sidebar
+                        || !menu
+                        || !backdrop
+                    ) {
+
+                        return;
+
+                    }
+
+                    function setSidebar(open) {
+
+                        sidebar.classList.toggle(
+                            "is-open",
+                            open
+                        );
+
+                        menu.setAttribute(
+                            "aria-expanded",
+                            String(open)
+                        );
+
+                        backdrop.hidden = !open;
+
+                    }
+
+                    menu.addEventListener(
+                        "click",
+                        () => {
+
+                            setSidebar(
+
+                                menu.getAttribute(
+                                    "aria-expanded"
+                                ) !== "true"
+
+                            );
+
+                        }
+                    );
+
+                    backdrop.addEventListener(
+                        "click",
+                        () => setSidebar(false)
+                    );
+
+                    document.addEventListener(
+                        "keydown",
+                        event => {
+
+                            if (event.key === "Escape") {
+
+                                setSidebar(false);
+
+                            }
+
+                        }
+                    );
+
+                    sidebar.addEventListener(
+                        "click",
+                        event => {
+
+                            if (
+                                event.target.closest(
+                                    ".sd-side-link[href]"
+                                )
+                            ) {
+
+                                setSidebar(false);
+
+                            }
+
+                            const comingSoon =
+                                event.target.closest(
+                                    "[data-coming-soon]"
+                                );
+
+                            if (comingSoon) {
+
+                                showFeedback(
+                                    comingSoon.textContent.trim()
+                                    + " is coming soon."
+                                );
+
+                                setSidebar(false);
+
+                            }
+
+                        }
+                    );
+
+                    $("teacherLogoutBtn")
+                        ?.addEventListener(
+                            "click",
+                            () => {
+
+                                showFeedback(
+                                    "Teacher sign-out is not connected yet."
+                                );
+
+                                setSidebar(false);
+
+                            }
+                        );
+
+                }
+
+                /* =============================
+                   RENDER DASHBOARD
+                ============================= */
+
+                let refreshVersion = 0;
+
+                async function renderDashboard() {
+
+                    const version = ++refreshVersion;
+
+                    const savedAssessments =
+                        await loadAssessments();
+
+                    if (version !== refreshVersion) {
+
+                        return;
+
+                    }
+
+                    courses = readArray(COURSES_KEY);
+
+                    assessments = savedAssessments;
+
+                    renderStatistics();
+
+                    renderCourses();
+
+                    renderAssessments();
+
+                    refreshIcons();
+
+                }
+
+                /* =============================
+                   INITIALIZATION
+                ============================= */
+
+                $("tdDate").textContent =
+                    new Date().toLocaleDateString(
+
+                        "en-US",
+
+                        {
+                            weekday: "short",
+                            month: "short",
+                            day: "numeric"
+                        }
+
+                    );
+
+                try {
+
+                    await window.eduLayouts?.ready;
+
+                    initializeNavbar();
+
+                    initializeSidebar();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showFeedback(
+                        "Unable to load the shared layout."
+                    );
+
+                }
+
+                await renderDashboard();
+
+                window.addEventListener(
+                    "storage",
+                    event => {
+
+                        if (
+
+                            event.key === COURSES_KEY
+
+                            || event.key === ASSESSMENTS_KEY
+
+                            || event.key === NOTIFICATIONS_KEY
+
+                            || event.key === null
+
+                        ) {
+
+                            renderDashboard();
+
+                        }
+
+                    }
+                );
+
+                window.addEventListener(
+                    "pageshow",
+                    event => {
+
+                        if (event.persisted) {
+
+                            renderDashboard();
+
+                        }
+
+                    }
+                );
+
+                window.addEventListener(
+                    "focus",
+                    renderDashboard
+                );
+
+                window.addEventListener(
+                    "pagehide",
+                    () => {
+
+                        renderVersion++;
+
+                        revokeCoverUrls();
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

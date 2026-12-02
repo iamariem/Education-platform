@@ -12019,3 +12019,250 @@ html[dir="rtl"] .about-content {
 .course-details-page #cdVideoPlaceholder[hidden] {
     display: none !important;
 }
+
+/* =========================================
+   TEACHER NAVBAR NOTIFICATIONS
+========================================= */
+
+.teacher-dashboard .sd-notification-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.teacher-dashboard .sd-notification-wrapper[hidden],
+.teacher-dashboard #teacherNotificationDropdown[hidden],
+.teacher-dashboard #teacherTopDot[hidden] {
+    display: none !important;
+}
+
+.teacher-dashboard .sd-bell-btn[aria-expanded="true"] {
+    background-color: var(--color-pale-aqua);
+    color: var(--color-navy);
+}
+
+.teacher-dashboard #teacherNotificationDropdown {
+    position: absolute;
+    top: calc(100% + var(--space-4));
+    right: 0;
+    z-index: 100;
+
+    width: 380px;
+    max-width: calc(100vw - 32px);
+
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+
+    overflow: hidden;
+
+    animation: sdDropdownAppear 0.2s ease;
+}
+
+/* Dropdown Header */
+
+.teacher-dashboard .sd-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: var(--space-5);
+    gap: var(--space-3);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.teacher-dashboard .sd-dropdown-header h3 {
+    margin: 0;
+
+    color: var(--color-navy);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.teacher-dashboard .sd-dropdown-header p {
+    margin: var(--space-1) 0 0;
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+/* Notifications List */
+
+.teacher-dashboard #teacherDropdownList {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: var(--space-2);
+}
+
+.teacher-dashboard .teacher-popup-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    width: 100%;
+    padding: var(--space-4) var(--space-3);
+    margin-bottom: var(--space-1);
+
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-md);
+
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.teacher-dashboard .teacher-popup-item.is-unread {
+    background: var(--color-pale-aqua);
+    padding-right: 28px;
+}
+
+.teacher-dashboard .teacher-popup-item:hover {
+    background: var(--color-background);
+}
+
+.teacher-dashboard .teacher-popup-item.is-unread::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--color-primary);
+
+    transform: translateY(-50%);
+}
+
+/* Notification Icon */
+
+.teacher-dashboard .teacher-popup-icon {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 10px;
+    background: #FDEBEC;
+    color: #D96870;
+}
+
+.teacher-dashboard .teacher-popup-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Notification Content */
+
+.teacher-dashboard .teacher-popup-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.teacher-dashboard .teacher-popup-content strong {
+    display: block;
+    margin-bottom: 4px;
+
+    color: var(--color-navy);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.teacher-dashboard .teacher-popup-content p {
+    margin: 0;
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.teacher-dashboard .teacher-popup-content small {
+    display: block;
+    margin-top: var(--space-1);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+/* Dropdown Footer */
+
+.teacher-dashboard #teacherNotificationDropdown .sd-dropdown-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    padding: var(--space-4);
+
+    border-top: 1px solid var(--color-border);
+}
+
+.teacher-dashboard #teacherNotificationDropdown .sd-text-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-2);
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.teacher-dashboard #teacherNotificationDropdown .sd-text-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.teacher-dashboard #teacherDropdownMarkRead:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Responsive Notifications */
+
+@media (max-width: 720px) {
+
+    .teacher-dashboard .sd-notification-wrapper {
+        position: static;
+    }
+
+    .teacher-dashboard #teacherNotificationDropdown {
+        top: calc(100% + var(--space-2));
+        right: var(--space-4);
+        left: var(--space-4);
+
+        width: auto;
+        max-width: none;
+    }
+
+    .teacher-dashboard #teacherDropdownList {
+        max-height: 50vh;
+    }
+}

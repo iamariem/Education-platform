@@ -7647,25 +7647,6 @@ function initTeacherAssessment() {
     if (event.target.closest("#teacherLogoutBtn")) {
       setFeedback("Sign-out is not connected for the teacher demo, so no account state was changed.", "info");
     }
-    if (event.target.closest("#teacherNotificationBtn, #teacherSidebarNotificationBtn")) {
-      setFeedback("Teacher notifications are a mock panel. No notifications are connected yet.", "info");
-      const current = $("#teacherNotificationBtn");
-      const sidebarNotification = $("#teacherSidebarNotificationBtn");
-      const panel = $("#teacherMockNotifications");
-      const expanded = !panel;
-      if (panel) panel.remove();
-      else {
-        const popover = el("section", {
-          id: "teacherMockNotifications",
-          className: "as-notification-popover",
-          role: "status",
-          text: "Mock notifications: teacher notifications are not connected yet."
-        });
-        current.closest(".sd-topbar")?.append(popover);
-      }
-      current?.setAttribute("aria-expanded", String(expanded));
-      sidebarNotification?.setAttribute("aria-expanded", String(expanded));
-    }
   });
 
   document.addEventListener("change", (event) => {
@@ -7677,18 +7658,82 @@ function initTeacherAssessment() {
   async function start() {
     try {
       const result = await api.getCourses();
+
       courses = result.data;
+
       lectures = (await api.getAvailableLectures()).data;
+
       const continueButton = byId("assessmentContinue");
+
       continueButton.dataset.action = "continue";
       continueButton.disabled = true;
-      document.querySelectorAll('input[name="assessmentMethod"]').forEach((radio) => {
+
+      document.querySelectorAll(
+        'input[name="assessmentMethod"]'
+      ).forEach((radio) => {
         radio.dataset.method = radio.value;
       });
+
       await loadSaved();
+
+      /* OPEN ASSESSMENT FROM TEACHER DASHBOARD */
+
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const requestedAssessmentId =
+        params.get("assessmentId");
+
+      if (requestedAssessmentId) {
+
+        const controls = Array.from(
+          savedList.querySelectorAll(
+            "[data-assessment-id]"
+          )
+        );
+
+        const editButton = controls.find(
+          control =>
+            control.dataset.assessmentId ===
+            requestedAssessmentId &&
+            control.dataset.action === "edit-saved"
+        );
+
+        const previewButton = controls.find(
+          control =>
+            control.dataset.assessmentId ===
+            requestedAssessmentId &&
+            control.dataset.action === "preview-saved"
+        );
+
+        const targetButton =
+          editButton || previewButton;
+
+        if (targetButton) {
+
+          targetButton.click();
+
+        } else {
+
+          setFeedback(
+            "The requested assessment could not be found.",
+            "error"
+          );
+
+        }
+
+      }
+
       refreshIcons();
+
     } catch (error) {
-      setFeedback(`Could not load assessment data: ${error.message}`, "error");
+
+      setFeedback(
+        `Could not load assessment data: ${error.message}`,
+        "error"
+      );
+
     }
   }
 

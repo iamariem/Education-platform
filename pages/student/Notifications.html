@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | EduSaaS</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../../styles/tokens.css">
+    <link rel="stylesheet" href="../../public/css/components.css">
+    <link rel="stylesheet" href="../../public/css/style.css">
+    <link rel="stylesheet" href="../../public/css/responsive.css">
+
+    <style>
+
+        /* ========================================
+           DESIGN TOKENS
+        ======================================== */
+
+        .student-notifications-page {
+
+            --sn-navy: #1F2D3D;
+            --sn-coral: #F0787B;
+            --sn-mint: #62C4B5;
+            --sn-aqua: #DFF3F2;
+            --sn-muted: #64748B;
+            --sn-border: #E2E8F0;
+            --sn-white: #FFFFFF;
+
+            font-family: "Poppins", sans-serif;
+
+        }
+
+        .student-notifications-page [hidden] {
+
+            display: none !important;
+
+        }
+
+        .sn-container {
+
+            width: 100%;
+            max-width: 1200px;
+            min-width: 0;
+            margin: 0 auto;
+
+        }
+
+        /* ========================================
+           NAVBAR
+        ======================================== */
+
+        .student-notifications-page
+        .sd-topbar
+        .sd-notification-wrapper {
+
+            display: none !important;
+
+        }
+
+        .sn-topbar-title {
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--sn-navy);
+            font-size: 15px;
+            font-weight: 500;
+
+        }
+
+        .sn-topbar-title svg {
+
+            width: 20px;
+            height: 20px;
+            color: #398C80;
+
+        }
+
+        /* ========================================
+           HERO
+        ======================================== */
+
+        .sn-hero {
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+
+            padding: 32px;
+            margin-bottom: 28px;
+
+            background: linear-gradient(
+                135deg,
+                #DFF3F2,
+                #F0FAF9
+            );
+
+            border: 1px solid #D4EBE8;
+            border-radius: 22px;
+
+        }
+
+        .sn-eyebrow {
+
+            margin: 0 0 10px;
+
+            color: #398C80;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+
+        }
+
+        .sn-hero h1 {
+
+            margin: 0 0 10px;
+
+            color: var(--sn-navy);
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 600;
+
+        }
+
+        .sn-hero-description {
+
+            max-width: 600px;
+            margin: 0;
+
+            color: var(--sn-muted);
+            font-size: 14px;
+            line-height: 1.8;
+
+        }
+
+        .sn-hero-icon {
+
+            display: grid;
+            place-items: center;
+
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+
+            border-radius: 26px;
+
+            background: rgba(255, 255, 255, 0.7);
+            color: #398C80;
+
+        }
+
+        .sn-hero-icon svg {
+
+            width: 46px;
+            height: 46px;
+
+        }
+
+        /* ========================================
+           STATISTICS
+        ======================================== */
+
+        .sn-stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+            margin-bottom: 28px;
+
+        }
+
+        .sn-stat {
+
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            min-width: 0;
+            padding: 22px;
+
+            background: var(--sn-white);
+            border: 1px solid var(--sn-border);
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 20px rgba(31, 45, 61, 0.035);
+
+        }
+
+        .sn-stat-icon {
+
+            display: grid;
+            place-items: center;
+
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+
+            border-radius: 14px;
+            background: var(--sn-aqua);
+            color: #398C80;
+
+        }
+
+        .sn-stat-icon.is-coral {
+
+            background: #FDEBEC;
+            color: #D96870;
+
+        }
+
+        .sn-stat-icon svg {
+
+            width: 23px;
+            height: 23px;
+
+        }
+
+        .sn-stat strong {
+
+            display: block;
+
+            color: var(--sn-navy);
+            font-size: 26px;
+            font-weight: 600;
+
+        }
+
+        .sn-stat p {
+
+            margin: 3px 0 0;
+
+            color: var(--sn-muted);
+            font-size: 12px;
+
+        }
+
+        /* ========================================
+           NOTIFICATIONS PANEL
+        ======================================== */
+
+        .sn-panel {
+
+            padding: 26px;
+
+            background: var(--sn-white);
+            border: 1px solid var(--sn-border);
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 24px rgba(31, 45, 61, 0.035);
+
+        }
+
+        .sn-panel-heading {
+
+            margin-bottom: 24px;
+
+        }
+
+        .sn-panel-heading h2 {
+
+            margin: 0 0 6px;
+
+            color: var(--sn-navy);
+            font-size: 21px;
+            font-weight: 600;
+
+        }
+
+        .sn-panel-heading p {
+
+            margin: 0;
+
+            color: var(--sn-muted);
+            font-size: 13px;
+
+        }
+
+        /* ========================================
+           FILTERS
+        ======================================== */
+
+        .sn-toolbar {
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+
+            border-bottom: 1px solid var(--sn-border);
+
+        }
+
+        .sn-filters {
+
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+
+        }
+
+        .sn-filter {
+
+            padding: 9px 17px;
+
+            border: 1px solid transparent;
+            border-radius: 9px;
+
+            background: transparent;
+            color: var(--sn-muted);
+
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+
+            cursor: pointer;
+
+        }
+
+        .sn-filter:hover {
+
+            background: #F5FAF9;
+
+        }
+
+        .sn-filter.active {
+
+            background: var(--sn-aqua);
+            color: #398C80;
+
+        }
+
+        .sn-mark-all {
+
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 0;
+
+            border: none;
+            background: transparent;
+
+            color: #398C80;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+
+            cursor: pointer;
+
+        }
+
+        .sn-mark-all svg {
+
+            width: 18px;
+            height: 18px;
+
+        }
+
+        .sn-mark-all:disabled {
+
+            opacity: 0.5;
+            cursor: not-allowed;
+
+        }
+
+        /* ========================================
+           NOTIFICATIONS LIST
+        ======================================== */
+
+        .sn-list {
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+        }
+
+        .sn-item {
+
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+
+            width: 100%;
+            padding: 18px;
+
+            border: 1px solid var(--sn-border);
+            border-radius: 14px;
+
+            background: var(--sn-white);
+
+            color: inherit;
+            font-family: inherit;
+            text-align: left;
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+
+        }
+
+        .sn-item.is-unread {
+
+            background: #F2FAF8;
+            border-color: #D5EBE6;
+
+        }
+
+        .sn-item:hover {
+
+            background: #F5FAF9;
+            border-color: var(--sn-mint);
+
+        }
+
+        .sn-item:focus-visible,
+        .sn-filter:focus-visible,
+        .sn-mark-all:focus-visible {
+
+            outline: 3px solid var(--sn-mint);
+            outline-offset: 3px;
+
+        }
+
+        .sn-item-icon {
+
+            display: grid;
+            place-items: center;
+
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+
+            border-radius: 13px;
+            background: var(--sn-aqua);
+            color: #398C80;
+
+        }
+
+        .sn-item-icon.is-announcement {
+
+            background: #FDEBEC;
+            color: #D96870;
+
+        }
+
+        .sn-item-icon svg {
+
+            width: 22px;
+            height: 22px;
+
+        }
+
+        .sn-item-content {
+
+            flex: 1;
+            min-width: 0;
+
+        }
+
+        .sn-item-content h3 {
+
+            margin: 0 0 7px;
+
+            color: var(--sn-navy);
+            font-size: 14px;
+            font-weight: 600;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .sn-item-message {
+
+            margin: 0 0 10px;
+
+            color: var(--sn-muted);
+            font-size: 13px;
+            line-height: 1.8;
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+
+        }
+
+        .sn-item-meta {
+
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+
+        }
+
+        .sn-course-chip {
+
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            padding: 5px 9px;
+
+            background: var(--sn-aqua);
+            border-radius: 7px;
+
+            color: #398C80;
+            font-size: 11px;
+            font-weight: 500;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .sn-course-chip svg {
+
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+
+        }
+
+        .sn-time {
+
+            color: var(--sn-muted);
+            font-size: 11px;
+
+        }
+
+        .sn-item-actions {
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            flex-shrink: 0;
+            align-self: center;
+
+            color: var(--sn-muted);
+
+        }
+
+        .sn-item-actions svg {
+
+            width: 19px;
+            height: 19px;
+
+        }
+
+        .sn-unread-dot {
+
+            width: 9px;
+            height: 9px;
+
+            background: var(--sn-mint);
+            border-radius: 50%;
+
+            flex-shrink: 0;
+
+        }
+
+        /* ========================================
+           EMPTY STATE
+        ======================================== */
+
+        .sn-empty {
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 300px;
+            padding: 30px;
+
+            text-align: center;
+
+        }
+
+        .sn-empty-icon {
+
+            display: grid;
+            place-items: center;
+
+            width: 76px;
+            height: 76px;
+            margin-bottom: 20px;
+
+            border-radius: 22px;
+            background: var(--sn-aqua);
+            color: #398C80;
+
+        }
+
+        .sn-empty-icon svg {
+
+            width: 34px;
+            height: 34px;
+
+        }
+
+        .sn-empty h3 {
+
+            margin: 0 0 8px;
+
+            color: var(--sn-navy);
+            font-size: 18px;
+            font-weight: 600;
+
+        }
+
+        .sn-empty p {
+
+            max-width: 380px;
+            margin: 0;
+
+            color: var(--sn-muted);
+            font-size: 13px;
+            line-height: 1.8;
+
+        }
+
+        /* ========================================
+           ERROR MESSAGE
+        ======================================== */
+
+        .sn-error {
+
+            padding: 12px 14px;
+            margin-bottom: 16px;
+
+            border: 1px solid #F4C5C8;
+            border-radius: 10px;
+
+            background: #FFF0F1;
+            color: #B94C55;
+
+            font-size: 12px;
+            line-height: 1.7;
+
+        }
+
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+
+        @media (max-width: 900px) {
+
+            .sn-topbar-title {
+
+                display: none;
+
+            }
+
+            .sn-stats {
+
+                gap: 12px;
+
+            }
+
+            .sn-stat {
+
+                padding: 16px;
+                gap: 12px;
+
+            }
+
+            .sn-stat strong {
+
+                font-size: 23px;
+
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .sn-hero {
+
+                padding: 22px;
+                margin-bottom: 20px;
+
+            }
+
+            .sn-hero-icon {
+
+                width: 64px;
+                height: 64px;
+                border-radius: 18px;
+
+            }
+
+            .sn-hero-icon svg {
+
+                width: 30px;
+                height: 30px;
+
+            }
+
+            .sn-hero-description {
+
+                font-size: 12px;
+
+            }
+
+            .sn-stats {
+
+                grid-template-columns:
+                    minmax(0, 1fr);
+
+                margin-bottom: 20px;
+
+            }
+
+            .sn-stat {
+
+                padding: 16px;
+
+            }
+
+            .sn-panel {
+
+                padding: 16px;
+
+            }
+
+            .sn-toolbar {
+
+                align-items: flex-start;
+                flex-direction: column;
+
+            }
+
+            .sn-filter {
+
+                padding: 8px 12px;
+                font-size: 12px;
+
+            }
+
+            .sn-item {
+
+                padding: 13px;
+                gap: 10px;
+
+            }
+
+            .sn-item-icon {
+
+                width: 38px;
+                height: 38px;
+
+            }
+
+            .sn-item-icon svg {
+
+                width: 18px;
+                height: 18px;
+
+            }
+
+            .sn-item-content h3 {
+
+                font-size: 13px;
+
+            }
+
+            .sn-item-message {
+
+                font-size: 12px;
+
+            }
+
+            .sn-item-actions {
+
+                gap: 6px;
+
+            }
+
+            .sn-item-actions svg {
+
+                width: 16px;
+                height: 16px;
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .sn-item {
+
+                transition: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="student-dashboard student-notifications-page">
+
+    <div class="sd-app">
+
+        <!-- SHARED SIDEBAR -->
+
+        <div data-layout="sidebar"
+             data-layout-variant="student-notifications">
+        </div>
+
+        <div class="sd-page">
+
+            <!-- SHARED NAVBAR -->
+
+            <div data-layout="navbar"
+                 data-layout-variant="student-dashboard">
+            </div>
+
+            <main class="sd-main">
+
+                <div class="sn-container">
+
+                    <!-- HERO -->
+
+                    <section class="sn-hero">
+
+                        <div>
+
+                            <p class="sn-eyebrow">
+
+                                YOUR LEARNING SPACE
+
+                            </p>
+
+                            <h1>Notifications</h1>
+
+                            <p class="sn-hero-description">
+
+                                Stay updated with your courses,
+                                announcements, assessments
+                                and learning activities.
+
+                            </p>
+
+                        </div>
+
+                        <div class="sn-hero-icon">
+
+                            <i data-lucide="bell-ring"></i>
+
+                        </div>
+
+                    </section>
+
+                    <!-- STATISTICS -->
+
+                    <section class="sn-stats"
+                             aria-label="Notification statistics">
+
+                        <article class="sn-stat">
+
+                            <div class="sn-stat-icon">
+
+                                <i data-lucide="bell"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong id="snTotalCount">0</strong>
+
+                                <p>Total Notifications</p>
+
+                            </div>
+
+                        </article>
+
+                        <article class="sn-stat">
+
+                            <div class="sn-stat-icon is-coral">
+
+                                <i data-lucide="mail"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong id="snUnreadCount">0</strong>
+
+                                <p>Unread Notifications</p>
+
+                            </div>
+
+                        </article>
+
+                        <article class="sn-stat">
+
+                            <div class="sn-stat-icon">
+
+                                <i data-lucide="megaphone"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong id="snAnnouncementCount">0</strong>
+
+                                <p>Announcements</p>
+
+                            </div>
+
+                        </article>
+
+                    </section>
+
+                    <!-- NOTIFICATIONS PANEL -->
+
+                    <section class="sn-panel">
+
+                        <div class="sn-panel-heading">
+
+                            <h2>All Notifications</h2>
+
+                            <p id="snUnreadText"
+                               aria-live="polite">
+
+                                You're all caught up!
+
+                            </p>
+
+                        </div>
+
+                        <!-- FILTERS -->
+
+                        <div class="sn-toolbar">
+
+                            <div class="sn-filters"
+                                 aria-label="Filter notifications">
+
+                                <button type="button"
+                                        class="sn-filter active"
+                                        data-sn-filter="all"
+                                        aria-pressed="true">
+
+                                    All
+
+                                </button>
+
+                                <button type="button"
+                                        class="sn-filter"
+                                        data-sn-filter="unread"
+                                        aria-pressed="false">
+
+                                    Unread
+
+                                </button>
+
+                                <button type="button"
+                                        class="sn-filter"
+                                        data-sn-filter="announcement"
+                                        aria-pressed="false">
+
+                                    Announcements
+
+                                </button>
+
+                            </div>
+
+                            <button type="button"
+                                    class="sn-mark-all"
+                                    id="snMarkAll">
+
+                                <i data-lucide="check-check"></i>
+
+                                Mark all as read
+
+                            </button>
+
+                        </div>
+
+                        <!-- ERROR MESSAGE -->
+
+                        <p class="sn-error"
+                           id="snPageError"
+                           role="alert"
+                           hidden>
+                        </p>
+
+                        <!-- NOTIFICATIONS LIST -->
+
+                        <div class="sn-list"
+                             id="snNotificationList">
+                        </div>
+
+                        <!-- EMPTY STATE -->
+
+                        <div class="sn-empty"
+                             id="snEmptyState"
+                             hidden>
+
+                            <div class="sn-empty-icon">
+
+                                <i data-lucide="bell-off"></i>
+
+                            </div>
+
+                            <h3 id="snEmptyTitle">
+
+                                No notifications yet
+
+                            </h3>
+
+                            <p id="snEmptyDescription">
+
+                                Your course updates and announcements
+                                will appear here.
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- SHARED FOOTER -->
+
+                <div data-layout="footer"
+                     data-layout-variant="student">
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- SHARED LIBRARIES -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+
+    <script src="../../public/js/layout.js"
+            defer></script>
+
+    <!-- ========================================
+         STUDENT NOTIFICATIONS JAVASCRIPT
+    ======================================== -->
+
+    <script>
+
+        "use strict";
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            async () => {
+
+                /* =================================
+                   STORAGE KEYS
+                ================================= */
+
+                const ANNOUNCEMENTS_KEY =
+                    "edusaas.announcements.v1";
+
+                const NOTIFICATIONS_KEY =
+                    "edusaas.student.notifications.v1";
+
+                const READ_KEY =
+                    "edusaas.student.notifications.read.v1";
+
+                const ENROLLED_COURSES_KEY =
+                    "edusaas.student-enrolled-courses.v1";
+
+                const COURSE_DETAILS_KEY =
+                    "edusaas.course-details.courses";
+
+                const $ = id =>
+                    document.getElementById(id);
+
+                let activeFilter = "all";
+
+                /* =================================
+                   HELPERS
+                ================================= */
+
+                function refreshIcons() {
+
+                    window.lucide?.createIcons();
+
+                }
+
+                function readArray(
+                    key,
+                    storage = localStorage
+                ) {
+
+                    try {
+
+                        const data = JSON.parse(
+                            storage.getItem(key)
+                            || "[]"
+                        );
+
+                        return Array.isArray(data)
+                            ? data
+                            : [];
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        return [];
+
+                    }
+
+                }
+
+                function createElement(
+                    tag,
+                    className,
+                    text
+                ) {
+
+                    const element =
+                        document.createElement(tag);
+
+                    if (className) {
+
+                        element.className = className;
+
+                    }
+
+                    if (text !== undefined) {
+
+                        element.textContent = text;
+
+                    }
+
+                    return element;
+
+                }
+
+                function createIcon(name) {
+
+                    const icon =
+                        document.createElement("i");
+
+                    icon.setAttribute(
+                        "data-lucide",
+                        name
+                    );
+
+                    return icon;
+
+                }
+
+                function showError(message) {
+
+                    $("snPageError").textContent =
+                        message;
+
+                    $("snPageError").hidden =
+                        false;
+
+                }
+
+                function clearError() {
+
+                    $("snPageError").textContent = "";
+
+                    $("snPageError").hidden = true;
+
+                }
+
+                /* =================================
+                   FORMAT NOTIFICATION TIME
+                ================================= */
+
+                function formatTime(value) {
+
+                    const date = new Date(value);
+
+                    if (
+                        Number.isNaN(date.getTime())
+                    ) {
+
+                        return "";
+
+                    }
+
+                    const minutes = Math.max(
+                        0,
+                        Math.floor(
+                            (Date.now() - date.getTime())
+                            / 60000
+                        )
+                    );
+
+                    if (minutes < 1) {
+
+                        return "Just now";
+
+                    }
+
+                    if (minutes < 60) {
+
+                        return `${minutes} min ago`;
+
+                    }
+
+                    const hours =
+                        Math.floor(minutes / 60);
+
+                    if (hours < 24) {
+
+                        return `${hours}h ago`;
+
+                    }
+
+                    const days =
+                        Math.floor(hours / 24);
+
+                    if (days < 7) {
+
+                        return `${days}d ago`;
+
+                    }
+
+                    return date.toLocaleDateString(
+                        "en-US",
+                        {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric"
+                        }
+                    );
+
+                }
+
+                /* =================================
+                   STUDENT ENROLLED COURSES
+                ================================= */
+
+                function getEnrolledCourses() {
+
+                    const savedCourses =
+                        readArray(
+                            ENROLLED_COURSES_KEY
+                        );
+
+                    const sessionCourses =
+                        readArray(
+                            COURSE_DETAILS_KEY,
+                            sessionStorage
+                        );
+
+                    const currentCourses =
+                        Array.isArray(
+                            window.eduStudentCourses
+                        )
+
+                        ? window.eduStudentCourses
+
+                        : [];
+
+                    const courses = new Map();
+
+                    [
+                        ...sessionCourses,
+                        ...currentCourses,
+                        ...savedCourses
+
+                    ].forEach(course => {
+
+                        if (course?.id != null) {
+
+                            courses.set(
+                                String(course.id),
+                                course
+                            );
+
+                        }
+
+                    });
+
+                    return [...courses.values()];
+
+                }
+
+                function isEnrolled(courseId) {
+
+                    return getEnrolledCourses()
+                        .some(course =>
+
+                            String(course.id)
+                            === String(courseId)
+
+                        );
+
+                }
+
+                /* =================================
+                   READ NOTIFICATIONS
+                ================================= */
+
+                function getReadIds() {
+
+                    return new Set(
+                        readArray(READ_KEY)
+                            .map(String)
+                    );
+
+                }
+
+                function getNotifications() {
+
+                    const readIds = getReadIds();
+
+                    const announcements =
+                        readArray(ANNOUNCEMENTS_KEY)
+
+                        .filter(item =>
+
+                            item?.id != null &&
+
+                            item.courseId != null &&
+
+                            item.audience
+                                === "enrolled-students" &&
+
+                            isEnrolled(item.courseId)
+
+                        )
+
+                        .map(item => ({
+
+                            ...item,
+
+                            id: String(item.id),
+
+                            notificationKey:
+                                `announcement:${item.id}`,
+
+                            type: "announcement",
+
+                            read: readIds.has(
+                                `announcement:${item.id}`
+                            )
+
+                        }));
+
+                    const notifications =
+                        readArray(NOTIFICATIONS_KEY)
+
+                        .filter(item =>
+
+                            item?.id != null &&
+
+                            item.type !== "announcement" &&
+
+                            (
+                                item.courseId == null ||
+
+                                isEnrolled(item.courseId)
+                            )
+
+                        )
+
+                        .map(item => ({
+
+                            ...item,
+
+                            id: String(item.id),
+
+                            notificationKey:
+                                `notification:${item.id}`,
+
+                            read:
+
+                                item.read === true ||
+
+                                readIds.has(
+                                    `notification:${item.id}`
+                                )
+
+                        }));
+
+                    return [
+                        ...announcements,
+                        ...notifications
+
+                    ].sort(
+                        (a, b) =>
+                            new Date(b.createdAt)
+                            - new Date(a.createdAt)
+                    );
+
+                }
+
+                /* =================================
+                   NOTIFICATION ICONS
+                ================================= */
+
+                function getIconName(type) {
+
+                    const icons = {
+
+                        announcement: "megaphone",
+
+                        video: "video",
+
+                        pdf: "file-text",
+
+                        material: "book-open",
+
+                        assessment: "clipboard-check",
+
+                        assignment: "clipboard-list",
+
+                        quiz: "clipboard-list",
+
+                        grade: "graduation-cap",
+
+                        result: "chart-no-axes-column-increasing",
+
+                        course: "book-open",
+
+                        reminder: "clock",
+
+                        system: "bell"
+
+                    };
+
+                    return icons[type] || "bell";
+
+                }
+
+                /* =================================
+                   NOTIFICATION DESTINATION
+                ================================= */
+
+                function getNotificationUrl(item) {
+
+                    const assessmentTypes = [
+
+                        "assessment",
+                        "assignment",
+                        "quiz",
+                        "grade",
+                        "result"
+
+                    ];
+
+                    if (
+                        assessmentTypes.includes(item.type)
+                    ) {
+
+                        const params =
+                            new URLSearchParams();
+
+                        if (item.assessmentId != null) {
+
+                            params.set(
+                                "assessmentId",
+                                String(item.assessmentId)
+                            );
+
+                        }
+
+                        if (item.courseId != null) {
+
+                            params.set(
+                                "courseId",
+                                String(item.courseId)
+                            );
+
+                        }
+
+                        const query = params.toString();
+
+                        return "Student-assessment.html"
+                            + (query ? `?${query}` : "");
+
+                    }
+
+                    if (
+
+                        item.courseId != null &&
+
+                        isEnrolled(item.courseId)
+
+                    ) {
+
+                        const params =
+                            new URLSearchParams();
+
+                        params.set(
+                            "courseId",
+                            String(item.courseId)
+                        );
+
+                        if (item.materialId != null) {
+
+                            params.set(
+                                "materialId",
+                                String(item.materialId)
+                            );
+
+                        }
+
+                        if (item.partitionId != null) {
+
+                            params.set(
+                                "partitionId",
+                                String(item.partitionId)
+                            );
+
+                        }
+
+                        return "CourseDetails.html?"
+                            + params.toString();
+
+                    }
+
+                    return null;
+
+                }
+
+                /* =================================
+                   MARK AS READ
+                ================================= */
+
+                function saveReadIds(ids) {
+
+                    try {
+
+                        localStorage.setItem(
+                            READ_KEY,
+                            JSON.stringify([...ids])
+                        );
+
+                        return true;
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        showError(
+                            "Unable to update notifications. Please try again."
+                        );
+
+                        return false;
+
+                    }
+
+                }
+
+                function markAsRead(
+                    notificationKey
+                ) {
+
+                    const readIds = getReadIds();
+
+                    readIds.add(notificationKey);
+
+                    return saveReadIds(readIds);
+
+                }
+
+                function markAllAsRead() {
+
+                    clearError();
+
+                    const readIds = getReadIds();
+
+                    getNotifications().forEach(item => {
+
+                        readIds.add(
+                            item.notificationKey
+                        );
+
+                    });
+
+                    if (saveReadIds(readIds)) {
+
+                        renderNotifications();
+
+                    }
+
+                }
+
+                /* =================================
+                   UPDATE STATISTICS
+                ================================= */
+
+                function updateStatistics(
+                    notifications
+                ) {
+
+                    const unread =
+                        notifications.filter(
+                            item => !item.read
+                        ).length;
+
+                    const announcements =
+                        notifications.filter(
+                            item =>
+                                item.type === "announcement"
+                        ).length;
+
+                    $("snTotalCount").textContent =
+                        notifications.length;
+
+                    $("snUnreadCount").textContent =
+                        unread;
+
+                    $("snAnnouncementCount").textContent =
+                        announcements;
+
+                    $("snUnreadText").textContent =
+                        unread === 0
+
+                            ? "You're all caught up!"
+
+                            : `${unread} unread notification${
+                                unread === 1 ? "" : "s"
+                            }`;
+
+                    $("snMarkAll").disabled =
+                        unread === 0;
+
+                    const sidebarBadge =
+                        $("sdNavUnread");
+
+                    if (sidebarBadge) {
+
+                        sidebarBadge.textContent =
+                            unread;
+
+                        sidebarBadge.hidden =
+                            unread === 0;
+
+                    }
+
+                    const topDot =
+                        $("sdTopDot");
+
+                    if (topDot) {
+
+                        topDot.hidden =
+                            unread === 0;
+
+                    }
+
+                }
+
+                /* =================================
+                   CREATE NOTIFICATION ITEM
+                ================================= */
+
+                function createNotificationItem(item) {
+
+                    const row = createElement(
+                        "button",
+                        "sn-item"
+                    );
+
+                    row.type = "button";
+
+                    row.classList.toggle(
+                        "is-unread",
+                        !item.read
+                    );
+
+                    const iconBox = createElement(
+                        "span",
+                        "sn-item-icon"
+                    );
+
+                    iconBox.classList.toggle(
+                        "is-announcement",
+                        item.type === "announcement"
+                    );
+
+                    iconBox.append(
+                        createIcon(
+                            getIconName(item.type)
+                        )
+                    );
+
+                    const content = createElement(
+                        "span",
+                        "sn-item-content"
+                    );
+
+                    const title = createElement(
+                        "span",
+                        "",
+                        item.title || "Notification"
+                    );
+
+                    title.style.display = "block";
+
+                    title.style.fontSize = "14px";
+
+                    title.style.fontWeight = "600";
+
+                    title.style.color = "#1F2D3D";
+
+                    title.style.marginBottom = "7px";
+
+                    title.style.overflowWrap = "anywhere";
+
+                    const message = createElement(
+                        "span",
+                        "sn-item-message",
+                        item.message || ""
+                    );
+
+                    message.style.display = "block";
+
+                    const meta = createElement(
+                        "span",
+                        "sn-item-meta"
+                    );
+
+                    if (item.courseTitle) {
+
+                        const course = createElement(
+                            "span",
+                            "sn-course-chip"
+                        );
+
+                        course.append(
+
+                            createIcon("book-open"),
+
+                            document.createTextNode(
+                                item.courseTitle
+                            )
+
+                        );
+
+                        meta.append(course);
+
+                    }
+
+                    const time = createElement(
+                        "time",
+                        "sn-time",
+                        formatTime(item.createdAt)
+                    );
+
+                    time.dateTime =
+                        item.createdAt || "";
+
+                    meta.append(time);
+
+                    content.append(
+                        title,
+                        message,
+                        meta
+                    );
+
+                    const actions = createElement(
+                        "span",
+                        "sn-item-actions"
+                    );
+
+                    if (!item.read) {
+
+                        const dot = createElement(
+                            "span",
+                            "sn-unread-dot"
+                        );
+
+                        dot.setAttribute(
+                            "aria-label",
+                            "Unread notification"
+                        );
+
+                        actions.append(dot);
+
+                    }
+
+                    const destination =
+                        getNotificationUrl(item);
+
+                    if (destination) {
+
+                        actions.append(
+                            createIcon("chevron-right")
+                        );
+
+                    } else {
+
+                        actions.append(
+                            createIcon("check")
+                        );
+
+                    }
+
+                    row.append(
+                        iconBox,
+                        content,
+                        actions
+                    );
+
+                    /* OPEN NOTIFICATION */
+
+                    row.addEventListener(
+                        "click",
+                        () => {
+
+                            clearError();
+
+                            if (
+
+                                !item.read &&
+
+                                !markAsRead(
+                                    item.notificationKey
+                                )
+
+                            ) {
+
+                                return;
+
+                            }
+
+                            const url =
+                                getNotificationUrl(item);
+
+                            if (url) {
+
+                                window.location.href =
+                                    url;
+
+                            } else {
+
+                                renderNotifications();
+
+                            }
+
+                        }
+                    );
+
+                    return row;
+
+                }
+
+                /* =================================
+                   RENDER NOTIFICATIONS
+                ================================= */
+
+                function renderNotifications() {
+
+                    const notifications =
+                        getNotifications();
+
+                    updateStatistics(
+                        notifications
+                    );
+
+                    let filtered = notifications;
+
+                    if (activeFilter === "unread") {
+
+                        filtered =
+                            notifications.filter(
+                                item => !item.read
+                            );
+
+                    }
+
+                    if (
+                        activeFilter === "announcement"
+                    ) {
+
+                        filtered =
+                            notifications.filter(
+                                item =>
+                                    item.type === "announcement"
+                            );
+
+                    }
+
+                    const list =
+                        $("snNotificationList");
+
+                    list.replaceChildren();
+
+                    $("snEmptyState").hidden =
+                        filtered.length > 0;
+
+                    if (filtered.length === 0) {
+
+                        if (
+                            activeFilter === "unread"
+                        ) {
+
+                            $("snEmptyTitle").textContent =
+                                "You're all caught up!";
+
+                            $("snEmptyDescription")
+                                .textContent =
+                                "You have no unread notifications.";
+
+                        } else if (
+                            activeFilter === "announcement"
+                        ) {
+
+                            $("snEmptyTitle").textContent =
+                                "No announcements yet";
+
+                            $("snEmptyDescription")
+                                .textContent =
+                                "Announcements from your instructors will appear here.";
+
+                        } else {
+
+                            $("snEmptyTitle").textContent =
+                                "No notifications yet";
+
+                            $("snEmptyDescription")
+                                .textContent =
+                                "Your course updates and announcements will appear here.";
+
+                        }
+
+                    } else {
+
+                        const fragment =
+                            document.createDocumentFragment();
+
+                        filtered.forEach(item => {
+
+                            fragment.append(
+                                createNotificationItem(item)
+                            );
+
+                        });
+
+                        list.append(fragment);
+
+                    }
+
+                    refreshIcons();
+
+                }
+
+                /* =================================
+                   FILTER EVENTS
+                ================================= */
+
+                document.querySelectorAll(
+                    "[data-sn-filter]"
+                ).forEach(button => {
+
+                    button.addEventListener(
+                        "click",
+                        () => {
+
+                            activeFilter =
+                                button.dataset.snFilter;
+
+                            document.querySelectorAll(
+                                "[data-sn-filter]"
+                            ).forEach(item => {
+
+                                const active =
+                                    item === button;
+
+                                item.classList.toggle(
+                                    "active",
+                                    active
+                                );
+
+                                item.setAttribute(
+                                    "aria-pressed",
+                                    String(active)
+                                );
+
+                            });
+
+                            renderNotifications();
+
+                        }
+                    );
+
+                });
+
+                $("snMarkAll").addEventListener(
+                    "click",
+                    markAllAsRead
+                );
+
+                /* =================================
+                   NAVBAR
+                ================================= */
+
+                function initializeNavbar() {
+
+                    const search =
+                        document.querySelector(
+                            ".sd-topbar .sd-search"
+                        );
+
+                    if (search) {
+
+                        const title = createElement(
+                            "div",
+                            "sn-topbar-title"
+                        );
+
+                        title.append(
+
+                            createIcon("bell"),
+
+                            document.createTextNode(
+                                "Notifications"
+                            )
+
+                        );
+
+                        search.replaceWith(title);
+
+                    }
+
+                }
+
+                /* =================================
+                   MOBILE SIDEBAR
+                ================================= */
+
+                function initializeSidebar() {
+
+                    const sidebar =
+                        $("sdSidebar");
+
+                    const backdrop =
+                        $("sdBackdrop");
+
+                    const menu =
+                        $("sdMenuBtn");
+
+                    function setSidebar(open) {
+
+                        sidebar?.classList.toggle(
+                            "open",
+                            open
+                        );
+
+                        backdrop?.classList.toggle(
+                            "open",
+                            open
+                        );
+
+                        if (backdrop) {
+
+                            backdrop.hidden = !open;
+
+                        }
+
+                        menu?.setAttribute(
+                            "aria-expanded",
+                            String(open)
+                        );
+
+                    }
+
+                    menu?.addEventListener(
+                        "click",
+                        () => {
+
+                            setSidebar(
+                                !sidebar?.classList.contains(
+                                    "open"
+                                )
+                            );
+
+                        }
+                    );
+
+                    backdrop?.addEventListener(
+                        "click",
+                        () => setSidebar(false)
+                    );
+
+                    sidebar?.querySelectorAll(
+                        "nav a"
+                    ).forEach(link => {
+
+                        link.addEventListener(
+                            "click",
+                            () => setSidebar(false)
+                        );
+
+                    });
+
+                    document.addEventListener(
+                        "keydown",
+                        event => {
+
+                            if (event.key === "Escape") {
+
+                                setSidebar(false);
+
+                            }
+
+                        }
+                    );
+
+                    /* LOGOUT PLACEHOLDER */
+
+                    $("sdLogoutBtn")
+                        ?.addEventListener(
+                            "click",
+                            () => {
+
+                                showError(
+                                    "Sign-out is not connected on this page yet."
+                                );
+
+                                setSidebar(false);
+
+                            }
+                        );
+
+                }
+
+                /* =================================
+                   STORAGE SYNCHRONIZATION
+                ================================= */
+
+                window.addEventListener(
+                    "storage",
+                    event => {
+
+                        if (
+
+                            event.key === ANNOUNCEMENTS_KEY ||
+
+                            event.key === NOTIFICATIONS_KEY ||
+
+                            event.key === READ_KEY ||
+
+                            event.key === ENROLLED_COURSES_KEY ||
+
+                            event.key === null
+
+                        ) {
+
+                            renderNotifications();
+
+                        }
+
+                    }
+                );
+
+                window.addEventListener(
+                    "pageshow",
+                    renderNotifications
+                );
+
+                window.addEventListener(
+                    "focus",
+                    renderNotifications
+                );
+
+                /* =================================
+                   INITIALIZATION
+                ================================= */
+
+                try {
+
+                    await (
+                        window.eduLayouts?.ready
+                        || Promise.resolve()
+                    );
+
+                    initializeNavbar();
+
+                    initializeSidebar();
+
+                    renderNotifications();
+
+                    refreshIcons();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showError(
+                        "Unable to initialize the shared layout."
+                    );
+
+                    renderNotifications();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

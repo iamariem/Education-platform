@@ -1,0 +1,6647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Courses | EduSaaS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- SHARED PROJECT STYLES -->
+
+    <link rel="stylesheet" href="../../styles/tokens.css">
+    <link rel="stylesheet" href="../../public/css/components.css">
+    <link rel="stylesheet" href="../../public/css/style.css">
+    <link rel="stylesheet" href="../../public/css/responsive.css">
+
+    <style>
+        /* =========================================
+           MY COURSES - DESIGN TOKENS
+        ========================================= */
+
+        .teacher-courses-page {
+            --tc-navy: #1F2D3D;
+            --tc-coral: #F0787B;
+            --tc-mint: #62C4B5;
+            --tc-aqua: #DFF3F2;
+            --tc-muted: #64748B;
+            --tc-border: #E2E8F0;
+            --tc-white: #FFFFFF;
+        }
+
+        .teacher-courses-page [hidden] {
+            display: none !important;
+        }
+
+        .teacher-courses-page .sd-page,
+        .teacher-courses-page .sd-main {
+            min-width: 0;
+        }
+
+        .tc-main {
+            color: var(--tc-navy);
+            font-family: "Poppins", sans-serif;
+        }
+
+        .tc-main *,
+        .tc-dialog * {
+            box-sizing: border-box;
+        }
+
+        .tc-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-width: 0;
+        }
+
+        .tc-main button,
+        .tc-main input,
+        .tc-main select,
+        .tc-dialog button,
+        .tc-dialog input,
+        .tc-dialog select {
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .tc-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 11px 18px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tc-btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .tc-btn-primary {
+            background: var(--tc-coral);
+            color: #FFFFFF;
+            border-color: var(--tc-coral);
+        }
+
+        .tc-btn-primary:hover {
+            background: #E66B70;
+        }
+
+        .tc-btn-secondary {
+            background: #FFFFFF;
+            color: var(--tc-navy);
+            border-color: var(--tc-border);
+        }
+
+        .tc-btn-secondary:hover {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+        }
+
+        .tc-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .tc-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            background: transparent;
+            color: var(--tc-muted);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tc-icon-btn svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .tc-icon-btn:hover {
+            background: #F1F5F9;
+            color: var(--tc-navy);
+        }
+
+        .tc-icon-btn.tc-delete:hover {
+            color: #DC2626;
+            background: #FEF2F2;
+        }
+
+        .tc-icon-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* =========================================
+           PAGE HEADER
+        ========================================= */
+
+        .tc-page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+
+        .tc-eyebrow {
+            margin: 0 0 8px;
+            color: #398C80;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .tc-page-heading h1 {
+            margin: 0 0 7px;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--tc-navy);
+        }
+
+        .tc-page-heading p:not(.tc-eyebrow) {
+            margin: 0;
+            font-size: 13px;
+            color: var(--tc-muted);
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           COURSE STATISTICS
+        ========================================= */
+
+        .tc-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+
+        .tc-stat-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 22px;
+            min-width: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 16px;
+        }
+
+        .tc-stat-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--tc-aqua);
+            color: #398C80;
+        }
+
+        .tc-stat-icon svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .tc-stat-icon.coral {
+            background: #FCE7E7;
+            color: #D45E63;
+        }
+
+        .tc-stat-icon.gold {
+            background: #FFF3DB;
+            color: #B88932;
+        }
+
+        .tc-stat-card p {
+            margin: 0 0 5px;
+            font-size: 12px;
+            color: var(--tc-muted);
+        }
+
+        .tc-stat-card strong {
+            font-size: 27px;
+            line-height: 1.3;
+            color: var(--tc-navy);
+        }
+
+        /* =========================================
+           SEARCH AND FILTER
+        ========================================= */
+
+        .tc-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .tc-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            max-width: 440px;
+            min-width: 180px;
+            min-height: 46px;
+            padding: 0 14px;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 10px;
+        }
+
+        .tc-search svg {
+            width: 18px;
+            height: 18px;
+            color: var(--tc-muted);
+            flex-shrink: 0;
+        }
+
+        .tc-search input {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 0;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            color: var(--tc-navy);
+        }
+
+        .tc-select {
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 46px;
+            padding: 10px 36px 10px 14px;
+            border: 1px solid var(--tc-border);
+            border-radius: 10px;
+            background-color: #FFFFFF;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            color: var(--tc-navy);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .tc-select:focus,
+        .tc-input:focus {
+            outline: none;
+            border-color: var(--tc-mint);
+            box-shadow: 0 0 0 3px rgba(98, 196, 181, 0.12);
+        }
+
+        .tc-results-count {
+            margin: 0 0 16px;
+            color: var(--tc-muted);
+            font-size: 12px;
+        }
+
+        /* =========================================
+           COURSE CARDS
+        ========================================= */
+
+        .tc-course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .tc-course-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 17px;
+            box-shadow: 0 4px 16px rgba(31, 45, 61, 0.04);
+            transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .tc-course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(31, 45, 61, 0.08);
+        }
+
+        .tc-course-cover {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            padding: 0;
+            overflow: hidden;
+            border: none;
+            background: var(--tc-aqua);
+            color: #398C80;
+            cursor: pointer;
+        }
+
+        .tc-course-cover svg {
+            width: 62px;
+            height: 62px;
+            stroke-width: 1.4;
+        }
+
+        .tc-course-cover img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tc-course-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 12px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .tc-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .tc-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .tc-status.published {
+            color: #287D70;
+            background: #E2F5EF;
+        }
+
+        .tc-status.draft {
+            color: #A67826;
+            background: #FFF3DB;
+        }
+
+        .tc-category {
+            color: var(--tc-muted);
+            font-size: 10px;
+            overflow-wrap: anywhere;
+            text-align: right;
+        }
+
+        .tc-course-title {
+            display: block;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: var(--tc-navy);
+            font-size: 18px;
+            font-weight: 600;
+            text-align: left;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+        }
+
+        .tc-course-title:hover {
+            color: #D45E63;
+        }
+
+        .tc-course-description {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 42px;
+            margin: 0;
+            font-size: 12px;
+            color: var(--tc-muted);
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-course-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            color: var(--tc-muted);
+            font-size: 11px;
+        }
+
+        .tc-course-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tc-course-meta svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .tc-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 16px;
+            margin-top: auto;
+            border-top: 1px solid var(--tc-border);
+        }
+
+        .tc-card-actions .tc-btn {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+
+        /* =========================================
+           EMPTY STATE
+        ========================================= */
+
+        .tc-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-height: 330px;
+            padding: 40px 24px;
+            text-align: center;
+            background: #FFFFFF;
+            border: 1px dashed #CBD5E1;
+            border-radius: 18px;
+        }
+
+        .tc-empty-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: var(--tc-aqua);
+            color: #398C80;
+            border-radius: 22px;
+        }
+
+        .tc-empty-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .tc-empty h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .tc-empty p {
+            max-width: 420px;
+            margin: 0;
+            color: var(--tc-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           COURSE CONTENT VIEW
+        ========================================= */
+
+        .tc-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            color: var(--tc-muted);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .tc-back-link:hover {
+            color: var(--tc-coral);
+        }
+
+        .tc-back-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .tc-content-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            background: var(--tc-aqua);
+            border-radius: 20px;
+        }
+
+        .tc-content-hero-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tc-content-hero h1 {
+            margin: 8px 0;
+            font-size: 29px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-content-hero p:not(.tc-eyebrow) {
+            margin: 0 0 18px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--tc-muted);
+            overflow-wrap: anywhere;
+        }
+
+        .tc-content-hero-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 85px;
+            height: 85px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.65);
+            color: #398C80;
+        }
+
+        .tc-content-hero-icon svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .tc-content-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 12px;
+            color: #398C80;
+        }
+
+        .tc-content-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tc-content-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .tc-content-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .tc-content-heading h2 {
+            margin: 0 0 5px;
+            font-size: 23px;
+        }
+
+        .tc-content-heading p:not(.tc-eyebrow) {
+            margin: 0;
+            color: var(--tc-muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .tc-reorder-hint {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            background: #F0F9F7;
+            border: 1px solid #D4ECE7;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #398C80;
+            line-height: 1.7;
+        }
+
+        .tc-reorder-hint svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           SECTIONS
+        ========================================= */
+
+        .tc-sections {
+            display: grid;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .tc-section {
+            min-width: 0;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 16px;
+            transition: border-color 0.2s ease;
+        }
+
+        .tc-section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+        }
+
+        .tc-drag-handle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 28px;
+            height: 38px;
+            color: #94A3B8;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .tc-drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .tc-drag-handle svg {
+            width: 22px;
+            height: 22px;
+            pointer-events: none;
+        }
+
+        .tc-section-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--tc-aqua);
+            color: #398C80;
+        }
+
+        .tc-section-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .tc-section-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tc-section-info h3 {
+            margin: 0 0 5px;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-section-info p {
+            margin: 0;
+            font-size: 11px;
+            color: var(--tc-muted);
+        }
+
+        .tc-section-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+
+        .tc-section-body {
+            padding: 18px 20px;
+            border-top: 1px solid var(--tc-border);
+            background: #FCFDFD;
+        }
+
+        .tc-material-list {
+            display: grid;
+            gap: 10px;
+            min-height: 12px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+        }
+
+        /* =========================================
+           MATERIAL ROWS
+        ========================================= */
+
+        .tc-material {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            padding: 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 11px;
+        }
+
+        .tc-material-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+        }
+
+        .tc-material-icon.video {
+            background: var(--tc-aqua);
+            color: #398C80;
+        }
+
+        .tc-material-icon.pdf {
+            background: #FCE7E7;
+            color: #D45E63;
+        }
+
+        .tc-material-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .tc-material-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tc-material-info strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-material-info small {
+            display: block;
+            font-size: 11px;
+            color: var(--tc-muted);
+            overflow-wrap: anywhere;
+        }
+
+        .tc-material-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2px;
+        }
+
+        .tc-add-material {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            background: #FFFFFF;
+            color: #D45E63;
+            border: 1.5px dashed #F2A1A4;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .tc-add-material:hover {
+            background: #FFF4F4;
+        }
+
+        .tc-add-material svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .tc-no-materials {
+            margin: 0;
+            padding: 15px;
+            color: var(--tc-muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* DRAG AND DROP STATES */
+
+        .tc-dragging {
+            opacity: 0.45;
+        }
+
+        .tc-drop-before {
+            box-shadow: 0 -4px 0 var(--tc-mint);
+        }
+
+        .tc-drop-after {
+            box-shadow: 0 4px 0 var(--tc-mint);
+        }
+
+        .tc-drop-list {
+            outline: 2px dashed var(--tc-mint);
+            outline-offset: 3px;
+            background: #EFF9F7;
+        }
+
+        /* =========================================
+           DIALOGS
+        ========================================= */
+
+        .tc-dialog {
+            width: min(540px, calc(100% - 32px));
+            max-height: 90vh;
+            max-height: 90dvh;
+            padding: 26px;
+            overflow-y: auto;
+            border: 1px solid var(--tc-border);
+            border-radius: 20px;
+            background: #FFFFFF;
+            color: var(--tc-navy);
+            font-family: "Poppins", sans-serif;
+            box-shadow: 0 20px 70px rgba(31, 45, 61, 0.2);
+        }
+
+        .tc-dialog::backdrop {
+            background: rgba(31, 45, 61, 0.45);
+            backdrop-filter: blur(3px);
+        }
+
+        .tc-dialog-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--tc-border);
+        }
+
+        .tc-dialog-heading-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tc-dialog-heading h2 {
+            margin: 0 0 4px;
+            font-size: 19px;
+        }
+
+        .tc-dialog-heading p {
+            margin: 0;
+            color: var(--tc-muted);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-form-fields {
+            display: grid;
+            gap: 20px;
+        }
+
+        .tc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tc-field label {
+            color: var(--tc-navy);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .tc-input {
+            width: 100%;
+            min-width: 0;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1px solid var(--tc-border);
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: var(--tc-navy);
+            font-size: 13px;
+        }
+
+        .tc-dialog-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 20px;
+            margin-top: 22px;
+            border-top: 1px solid var(--tc-border);
+        }
+
+        /* =========================================
+           MATERIAL UPLOAD
+        ========================================= */
+
+        .tc-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .tc-type-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .tc-type-option input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .tc-type-option span {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 18px;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 12px;
+            color: var(--tc-muted);
+            font-size: 13px;
+        }
+
+        .tc-type-option input:checked+span {
+            border-color: var(--tc-mint);
+            background: #F0F9F7;
+            color: #398C80;
+        }
+
+        .tc-type-option input:focus-visible+span {
+            outline: 2px solid var(--tc-mint);
+            outline-offset: 3px;
+        }
+
+        .tc-type-option svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .tc-upload-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 180px;
+            padding: 20px;
+            background: #FAFCFC;
+            border: 1.5px dashed #B8D8D3;
+            border-radius: 13px;
+            color: var(--tc-navy);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .tc-upload-zone:hover,
+        .tc-upload-zone.tc-upload-active {
+            background: #EFF9F7;
+            border-color: var(--tc-mint);
+        }
+
+        .tc-upload-zone svg {
+            width: 36px;
+            height: 36px;
+            color: #398C80;
+        }
+
+        .tc-upload-zone strong {
+            font-size: 13px;
+        }
+
+        .tc-upload-zone small {
+            color: var(--tc-muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .tc-selected-file {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #D4ECE7;
+            border-radius: 10px;
+            background: #F0F9F7;
+        }
+
+        .tc-selected-file>svg {
+            color: #398C80;
+            flex-shrink: 0;
+        }
+
+        .tc-selected-file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tc-selected-file-info strong {
+            display: block;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-selected-file-info small {
+            font-size: 11px;
+            color: var(--tc-muted);
+        }
+
+        /* =========================================
+           FEEDBACK MESSAGES
+        ========================================= */
+
+        .tc-error {
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border: 1px solid #FECDD3;
+            border-radius: 10px;
+            background: #FFF1F2;
+            color: #BE123C;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .tc-toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: calc(100% - 48px);
+            padding: 15px 20px;
+            border-radius: 12px;
+            background: var(--tc-navy);
+            color: #FFFFFF;
+            box-shadow: 0 8px 30px rgba(31, 45, 61, 0.18);
+            font-size: 13px;
+        }
+
+        .tc-toast svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: var(--tc-mint);
+        }
+
+        /* =========================================
+           SHARED LAYOUT OVERRIDES
+        ========================================= */
+
+        .teacher-courses-page #teacherSidebar .sd-side-link.active {
+            background: #F0787B;
+            color: #FFFFFF;
+        }
+
+        .teacher-courses-page #teacherSidebar .sd-side-link.active svg,
+
+        .teacher-courses-page #teacherSidebar .sd-side-link.active span {
+            color: #FFFFFF;
+        }
+
+        .teacher-courses-page .sd-footer {
+            margin-top: 30px;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--tc-muted);
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 1250px) {
+
+            .tc-course-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .tc-stat-card {
+                padding: 16px;
+                gap: 12px;
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .teacher-courses-page .sd-app {
+                display: block;
+            }
+
+            .teacher-courses-page .sd-page {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .teacher-courses-page #teacherSidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: 260px;
+                max-width: 85vw;
+                height: 100dvh;
+                transform: translateX(-100%);
+                visibility: hidden;
+                transition: transform 0.25s ease;
+                z-index: 1100;
+                overflow-y: auto;
+            }
+
+            .teacher-courses-page #teacherSidebar.tc-sidebar-open {
+                transform: translateX(0);
+                visibility: visible;
+            }
+
+            .teacher-courses-page #teacherMenuBtn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .teacher-courses-page #teacherBackdrop {
+                position: fixed;
+                inset: 0;
+                background: rgba(31, 45, 61, 0.4);
+                z-index: 1090;
+            }
+
+            .teacher-courses-page .sd-mobile-brand {
+                display: inline-flex;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .tc-page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .tc-page-heading h1 {
+                font-size: 25px;
+            }
+
+            .tc-stats-grid {
+                gap: 10px;
+            }
+
+            .tc-stat-card {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .tc-stat-icon {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+            }
+
+            .tc-stat-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .tc-stat-card p {
+                font-size: 10px;
+            }
+
+            .tc-stat-card strong {
+                font-size: 23px;
+            }
+
+            .tc-course-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .tc-search {
+                flex: 1 1 100%;
+                max-width: none;
+            }
+
+            .tc-toolbar .tc-select {
+                flex: 1;
+            }
+
+            .tc-content-hero {
+                padding: 22px;
+            }
+
+            .tc-content-hero h1 {
+                font-size: 23px;
+            }
+
+            .tc-content-hero-icon {
+                display: none;
+            }
+
+            .tc-section-header,
+            .tc-material {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .tc-section-header {
+                padding: 14px;
+            }
+
+            .tc-section-body {
+                padding: 14px;
+            }
+
+            .tc-section-actions,
+            .tc-material-actions {
+                justify-content: flex-end;
+                width: 100%;
+            }
+
+            .tc-section-info,
+            .tc-material-info {
+                flex: 1;
+                min-width: 100px;
+            }
+
+            .tc-drag-handle {
+                display: none;
+            }
+
+            .tc-dialog {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .teacher-courses-page .tc-main {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .tc-dialog-actions .tc-btn {
+                flex: 1;
+            }
+
+            .tc-toast {
+                right: 16px;
+                bottom: 16px;
+                max-width: calc(100% - 32px);
+            }
+
+        }
+
+        /* MY COURSES - UI REFINEMENTS */
+
+        .teacher-courses-page .tc-btn-primary,
+        .teacher-courses-page .tc-btn-primary:hover,
+        .teacher-courses-page .tc-btn-primary:visited {
+            color: #FFFFFF !important;
+        }
+
+        .teacher-courses-page .tc-btn-primary svg {
+            color: #FFFFFF !important;
+        }
+
+        .tc-toolbar {
+            justify-content: flex-start;
+            gap: 14px;
+        }
+
+        .tc-toolbar .tc-search {
+            flex: 1;
+            max-width: 440px;
+            margin-right: auto;
+        }
+
+        .tc-toolbar .tc-select {
+            min-width: 150px;
+        }
+
+        .tc-empty {
+            min-height: 280px;
+            padding: 30px 24px;
+        }
+
+        .tc-empty-icon {
+            width: 68px;
+            height: 68px;
+        }
+
+        .tc-empty-icon svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        @media (max-width: 650px) {
+            .tc-toolbar .tc-search {
+                flex: 1 1 100%;
+                max-width: none;
+                margin-right: 0;
+            }
+
+            .tc-toolbar .tc-select {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+
+        .tc-topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1F2D3D;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .tc-topbar-title svg {
+            width: 21px;
+            height: 21px;
+            color: #62C4B5;
+        }
+
+        @media (max-width: 900px) {
+            .tc-topbar-title {
+                display: none;
+            }
+        }
+
+        /* MATERIAL DOWNLOAD BUTTON */
+
+        .tc-material-actions button[data-action="material-download"] {
+            background: #DFF3F2;
+            color: #398C80;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tc-material-actions button[data-action="material-download"]:hover {
+            background: #62C4B5;
+            color: #FFFFFF;
+        }
+
+        /* =========================================
+       MATERIAL UPLOAD PROGRESS POPUP
+    ========================================= */
+
+        #eduUploadProgress {
+            position: fixed;
+            inset: 0;
+            width: min(380px, calc(100% - 32px));
+            max-height: 90vh;
+            margin: auto;
+            padding: 28px;
+            box-sizing: border-box;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            background: #FFFFFF;
+            color: #1F2D3D;
+            font-family: "Poppins", sans-serif;
+            text-align: center;
+            box-shadow: 0 20px 70px rgba(31, 45, 61, 0.18);
+        }
+
+        #eduUploadProgress::backdrop {
+            background: rgba(31, 45, 61, 0.45);
+            backdrop-filter: blur(3px);
+        }
+
+        #eduUploadProgress [hidden] {
+            display: none !important;
+        }
+
+        .edu-upload-loader {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 20px;
+            border: 5px solid #DFF3F2;
+            border-top-color: #62C4B5;
+            border-radius: 50%;
+            animation: eduUploadSpin 0.8s linear infinite;
+            box-sizing: border-box;
+        }
+
+        @keyframes eduUploadSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .edu-upload-result {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #DFF3F2;
+            color: #398C80;
+        }
+
+        .edu-upload-result svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        .edu-upload-result.is-error {
+            background: #FCE7E7;
+            color: #D45E63;
+        }
+
+        #eduUploadTitle {
+            margin: 0 0 10px;
+            font-size: 19px;
+            font-weight: 600;
+            color: #1F2D3D;
+        }
+
+        #eduUploadMessage {
+            margin: 0 0 20px;
+            color: #64748B;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .edu-upload-file {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            margin-bottom: 18px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .edu-upload-file-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #DFF3F2;
+            color: #398C80;
+        }
+
+        .edu-upload-file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #eduUploadFileName {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        #eduUploadFileSize {
+            display: block;
+            color: #64748B;
+            font-size: 11px;
+        }
+
+        .edu-upload-track {
+            height: 7px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #DFF3F2;
+        }
+
+        .edu-upload-bar {
+            width: 40%;
+            height: 100%;
+            border-radius: 20px;
+            background: #62C4B5;
+            animation: eduUploadProgress 1.2s ease-in-out infinite;
+        }
+
+        @keyframes eduUploadProgress {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(250%);
+            }
+        }
+
+        #eduUploadDone {
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #F0787B;
+            color: #FFFFFF !important;
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        #eduUploadDone:hover {
+            background: #E56B6F;
+        }
+
+        /* DOWNLOAD BUTTON */
+
+        .edu-material-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: none;
+            border-radius: 8px;
+            background: #DFF3F2;
+            color: #398C80;
+            cursor: pointer;
+        }
+
+        .edu-material-download:hover {
+            background: #62C4B5;
+            color: #FFFFFF;
+        }
+
+        .edu-material-download svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        @media (max-width: 480px) {
+
+            #eduUploadProgress {
+                padding: 22px 18px;
+            }
+
+            #eduUploadTitle {
+                font-size: 17px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .edu-upload-loader,
+            .edu-upload-bar {
+                animation-duration: 3s;
+            }
+
+        }
+
+        /* =========================================
+   COURSE DETAILS - INLINE VIDEO PLAYER
+========================================= */
+
+        .tc-player-card {
+            width: 100%;
+            min-width: 0;
+            margin-bottom: 30px;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 20px;
+        }
+
+        .tc-video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #1F2D3D;
+        }
+
+        .tc-video-container video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000000;
+        }
+
+        .tc-video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1F2D3D;
+        }
+
+        .tc-center-play {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 76px;
+            height: 76px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #F0787B;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: transform 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .tc-center-play:hover {
+            transform: scale(1.08);
+            background: #E66B70;
+        }
+
+        .tc-center-play svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+            margin-left: 4px;
+        }
+
+        .tc-video-details {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .tc-video-details h2 {
+            margin: 0 0 8px;
+            color: var(--tc-navy);
+            font-size: 21px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-video-details p:not(.tc-eyebrow) {
+            margin: 0;
+            color: var(--tc-muted);
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 650px) {
+
+            .tc-player-card {
+                border-radius: 14px;
+                margin-bottom: 24px;
+            }
+
+            .tc-video-details {
+                padding: 18px;
+            }
+
+            .tc-video-details h2 {
+                font-size: 17px;
+            }
+
+            .tc-center-play {
+                width: 56px;
+                height: 56px;
+            }
+
+            .tc-center-play svg {
+                width: 24px;
+                height: 24px;
+            }
+
+        }
+
+        /* =========================================
+   COURSE NAVIGATION TABS
+========================================= */
+
+        .tc-course-tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px 0;
+            margin-bottom: 26px;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 14px;
+            overflow-x: auto;
+        }
+
+        .tc-course-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 54px;
+            padding: 12px 22px;
+            border: none;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+            color: var(--tc-muted);
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tc-course-tab svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .tc-course-tab:hover {
+            color: var(--tc-coral);
+            background: #FFF7F7;
+        }
+
+        .tc-course-tab.active {
+            color: var(--tc-coral);
+            border-bottom-color: var(--tc-coral);
+            font-weight: 600;
+        }
+
+        .tc-course-tab:focus-visible {
+            outline: 2px solid var(--tc-mint);
+            outline-offset: -3px;
+        }
+
+        .tc-course-feed {
+            display: grid;
+            gap: 14px;
+        }
+
+        .tc-course-feed-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 22px;
+            background: #FFFFFF;
+            border: 1px solid var(--tc-border);
+            border-radius: 14px;
+        }
+
+        .tc-course-feed-info {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .tc-course-feed-info h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            color: var(--tc-navy);
+        }
+
+        .tc-course-feed-info p {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: var(--tc-muted);
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .tc-course-feed-info small {
+            font-size: 11px;
+            color: var(--tc-muted);
+        }
+
+        @media (max-width: 650px) {
+            .tc-course-tabs {
+                padding: 4px 6px 0;
+                gap: 4px;
+                margin-bottom: 20px;
+            }
+
+            .tc-course-tab {
+                padding: 12px 14px;
+                font-size: 12px;
+            }
+
+            .tc-course-feed-item {
+                padding: 16px;
+                gap: 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="teacher-dashboard teacher-courses-page">
+
+    <div class="sd-app">
+
+        <!-- SHARED SIDEBAR -->
+
+        <div data-layout="sidebar" data-layout-variant="teacher-courses">
+        </div>
+
+        <div class="sd-page">
+
+            <!-- SHARED NAVBAR -->
+
+            <div data-layout="navbar" data-layout-variant="teacher-courses">
+            </div>
+
+            <main class="sd-main tc-main">
+
+                <div class="tc-container">
+
+                    <div class="tc-error" id="tcPageError" role="alert" hidden>
+                    </div>
+
+                    <!-- =================================
+                         VIEW 1: MY COURSES
+                    ================================== -->
+
+                    <section id="tcCoursesView">
+
+                        <div class="tc-page-heading">
+
+                            <div>
+
+                                <p class="tc-eyebrow">
+                                    TEACHER WORKSPACE
+                                </p>
+
+                                <h1>My Courses</h1>
+
+                                <p>
+                                    Create, organize and manage
+                                    your learning courses.
+                                </p>
+
+                            </div>
+
+                            <a href="CreateCourses.html" class="tc-btn tc-btn-primary">
+
+                                <i data-lucide="plus"></i>
+
+                                Add New Course
+
+                            </a>
+
+                        </div>
+
+                        <!-- STATISTICS -->
+
+                        <div class="tc-stats-grid">
+
+                            <article class="tc-stat-card">
+
+                                <div class="tc-stat-icon">
+
+                                    <i data-lucide="book-open"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <p>Total Courses</p>
+
+                                    <strong id="tcTotalCourses">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                            <article class="tc-stat-card">
+
+                                <div class="tc-stat-icon coral">
+
+                                    <i data-lucide="check-circle"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <p>Published</p>
+
+                                    <strong id="tcPublishedCourses">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                            <article class="tc-stat-card">
+
+                                <div class="tc-stat-icon gold">
+
+                                    <i data-lucide="file-text"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <p>Drafts</p>
+
+                                    <strong id="tcDraftCourses">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                        <!-- SEARCH AND FILTER -->
+
+                        <div class="tc-toolbar">
+
+                            <label class="tc-search">
+
+                                <i data-lucide="search"></i>
+
+                                <input type="search" id="tcSearchInput" placeholder="Search your courses..."
+                                    aria-label="Search courses">
+
+                            </label>
+
+                            <select class="tc-select" id="tcStatusFilter" aria-label="Filter by status">
+
+                                <option value="all">
+                                    All Statuses
+                                </option>
+
+                                <option value="published">
+                                    Published
+                                </option>
+
+                                <option value="draft">
+                                    Drafts
+                                </option>
+
+                            </select>
+
+                            <select class="tc-select" id="tcSortFilter" aria-label="Sort courses">
+
+                                <option value="newest">
+                                    Newest First
+                                </option>
+
+                                <option value="oldest">
+                                    Oldest First
+                                </option>
+
+                                <option value="title">
+                                    Course Name
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <p class="tc-results-count" id="tcResultsCount">
+                        </p>
+
+                        <!-- COURSE CARDS -->
+
+                        <div class="tc-course-grid" id="tcCourseGrid">
+                        </div>
+
+                        <!-- EMPTY STATE -->
+
+                        <div class="tc-empty" id="tcCoursesEmpty" hidden>
+
+                            <div class="tc-empty-icon">
+
+                                <i data-lucide="book-open"></i>
+
+                            </div>
+
+                            <h2 id="tcEmptyTitle">
+                                No courses yet
+                            </h2>
+
+                            <p id="tcEmptyDescription">
+                                Create your first course and start
+                                sharing learning materials with students.
+                            </p>
+
+                            <a href="CreateCourses.html" class="tc-btn tc-btn-primary" id="tcEmptyCreate">
+
+                                <i data-lucide="plus"></i>
+
+                                Create Your First Course
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <!-- =================================
+                         VIEW 2: COURSE CONTENT
+                    ================================== -->
+
+                    <section id="tcContentView" hidden>
+
+                        <a href="MyCourses.html" class="tc-back-link">
+
+                            <i data-lucide="arrow-left"></i>
+
+                            Back to My Courses
+
+                        </a>
+
+                        <div class="tc-content-hero">
+
+                            <div class="tc-content-hero-info">
+
+                                <p class="tc-eyebrow">
+                                    COURSE MANAGEMENT
+                                </p>
+
+                                <span class="tc-status" id="tcContentStatus">
+                                </span>
+
+                                <h1 id="tcContentTitle">
+                                    Course Title
+                                </h1>
+
+                                <p id="tcContentDescription"></p>
+
+                                <div class="tc-content-meta">
+
+                                    <span>
+
+                                        <i data-lucide="layers"></i>
+
+                                        <span id="tcSectionCount">
+                                            0 Sections
+                                        </span>
+
+                                    </span>
+
+                                    <span>
+
+                                        <i data-lucide="file-text"></i>
+
+                                        <span id="tcMaterialCount">
+                                            0 Materials
+                                        </span>
+
+                                    </span>
+
+                                    <span>
+
+                                        <i data-lucide="globe"></i>
+
+                                        <span id="tcContentVisibility">
+                                        </span>
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="tc-content-hero-icon">
+
+                                <i data-lucide="book-open"></i>
+
+                            </div>
+
+                        </div>
+
+                        <!-- COURSE NAVIGATION TABS -->
+
+                        <nav class="tc-course-tabs" aria-label="Course navigation">
+
+                            <button type="button" class="tc-course-tab active" data-course-tab="content"
+                                aria-pressed="true">
+
+                                <i data-lucide="book-open"></i>
+                                Content
+
+                            </button>
+
+                            <button type="button" class="tc-course-tab" data-course-tab="announcements"
+                                aria-pressed="false">
+
+                                <i data-lucide="megaphone"></i>
+                                Announcements
+
+                            </button>
+
+                            <button type="button" class="tc-course-tab" data-course-tab="notifications"
+                                aria-pressed="false">
+
+                                <i data-lucide="bell"></i>
+                                Notifications
+
+                            </button>
+
+                        </nav>
+
+                        <div id="tcContentPanel">
+
+                            <!-- COURSE VIDEO PLAYER -->
+
+                            <section class="tc-player-card">
+
+                                <div class="tc-video-container">
+
+                                    <video id="tcVideoPlayer" controls playsinline preload="metadata" hidden>
+                                    </video>
+
+                                    <div class="tc-video-placeholder" id="tcVideoPlaceholder">
+
+                                        <button type="button" class="tc-center-play" id="tcInitialPlay"
+                                            aria-label="Play first lesson">
+
+                                            <i data-lucide="play"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="tc-video-details">
+
+                                    <div>
+
+                                        <p class="tc-eyebrow" id="tcCurrentPart">
+                                            COURSE VIDEO
+                                        </p>
+
+                                        <h2 id="tcVideoTitle">
+                                            Select a lesson
+                                        </h2>
+
+                                        <p id="tcVideoDescription">
+                                            Your selected video will appear here.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                            <div class="tc-content-heading">
+
+                                <div>
+
+                                    <p class="tc-eyebrow">
+                                        ORGANIZE YOUR CONTENT
+                                    </p>
+
+                                    <h2>Course Content</h2>
+
+                                    <p>
+                                        Manage sections and learning materials.
+                                    </p>
+
+                                </div>
+
+                                <a class="tc-btn tc-btn-secondary" id="tcEditCourseLink" href="CreateCourses.html">
+
+                                    <i data-lucide="square-pen"></i>
+
+                                    Edit Course
+
+                                </a>
+
+                                <button type="button" class="tc-btn tc-btn-primary" id="tcAddSection">
+
+                                    <i data-lucide="plus"></i>
+
+                                    Add Section
+
+                                </button>
+
+                            </div>
+
+                            <div class="tc-reorder-hint">
+
+                                <i data-lucide="grip-vertical"></i>
+
+                                Drag sections or materials to reorder them.
+                                You can also use the arrow buttons.
+                                Changes are saved automatically.
+
+                            </div>
+
+                            <!-- GENERATED SECTIONS -->
+
+                            <div class="tc-sections" id="tcSections">
+                            </div>
+
+                            <div class="tc-empty" id="tcSectionsEmpty" hidden>
+
+                                <div class="tc-empty-icon">
+
+                                    <i data-lucide="layers"></i>
+
+                                </div>
+
+                                <h2>No sections yet</h2>
+
+                                <p>
+                                    Add your first section, then upload
+                                    videos and PDF learning materials.
+                                </p>
+
+                                <button type="button" class="tc-btn tc-btn-primary" id="tcEmptyAddSection">
+
+                                    <i data-lucide="plus"></i>
+
+                                    Add First Section
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ANNOUNCEMENTS PANEL -->
+
+                        <section id="tcAnnouncementsPanel" hidden>
+
+                            <div class="tc-content-heading">
+
+                                <div>
+
+                                    <p class="tc-eyebrow">
+                                        COURSE COMMUNICATION
+                                    </p>
+
+                                    <h2>Announcements</h2>
+
+                                    <p>
+                                        Share important updates with your students.
+                                    </p>
+
+                                </div>
+
+                                <button type="button" class="tc-btn tc-btn-primary" id="tcNewAnnouncement">
+
+                                    <i data-lucide="megaphone"></i>
+                                    New Announcement
+
+                                </button>
+
+                            </div>
+
+                            <div class="tc-course-feed" id="tcCourseAnnouncements">
+                            </div>
+
+                            <div class="tc-empty" id="tcAnnouncementsEmpty" hidden>
+
+                                <div class="tc-empty-icon">
+                                    <i data-lucide="megaphone"></i>
+                                </div>
+
+                                <h2>No announcements yet</h2>
+
+                                <p>
+                                    Announcements sent to this course
+                                    will appear here.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                        <!-- NOTIFICATIONS PANEL -->
+
+                        <section id="tcNotificationsPanel" hidden>
+
+                            <div class="tc-content-heading">
+
+                                <div>
+
+                                    <p class="tc-eyebrow">
+                                        COURSE ACTIVITY
+                                    </p>
+
+                                    <h2>Course Notifications</h2>
+
+                                    <p>
+                                        Stay updated with activity in this course.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="tc-course-feed" id="tcCourseNotifications">
+                            </div>
+
+                            <div class="tc-empty" id="tcNotificationsEmpty" hidden>
+
+                                <div class="tc-empty-icon">
+                                    <i data-lucide="bell"></i>
+                                </div>
+
+                                <h2>No notifications yet</h2>
+
+                                <p>
+                                    Notifications related to this course
+                                    will appear here.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                    </section>
+
+                </div>
+
+                <!-- SHARED FOOTER -->
+
+                <div data-layout="footer" data-layout-variant="student">
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         ADD / EDIT SECTION DIALOG
+    ========================================= -->
+    <!-- COURSE ANNOUNCEMENT DIALOG -->
+
+    <dialog class="tc-dialog" id="tcAnnouncementDialog">
+
+        <div class="tc-dialog-heading">
+
+            <div class="tc-section-icon">
+                <i data-lucide="megaphone"></i>
+            </div>
+
+            <div class="tc-dialog-heading-info">
+
+                <h2>New Announcement</h2>
+
+                <p id="tcAnnouncementCourseName"></p>
+
+            </div>
+
+            <button type="button" class="tc-icon-btn" id="tcCloseAnnouncement" aria-label="Close announcement">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="tcAnnouncementForm">
+
+            <div class="tc-error" id="tcAnnouncementError" role="alert" hidden>
+            </div>
+
+            <div class="tc-form-fields">
+
+                <div class="tc-field">
+
+                    <label for="tcAnnouncementTitle">
+                        Announcement Title
+                    </label>
+
+                    <input type="text" class="tc-input" id="tcAnnouncementTitle" placeholder="Enter announcement title"
+                        maxlength="120" required>
+
+                </div>
+
+                <div class="tc-field">
+
+                    <label for="tcAnnouncementMessage">
+                        Message
+                    </label>
+
+                    <textarea class="tc-input" id="tcAnnouncementMessage" placeholder="Write your announcement..."
+                        rows="6" maxlength="2000" style="resize: vertical; font-family: inherit;" required></textarea>
+
+                </div>
+
+                <div class="tc-reorder-hint">
+
+                    <i data-lucide="users"></i>
+
+                    This announcement is intended for
+                    enrolled students in this course only.
+
+                </div>
+
+            </div>
+
+            <div class="tc-dialog-actions">
+
+                <button type="button" class="tc-btn tc-btn-secondary" id="tcCancelAnnouncement">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit" class="tc-btn tc-btn-primary">
+
+                    <i data-lucide="send"></i>
+                    Send Announcement
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <dialog class="tc-dialog" id="tcSectionDialog">
+
+        <div class="tc-dialog-heading">
+
+            <div class="tc-section-icon">
+
+                <i data-lucide="layers"></i>
+
+            </div>
+
+            <div class="tc-dialog-heading-info">
+
+                <h2 id="tcSectionDialogTitle">
+                    Add Section
+                </h2>
+
+                <p>
+                    Organize your course into learning sections.
+                </p>
+
+            </div>
+
+            <button class="tc-icon-btn" type="button" data-close-dialog="tcSectionDialog" aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="tcSectionForm">
+
+            <div class="tc-error" id="tcSectionError" role="alert" hidden>
+            </div>
+
+            <div class="tc-field">
+
+                <label for="tcSectionTitle">
+                    Section Title *
+                </label>
+
+                <input class="tc-input" type="text" id="tcSectionTitle" placeholder="e.g. Introduction to Databases"
+                    maxlength="100" required>
+
+            </div>
+
+            <div class="tc-dialog-actions">
+
+                <button type="button" class="tc-btn tc-btn-secondary" data-close-dialog="tcSectionDialog">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit" class="tc-btn tc-btn-primary" id="tcSaveSection">
+
+                    Add Section
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- =========================================
+         UPLOAD MATERIAL DIALOG
+    ========================================= -->
+
+    <dialog class="tc-dialog" id="tcMaterialDialog">
+
+        <div class="tc-dialog-heading">
+
+            <div class="tc-section-icon">
+
+                <i data-lucide="cloud-upload"></i>
+
+            </div>
+
+            <div class="tc-dialog-heading-info">
+
+                <h2>Add Learning Material</h2>
+
+                <p id="tcUploadSectionName"></p>
+
+            </div>
+
+            <button type="button" class="tc-icon-btn" data-close-dialog="tcMaterialDialog" aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="tcMaterialForm">
+
+            <div class="tc-error" id="tcMaterialError" role="alert" hidden>
+            </div>
+
+            <div class="tc-form-fields">
+
+                <div class="tc-field">
+
+                    <label for="tcMaterialTitle">
+                        Material Title *
+                    </label>
+
+                    <input class="tc-input" id="tcMaterialTitle" type="text" maxlength="150"
+                        placeholder="Enter material title" required>
+
+                </div>
+
+                <div class="tc-field">
+
+                    <label>Material Type</label>
+
+                    <div class="tc-type-grid">
+
+                        <label class="tc-type-option">
+
+                            <input type="radio" name="tcMaterialType" value="video" checked>
+
+                            <span>
+
+                                <i data-lucide="video"></i>
+
+                                Video
+
+                            </span>
+
+                        </label>
+
+                        <label class="tc-type-option">
+
+                            <input type="radio" name="tcMaterialType" value="pdf">
+
+                            <span>
+
+                                <i data-lucide="file-text"></i>
+
+                                PDF Document
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <input type="file" id="tcMaterialFile" accept=".mp4,video/mp4" hidden>
+
+                <button type="button" class="tc-upload-zone" id="tcUploadZone">
+
+                    <i data-lucide="cloud-upload"></i>
+
+                    <strong>
+                        Drag &amp; drop your file here
+                    </strong>
+
+                    <small>
+                        or click to browse files
+                    </small>
+
+                    <small id="tcFileHint">
+                        MP4 · Maximum size: 200 MB
+                    </small>
+
+                </button>
+
+                <div class="tc-selected-file" id="tcSelectedFile" hidden>
+
+                    <i data-lucide="file-check"></i>
+
+                    <div class="tc-selected-file-info">
+
+                        <strong id="tcSelectedFileName"></strong>
+
+                        <small id="tcSelectedFileSize"></small>
+
+                    </div>
+
+                    <button type="button" class="tc-icon-btn" id="tcRemoveSelectedFile"
+                        aria-label="Remove selected file">
+
+                        <i data-lucide="x"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="tc-dialog-actions">
+
+                <button type="button" class="tc-btn tc-btn-secondary" data-close-dialog="tcMaterialDialog">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit" class="tc-btn tc-btn-primary" id="tcUploadMaterial">
+
+                    <i data-lucide="upload"></i>
+
+                    Upload Material
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- =========================================
+         EDIT / MOVE MATERIAL DIALOG
+    ========================================= -->
+
+    <dialog class="tc-dialog" id="tcEditMaterialDialog">
+
+        <div class="tc-dialog-heading">
+
+            <div class="tc-section-icon">
+
+                <i data-lucide="square-pen"></i>
+
+            </div>
+
+            <div class="tc-dialog-heading-info">
+
+                <h2>Edit Material</h2>
+
+                <p>
+                    Rename or move your learning material.
+                </p>
+
+            </div>
+
+            <button type="button" class="tc-icon-btn" data-close-dialog="tcEditMaterialDialog"
+                aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="tcEditMaterialForm">
+
+            <div class="tc-error" id="tcEditMaterialError" role="alert" hidden>
+            </div>
+
+            <div class="tc-form-fields">
+
+                <div class="tc-field">
+
+                    <label for="tcEditMaterialTitle">
+                        Material Title *
+                    </label>
+
+                    <input type="text" class="tc-input" id="tcEditMaterialTitle" maxlength="150" required>
+
+                </div>
+
+                <div class="tc-field">
+
+                    <label for="tcMoveMaterialSection">
+                        Section
+                    </label>
+
+                    <select class="tc-select" id="tcMoveMaterialSection">
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="tc-dialog-actions">
+
+                <button type="button" class="tc-btn tc-btn-secondary" data-close-dialog="tcEditMaterialDialog">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit" class="tc-btn tc-btn-primary">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- TOAST -->
+
+    <div class="tc-toast" id="tcToast" role="status" hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="tcToastMessage"></span>
+
+    </div>
+
+
+    <dialog id="eduUploadProgress" aria-labelledby="eduUploadTitle">
+
+        <div class="edu-upload-loader" id="eduUploadLoader">
+        </div>
+
+        <div class="edu-upload-result" id="eduUploadResult" hidden>
+        </div>
+
+        <h2 id="eduUploadTitle">
+            Preparing Material...
+        </h2>
+
+        <p id="eduUploadMessage" role="status" aria-live="polite">
+            Please wait while your file is being prepared.
+        </p>
+
+        <div class="edu-upload-file">
+
+            <span class="edu-upload-file-icon">
+                <i data-lucide="file"></i>
+            </span>
+
+            <div class="edu-upload-file-info">
+
+                <strong id="eduUploadFileName"></strong>
+
+                <small id="eduUploadFileSize"></small>
+
+            </div>
+
+        </div>
+
+        <div class="edu-upload-track" id="eduUploadTrack">
+
+            <div class="edu-upload-bar"></div>
+
+        </div>
+
+        <button type="button" id="eduUploadDone" hidden>
+
+            Done
+
+        </button>
+
+    </dialog>
+
+    <!-- SHARED LIBRARIES -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer>
+    </script>
+
+    <script src="../../public/js/layout.js" defer></script>
+
+    <script>
+
+        /* =========================================
+           MY COURSES JAVASCRIPT
+        ========================================= */
+
+        document.addEventListener("DOMContentLoaded", () => {
+            (() => {
+
+                const $ = id => document.getElementById(id);
+
+                const popup = $("eduUploadProgress");
+
+                let busy = false;
+
+                function refreshIcons() {
+
+                    window.lucide?.createIcons();
+
+                }
+
+                function formatSize(bytes) {
+
+                    if (bytes < 1024) {
+                        return bytes + " B";
+                    }
+
+                    if (bytes < 1024 * 1024) {
+                        return (bytes / 1024).toFixed(1) + " KB";
+                    }
+
+                    return (
+                        bytes / (1024 * 1024)
+                    ).toFixed(1) + " MB";
+
+                }
+
+                function start(file, title, message) {
+
+                    busy = true;
+
+                    $("eduUploadTitle").textContent =
+                        title || "Preparing Material...";
+
+                    $("eduUploadMessage").textContent =
+                        message || "Please wait.";
+
+                    $("eduUploadFileName").textContent =
+                        file?.name || "Course materials";
+
+                    $("eduUploadFileSize").textContent =
+                        typeof file?.size === "number"
+                            ? formatSize(file.size)
+                            : "";
+
+                    $("eduUploadLoader").hidden = false;
+
+                    $("eduUploadTrack").hidden = false;
+
+                    $("eduUploadResult").hidden = true;
+
+                    $("eduUploadDone").hidden = true;
+
+                    if (!popup.open) {
+
+                        popup.showModal();
+
+                    }
+
+                    refreshIcons();
+
+                }
+                function finish(title, message, error = false) {
+
+                    busy = false;
+
+                    $("eduUploadLoader").hidden = true;
+
+                    $("eduUploadTrack").hidden = true;
+
+                    const result = $("eduUploadResult");
+
+                    result.hidden = false;
+
+                    result.classList.toggle(
+                        "is-error",
+                        error
+                    );
+
+                    result.innerHTML = error
+                        ? '<i data-lucide="circle-alert"></i>'
+                        : '<i data-lucide="circle-check"></i>';
+
+                    $("eduUploadTitle").textContent = title;
+
+                    $("eduUploadMessage").textContent = message;
+
+                    $("eduUploadDone").hidden = false;
+
+                    if (!popup.open) {
+
+                        popup.showModal();
+
+                    }
+
+                    refreshIcons();
+
+                }
+
+                function close() {
+
+                    busy = false;
+
+                    if (popup.open) {
+
+                        popup.close();
+
+                    }
+
+                }
+
+                $("eduUploadDone").addEventListener(
+                    "click",
+                    close
+                );
+
+                popup.addEventListener("cancel", event => {
+
+                    if (busy) {
+
+                        event.preventDefault();
+
+                    }
+
+                });
+
+                /* Allow the browser to display the loader
+                   before starting a file operation. */
+
+                function paint() {
+
+                    return new Promise(resolve => {
+
+                        requestAnimationFrame(() => {
+
+                            requestAnimationFrame(resolve);
+
+                        });
+
+                    });
+
+                }
+
+                async function prepare(file) {
+
+                    start(
+                        file,
+                        "Preparing Material...",
+                        "Checking your selected file."
+                    );
+
+                    await paint();
+
+                    try {
+
+                        // Check that the selected file is readable.
+                        // Read in small chunks to avoid loading
+                        // the entire video into memory at once.
+
+                        const chunkSize = 4 * 1024 * 1024;
+
+                        for (
+                            let offset = 0;
+                            offset < file.size;
+                            offset += chunkSize
+                        ) {
+
+                            await file.slice(
+                                offset,
+                                offset + chunkSize
+                            ).arrayBuffer();
+
+                        }
+
+                        return true;
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        finish(
+                            "File Preparation Failed",
+                            "Unable to read this file. Please select it again.",
+                            true
+                        );
+
+                        return false;
+
+                    }
+
+                }
+
+                function download(file, fileName) {
+
+                    const url = URL.createObjectURL(file);
+
+                    const link = document.createElement("a");
+
+                    link.href = url;
+
+                    link.download = fileName || "material";
+
+                    document.body.appendChild(link);
+
+                    link.click();
+
+                    link.remove();
+
+                    setTimeout(() => {
+
+                        URL.revokeObjectURL(url);
+
+                    }, 60000);
+
+                }
+
+                window.eduMaterialUI = {
+
+                    start,
+                    finish,
+                    close,
+                    paint,
+                    prepare,
+                    download
+
+                };
+
+            })();
+
+            /* =====================================
+               STORAGE CONFIGURATION
+            ===================================== */
+
+            const STORAGE_KEY =
+                "edusaas.teacher.courses.v1";
+
+            const DATABASE_NAME =
+                "edusaas.teacher.files.v1";
+
+            const DATABASE_VERSION = 1;
+
+            const FILE_STORE = "files";
+
+            const MAX_VIDEO_SIZE = 200 * 1024 * 1024;
+
+            const MAX_PDF_SIZE = 30 * 1024 * 1024;
+
+            const $ = (id) => document.getElementById(id);
+
+            /* PAGE STATE */
+
+            let courses = [];
+
+            let currentCourse = null;
+
+            let editingSectionId = null;
+
+            let uploadSectionId = null;
+
+            let editingMaterialId = null;
+
+            let editingMaterialSectionId = null;
+
+            let selectedFile = null;
+
+            let isUploading = false;
+
+            let dragState = null;
+
+            let toastTimer = null;
+
+            let renderVersion = 0;
+
+            const collapsedSections = new Set();
+
+            const coverUrls = new Set();
+
+            const previewUrls = new Set();
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            const requestedCourseId =
+                params.get("courseId");
+
+            /* =====================================
+               GENERAL HELPERS
+            ===================================== */
+
+            function refreshIcons() {
+
+                window.lucide?.createIcons();
+
+            }
+
+            function generateId() {
+
+                return window.crypto?.randomUUID?.() ||
+                    Date.now().toString(36) +
+                    Math.random().toString(36).slice(2);
+
+            }
+
+            function escapeHtml(value) {
+
+                return String(value ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+
+            }
+
+            function formatSize(bytes) {
+
+                if (!bytes) return "0 KB";
+
+                if (bytes >= 1024 * 1024) {
+
+                    return (
+                        bytes / (1024 * 1024)
+                    ).toFixed(1) + " MB";
+
+                }
+
+                return Math.ceil(bytes / 1024) + " KB";
+
+            }
+
+            function showError(message, id = "tcPageError") {
+
+                const element = $(id);
+
+                element.textContent = message;
+
+                element.hidden = false;
+
+            }
+
+            function clearError(id = "tcPageError") {
+
+                $(id).textContent = "";
+
+                $(id).hidden = true;
+
+            }
+
+            function showToast(message) {
+
+                clearTimeout(toastTimer);
+
+                $("tcToastMessage").textContent = message;
+
+                $("tcToast").hidden = false;
+
+                toastTimer = setTimeout(() => {
+
+                    $("tcToast").hidden = true;
+
+                }, 3000);
+
+            }
+
+            function getSections(course = currentCourse) {
+
+                return Array.isArray(course?.partitions)
+                    ? course.partitions
+                    : [];
+
+            }
+
+            function getMaterials(section) {
+
+                return Array.isArray(section?.materials)
+                    ? section.materials
+                    : [];
+
+            }
+
+            function countMaterials(course) {
+
+                return getSections(course).reduce(
+                    (total, section) =>
+                        total + getMaterials(section).length,
+                    0
+                );
+
+            }
+
+            function findSection(id) {
+
+                return getSections().find(
+                    section => String(section.id) === String(id)
+                );
+
+            }
+
+            /* =====================================
+               COURSE STORAGE
+            ===================================== */
+
+            function loadCourses() {
+
+                const raw = localStorage.getItem(STORAGE_KEY);
+
+                const data = raw ? JSON.parse(raw) : [];
+
+                if (!Array.isArray(data)) {
+
+                    throw new Error("Invalid course storage.");
+
+                }
+
+                return data;
+
+            }
+
+            function saveCourses(data) {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(data)
+                );
+
+            }
+
+            function updateCurrentCourse(mutator) {
+
+                if (!currentCourse) return false;
+
+                try {
+
+                    const latestCourses = loadCourses();
+
+                    const index = latestCourses.findIndex(
+                        course =>
+                            String(course.id) ===
+                            String(currentCourse.id)
+                    );
+
+                    if (index === -1) {
+
+                        throw new Error("Course not found.");
+
+                    }
+
+                    const updatedCourse = JSON.parse(
+                        JSON.stringify(latestCourses[index])
+                    );
+
+                    if (!Array.isArray(updatedCourse.partitions)) {
+
+                        updatedCourse.partitions = [];
+
+                    }
+
+                    mutator(updatedCourse);
+
+                    updatedCourse.updatedAt =
+                        new Date().toISOString();
+
+                    latestCourses[index] = updatedCourse;
+
+                    saveCourses(latestCourses);
+
+                    courses = latestCourses;
+
+                    currentCourse = updatedCourse;
+
+                    return true;
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showError(
+                        "Unable to save your changes. Please try again."
+                    );
+
+                    return false;
+
+                }
+
+            }
+
+            /* =====================================
+               INDEXEDDB FILE STORAGE
+            ===================================== */
+
+            function openDatabase() {
+
+                return new Promise((resolve, reject) => {
+
+                    const request = indexedDB.open(
+                        DATABASE_NAME,
+                        DATABASE_VERSION
+                    );
+
+                    request.onupgradeneeded = () => {
+
+                        const database = request.result;
+
+                        if (!database.objectStoreNames.contains(FILE_STORE)) {
+
+                            database.createObjectStore(FILE_STORE);
+
+                        }
+
+                    };
+
+                    request.onsuccess = () => {
+
+                        resolve(request.result);
+
+                    };
+
+                    request.onerror = () => {
+
+                        reject(request.error);
+
+                    };
+
+                });
+
+            }
+
+            async function fileOperation(mode, operation) {
+
+                const database = await openDatabase();
+
+                return new Promise((resolve, reject) => {
+
+                    try {
+
+                        const transaction = database.transaction(
+                            FILE_STORE,
+                            mode
+                        );
+
+                        const store = transaction.objectStore(
+                            FILE_STORE
+                        );
+
+                        const request = operation(store);
+
+                        transaction.oncomplete = () => {
+
+                            const result = request.result;
+
+                            database.close();
+
+                            resolve(result);
+
+                        };
+
+                        transaction.onerror = () => {
+
+                            database.close();
+
+                            reject(transaction.error);
+
+                        };
+
+                        transaction.onabort = () => {
+
+                            database.close();
+
+                            reject(
+                                transaction.error ||
+                                new Error("File operation cancelled.")
+                            );
+
+                        };
+
+                    } catch (error) {
+
+                        database.close();
+
+                        reject(error);
+
+                    }
+
+                });
+
+            }
+
+            function saveFile(id, file) {
+
+                return fileOperation(
+                    "readwrite",
+                    store => store.put(file, id)
+                );
+
+            }
+
+            function getFile(id) {
+
+                return fileOperation(
+                    "readonly",
+                    store => store.get(id)
+                );
+
+            }
+
+            function deleteFile(id) {
+
+                return fileOperation(
+                    "readwrite",
+                    store => store.delete(id)
+                );
+
+            }
+
+            async function removeStoredFile(id) {
+
+                if (!id) return;
+
+                try {
+
+                    await deleteFile(id);
+
+                } catch (error) {
+
+                    console.warn("File cleanup failed:", error);
+
+                }
+
+            }
+
+            /* =====================================
+               MY COURSES VIEW
+            ===================================== */
+
+            function updateStatistics() {
+
+                $("tcTotalCourses").textContent =
+                    courses.length;
+
+                $("tcPublishedCourses").textContent =
+                    courses.filter(
+                        course => course.status === "published"
+                    ).length;
+
+                $("tcDraftCourses").textContent =
+                    courses.filter(
+                        course => course.status === "draft"
+                    ).length;
+
+            }
+
+            function revokeCoverUrls() {
+
+                coverUrls.forEach(
+                    url => URL.revokeObjectURL(url)
+                );
+
+                coverUrls.clear();
+
+            }
+
+            async function loadCourseCover(course, image, version) {
+
+                if (!course.coverId || !image) return;
+
+                try {
+
+                    const file = await getFile(course.coverId);
+
+                    if (
+                        !file ||
+                        version !== renderVersion ||
+                        !image.isConnected
+                    ) return;
+
+                    const url = URL.createObjectURL(file);
+
+                    coverUrls.add(url);
+
+                    image.src = url;
+
+                    image.hidden = false;
+
+                } catch (error) {
+
+                    console.warn("Unable to load course cover:", error);
+
+                }
+
+            }
+
+            function renderCourses() {
+
+                const version = ++renderVersion;
+
+                revokeCoverUrls();
+
+                updateStatistics();
+
+                const search = $("tcSearchInput")
+                    .value.trim().toLowerCase();
+
+                const status = $("tcStatusFilter").value;
+
+                const sort = $("tcSortFilter").value;
+
+                const filteredCourses = courses.filter(course => {
+
+                    const matchesSearch = [
+
+                        course.title,
+                        course.description,
+                        course.category
+
+                    ].some(value =>
+
+                        String(value || "")
+                            .toLowerCase()
+                            .includes(search)
+
+                    );
+
+                    const matchesStatus =
+                        status === "all" ||
+                        course.status === status;
+
+                    return matchesSearch && matchesStatus;
+
+                });
+
+                filteredCourses.sort((a, b) => {
+
+                    if (sort === "title") {
+
+                        return String(a.title || "")
+                            .localeCompare(String(b.title || ""));
+
+                    }
+
+                    const first =
+                        new Date(a.createdAt || 0).getTime();
+
+                    const second =
+                        new Date(b.createdAt || 0).getTime();
+
+                    return sort === "oldest"
+                        ? first - second
+                        : second - first;
+
+                });
+
+                const grid = $("tcCourseGrid");
+
+                grid.innerHTML = "";
+
+                $("tcResultsCount").textContent =
+                    `Showing ${filteredCourses.length} of ${courses.length} courses`;
+
+                $("tcCoursesEmpty").hidden =
+                    filteredCourses.length > 0;
+
+                if (filteredCourses.length === 0) {
+
+                    const hasCourses = courses.length > 0;
+
+                    $("tcEmptyTitle").textContent =
+                        hasCourses
+                            ? "No matching courses"
+                            : "No courses yet";
+
+                    $("tcEmptyDescription").textContent =
+                        hasCourses
+                            ? "Try changing your search or filters."
+                            : "Create your first course and start adding learning materials.";
+
+                    $("tcEmptyCreate").hidden = hasCourses;
+
+                }
+
+                filteredCourses.forEach(course => {
+
+                    const card = document.createElement("article");
+
+                    card.className = "tc-course-card";
+
+                    const id = encodeURIComponent(course.id);
+
+                    const title = escapeHtml(course.title);
+
+                    const statusClass =
+                        course.status === "published"
+                            ? "published"
+                            : "draft";
+
+                    const statusLabel =
+                        statusClass === "published"
+                            ? "Published"
+                            : "Draft";
+
+                    card.innerHTML = `
+
+                        <button type="button"
+                                class="tc-course-cover"
+                                aria-label="Open ${title}">
+
+                            <i data-lucide="book-open"></i>
+
+                            <img alt="${title} cover" hidden>
+
+                        </button>
+
+                        <div class="tc-course-body">
+
+                            <div class="tc-card-top">
+
+                                <span class="tc-status ${statusClass}">
+                                    ${statusLabel}
+                                </span>
+
+                                <span class="tc-category">
+                                    ${escapeHtml(course.category)}
+                                </span>
+
+                            </div>
+
+                            <button type="button"
+                                    class="tc-course-title">
+
+                                ${title}
+
+                            </button>
+
+                            <p class="tc-course-description">
+                                ${escapeHtml(course.description)}
+                            </p>
+
+                            <div class="tc-course-meta">
+
+                                <span>
+                                    <i data-lucide="layers"></i>
+                                    ${getSections(course).length} Sections
+                                </span>
+
+                                <span>
+                                    <i data-lucide="file-text"></i>
+                                    ${countMaterials(course)} Materials
+                                </span>
+
+                                <span>
+                                    <i data-lucide="${course.visibility === "private" ? "lock" : "globe"}"></i>
+                                    ${course.visibility === "private" ? "Private" : "Public"}
+                                </span>
+
+                            </div>
+
+                            <div class="tc-card-actions">
+
+                                <a class="tc-btn tc-btn-secondary"
+                                   href="CreateCourses.html?courseId=${id}">
+
+                                    <i data-lucide="square-pen"></i>
+
+                                    Edit
+
+                                </a>
+
+                                <a class="tc-btn tc-btn-primary"
+                                   href="MyCourses.html?courseId=${id}">
+
+                                    Open Course
+
+                                    <i data-lucide="arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    function openCourse() {
+
+                        window.location.href =
+                            `MyCourses.html?courseId=${id}`;
+
+                    }
+
+                    card.querySelector(".tc-course-cover")
+                        .addEventListener("click", openCourse);
+
+                    card.querySelector(".tc-course-title")
+                        .addEventListener("click", openCourse);
+
+                    grid.appendChild(card);
+
+                    loadCourseCover(
+                        course,
+                        card.querySelector("img"),
+                        version
+                    );
+
+                });
+
+                refreshIcons();
+
+            }
+
+            /* =====================================
+               COURSE CONTENT VIEW
+            ===================================== */
+
+            function renderCourseContent() {
+
+                if (!currentCourse) return;
+
+                $("tcCoursesView").hidden = true;
+
+                $("tcContentView").hidden = false;
+
+                $("tcContentTitle").textContent =
+                    currentCourse.title;
+
+                $("tcContentDescription").textContent =
+                    currentCourse.description;
+
+                $("tcSectionCount").textContent =
+                    `${getSections().length} Sections`;
+
+                $("tcMaterialCount").textContent =
+                    `${countMaterials(currentCourse)} Materials`;
+
+                $("tcContentVisibility").textContent =
+                    currentCourse.visibility === "private"
+                        ? "Private Course"
+                        : "Public Course";
+
+                const status =
+                    currentCourse.status === "published"
+                        ? "published"
+                        : "draft";
+
+                $("tcContentStatus").className =
+                    `tc-status ${status}`;
+
+                $("tcContentStatus").textContent =
+                    status === "published"
+                        ? "Published"
+                        : "Draft";
+
+                $("tcEditCourseLink").href =
+                    "CreateCourses.html?courseId=" +
+                    encodeURIComponent(currentCourse.id);
+
+                document.title =
+                    currentCourse.title + " | EduSaaS";
+
+                renderSections();
+
+            }
+
+            /* =====================================
+               SECTION RENDERING
+            ===================================== */
+
+            function actionButton(
+                icon,
+                label,
+                action,
+                extraClass = "",
+                disabled = false
+            ) {
+
+                return `
+
+                    <button type="button"
+                            class="tc-icon-btn ${extraClass}"
+                            data-action="${action}"
+                            title="${escapeHtml(label)}"
+                            aria-label="${escapeHtml(label)}"
+                            ${disabled ? "disabled" : ""}>
+
+                        <i data-lucide="${icon}"></i>
+
+                    </button>
+
+                `;
+
+            }
+
+            function renderSections() {
+
+                const container = $("tcSections");
+
+                container.innerHTML = "";
+
+                const sections = getSections();
+
+                $("tcSectionsEmpty").hidden =
+                    sections.length > 0;
+
+                sections.forEach((section, index) => {
+
+                    const sectionId = String(section.id);
+
+                    const materials = getMaterials(section);
+
+                    const isCollapsed =
+                        collapsedSections.has(sectionId);
+
+                    const element =
+                        document.createElement("article");
+
+                    element.className = "tc-section";
+
+                    element.dataset.sectionId = sectionId;
+
+                    element.innerHTML = `
+
+                        <div class="tc-section-header">
+
+                            <span class="tc-drag-handle"
+                                  draggable="true"
+                                  data-drag-type="section"
+                                  title="Drag to reorder section">
+
+                                <i data-lucide="grip-vertical"></i>
+
+                            </span>
+
+                            <div class="tc-section-icon">
+
+                                <i data-lucide="layers"></i>
+
+                            </div>
+
+                            <div class="tc-section-info">
+
+                                <h3>
+                                    Section ${index + 1} — ${escapeHtml(section.title)}
+                                </h3>
+
+                                <p>
+                                    ${materials.length} Materials
+                                </p>
+
+                            </div>
+
+                            <div class="tc-section-actions">
+
+                                ${actionButton("arrow-up", "Move section up", "section-up", "", index === 0)}
+
+                                ${actionButton("arrow-down", "Move section down", "section-down", "", index === sections.length - 1)}
+
+                                ${actionButton("square-pen", "Rename section", "section-edit")}
+
+                                ${actionButton("trash-2", "Delete section", "section-delete", "tc-delete")}
+
+                                <button type="button"
+                                        class="tc-icon-btn"
+                                        data-action="section-toggle"
+                                        aria-label="Expand or collapse section"
+                                        aria-expanded="${!isCollapsed}">
+
+                                    <i data-lucide="${isCollapsed ? "chevron-down" : "chevron-up"}"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="tc-section-body"
+                             ${isCollapsed ? "hidden" : ""}>
+
+                            <div class="tc-material-list"
+                                 data-material-list="${escapeHtml(sectionId)}">
+
+                            </div>
+
+                            <button type="button"
+                                    class="tc-add-material"
+                                    data-action="material-add">
+
+                                <i data-lucide="plus-circle"></i>
+
+                                Add Material
+
+                            </button>
+
+                        </div>
+
+                    `;
+
+                    const materialList =
+                        element.querySelector(".tc-material-list");
+
+                    if (!materials.length) {
+
+                        materialList.innerHTML = `
+
+                            <p class="tc-no-materials">
+                                No materials in this section yet.
+                            </p>
+
+                        `;
+
+                    }
+
+                    materials.forEach((material, materialIndex) => {
+
+                        materialList.appendChild(
+
+                            createMaterialRow(
+                                material,
+                                materialIndex,
+                                materials.length
+                            )
+
+                        );
+
+                    });
+
+                    container.appendChild(element);
+
+                });
+
+                refreshIcons();
+
+            }
+
+            /* =====================================
+               MATERIAL RENDERING
+            ===================================== */
+
+            function createMaterialRow(material, index, total) {
+
+                const row = document.createElement("div");
+
+                row.className = "tc-material";
+
+                row.dataset.materialId = String(material.id);
+
+                const type =
+                    material.type === "video"
+                        ? "video"
+                        : "pdf";
+
+                row.innerHTML = `
+
+                    <span class="tc-drag-handle"
+                          draggable="true"
+                          data-drag-type="material"
+                          title="Drag to reorder material">
+
+                        <i data-lucide="grip-vertical"></i>
+
+                    </span>
+
+                    <div class="tc-material-icon ${type}">
+
+                        <i data-lucide="${type === "video" ? "video" : "file-text"}"></i>
+
+                    </div>
+
+                    <div class="tc-material-info">
+
+                        <strong>
+                            ${escapeHtml(material.title)}
+                        </strong>
+
+                        <small>
+
+                            ${type === "video" ? "Video Lecture" : "PDF Document"}
+
+                            ${material.size ? " · " + formatSize(material.size) : ""}
+
+                        </small>
+
+                    </div>
+
+                    <div class="tc-material-actions">
+
+                        ${actionButton("arrow-up", "Move material up", "material-up", "", index === 0)}
+
+                        ${actionButton("arrow-down", "Move material down", "material-down", "", index === total - 1)}
+
+                        ${actionButton("eye", "Preview material", "material-preview")}
+
+                        ${actionButton("download", "Download material", "material-download")}
+
+                        ${actionButton("square-pen", "Edit or move material", "material-edit")}
+
+                        ${actionButton("trash-2", "Delete material", "material-delete", "tc-delete")}
+
+                    </div>
+
+                `;
+
+                return row;
+
+            }
+
+            /* =====================================
+               ADD / RENAME SECTION
+            ===================================== */
+
+            function openSectionDialog(sectionId = null) {
+
+                editingSectionId = sectionId;
+
+                clearError("tcSectionError");
+
+                $("tcSectionForm").reset();
+
+                const section = sectionId
+                    ? findSection(sectionId)
+                    : null;
+
+                $("tcSectionDialogTitle").textContent =
+                    section ? "Rename Section" : "Add Section";
+
+                $("tcSaveSection").textContent =
+                    section ? "Save Changes" : "Add Section";
+
+                $("tcSectionTitle").value =
+                    section?.title || "";
+
+                $("tcSectionDialog").showModal();
+
+                $("tcSectionTitle").focus();
+
+            }
+
+            $("tcSectionForm").addEventListener(
+                "submit",
+                event => {
+
+                    event.preventDefault();
+
+                    const title =
+                        $("tcSectionTitle").value.trim();
+
+                    if (!title) {
+
+                        showError(
+                            "Please enter a section title.",
+                            "tcSectionError"
+                        );
+
+                        return;
+
+                    }
+
+                    const saved = updateCurrentCourse(course => {
+
+                        if (editingSectionId) {
+
+                            const section = course.partitions.find(
+                                item =>
+                                    String(item.id) ===
+                                    String(editingSectionId)
+                            );
+
+                            if (!section) {
+
+                                throw new Error("Section not found.");
+
+                            }
+
+                            section.title = title;
+
+                        } else {
+
+                            course.partitions.push({
+
+                                id: generateId(),
+
+                                title,
+
+                                materials: []
+
+                            });
+
+                        }
+
+                    });
+
+                    if (!saved) {
+
+                        showError(
+                            "Unable to save section.",
+                            "tcSectionError"
+                        );
+
+                        return;
+
+                    }
+
+                    $("tcSectionDialog").close();
+
+                    renderCourseContent();
+
+                    showToast(
+                        editingSectionId
+                            ? "Section updated successfully."
+                            : "Section added successfully."
+                    );
+
+                }
+            );
+
+            /* =====================================
+               DELETE SECTION
+            ===================================== */
+
+            async function deleteSection(sectionId) {
+
+                const section = findSection(sectionId);
+
+                if (!section) return;
+
+                const confirmed = window.confirm(
+
+                    `Delete "${section.title}" and all its materials? This cannot be undone.`
+
+                );
+
+                if (!confirmed) return;
+
+                const fileIds = getMaterials(section)
+                    .map(material => material.fileId);
+
+                const saved = updateCurrentCourse(course => {
+
+                    course.partitions = course.partitions.filter(
+                        item => String(item.id) !== String(sectionId)
+                    );
+
+                });
+
+                if (!saved) return;
+
+                renderCourseContent();
+
+                showToast("Section deleted.");
+
+                await Promise.all(
+                    fileIds.map(removeStoredFile)
+                );
+
+            }
+
+            /* =====================================
+               SECTION REORDERING
+            ===================================== */
+
+            function moveSection(sectionId, direction) {
+
+                const saved = updateCurrentCourse(course => {
+
+                    const sections = course.partitions;
+
+                    const index = sections.findIndex(
+                        item => String(item.id) === String(sectionId)
+                    );
+
+                    const target = index + direction;
+
+                    if (
+                        index < 0 ||
+                        target < 0 ||
+                        target >= sections.length
+                    ) return;
+
+                    [sections[index], sections[target]] =
+                        [sections[target], sections[index]];
+
+                });
+
+                if (saved) {
+
+                    renderCourseContent();
+
+                    showToast("Section order saved.");
+
+                }
+
+            }
+
+            /* =====================================
+               MATERIAL UPLOAD HELPERS
+            ===================================== */
+
+            function getSelectedMaterialType() {
+
+                return document.querySelector(
+                    'input[name="tcMaterialType"]:checked'
+                )?.value || "video";
+
+            }
+
+            function clearSelectedFile() {
+
+                selectedFile = null;
+
+                $("tcMaterialFile").value = "";
+
+                $("tcSelectedFile").hidden = true;
+
+                $("tcUploadZone").hidden = false;
+
+            }
+
+            function updateMaterialType() {
+
+                const type = getSelectedMaterialType();
+
+                clearSelectedFile();
+
+                clearError("tcMaterialError");
+
+                $("tcMaterialFile").accept =
+                    type === "video"
+                        ? ".mp4,video/mp4"
+                        : ".pdf,application/pdf";
+
+                $("tcFileHint").textContent =
+                    type === "video"
+                        ? "MP4 · Maximum size: 200 MB"
+                        : "PDF · Maximum size: 30 MB";
+
+            }
+
+            function openMaterialDialog(sectionId) {
+
+                const section = findSection(sectionId);
+
+                if (!section) return;
+
+                uploadSectionId = sectionId;
+
+                $("tcMaterialForm").reset();
+
+                $("tcUploadSectionName").textContent =
+                    section.title;
+
+                updateMaterialType();
+
+                $("tcMaterialDialog").showModal();
+
+            }
+            async function handleFileSelection(file) {
+
+                if (!file || isUploading) return;
+
+                clearError("tcMaterialError");
+
+                const type = getSelectedMaterialType();
+
+                const extension = file.name
+                    .split(".")
+                    .pop()
+                    .toLowerCase();
+
+                const validType = type === "video"
+                    ? extension === "mp4" &&
+                    (!file.type || file.type === "video/mp4")
+                    : extension === "pdf" &&
+                    (!file.type || file.type === "application/pdf");
+
+                if (!validType) {
+
+                    clearSelectedFile();
+
+                    showError(
+                        type === "video"
+                            ? "Please select a valid MP4 video."
+                            : "Please select a valid PDF document.",
+                        "tcMaterialError"
+                    );
+
+                    return;
+
+                }
+
+                const maxSize = type === "video"
+                    ? MAX_VIDEO_SIZE
+                    : MAX_PDF_SIZE;
+
+                if (file.size > maxSize || file.size === 0) {
+
+                    clearSelectedFile();
+
+                    showError(
+                        "The selected file is empty or exceeds the allowed size.",
+                        "tcMaterialError"
+                    );
+
+                    return;
+
+                }
+
+                clearSelectedFile();
+
+                const prepared = await window.eduMaterialUI.prepare(file);
+
+                if (!prepared) {
+
+                    clearSelectedFile();
+
+                    return;
+
+                }
+
+                selectedFile = file;
+
+                $("tcSelectedFileName").textContent =
+                    file.name;
+
+                $("tcSelectedFileSize").textContent =
+                    formatSize(file.size);
+
+                $("tcSelectedFile").hidden = false;
+
+                $("tcUploadZone").hidden = true;
+
+                if (!$("tcMaterialTitle").value.trim()) {
+
+                    $("tcMaterialTitle").value =
+                        file.name.replace(/\.[^.]+$/, "").slice(0, 150);
+
+                }
+
+                window.eduMaterialUI.finish(
+                    "File Ready!",
+                    "Your file is ready. Click Upload Material to save it."
+                );
+
+            }
+
+            $("tcMaterialForm").addEventListener(
+                "submit",
+                async event => {
+
+                    event.preventDefault();
+
+                    if (isUploading) return;
+
+                    clearError("tcMaterialError");
+
+                    const title =
+                        $("tcMaterialTitle").value.trim();
+
+                    if (!title || !selectedFile) {
+
+                        showError(
+                            "Enter a title and select a file.",
+                            "tcMaterialError"
+                        );
+
+                        return;
+
+                    }
+
+                    const file = selectedFile;
+
+                    const type = getSelectedMaterialType();
+
+                    const sectionId = uploadSectionId;
+
+                    const fileId = generateId();
+
+                    let fileSaved = false;
+
+                    let metadataSaved = false;
+
+                    isUploading = true;
+
+                    const uploadButton =
+                        $("tcUploadMaterial");
+
+                    uploadButton.disabled = true;
+
+                    uploadButton.textContent = "Uploading...";
+
+                    try {
+
+                        window.eduMaterialUI.start(
+                            file,
+                            "Uploading Material...",
+                            "Please wait while your material is being saved."
+                        );
+
+                        await window.eduMaterialUI.paint();
+
+                        await saveFile(fileId, file);
+
+                        fileSaved = true;
+
+                        const material = {
+
+                            id: generateId(),
+
+                            title,
+
+                            type,
+
+                            fileId,
+
+                            fileName: file.name,
+
+                            mimeType: file.type ||
+                                (type === "video"
+                                    ? "video/mp4"
+                                    : "application/pdf"),
+
+                            size: file.size,
+
+                            createdAt: new Date().toISOString()
+
+                        };
+
+                        metadataSaved = updateCurrentCourse(course => {
+
+                            const section = course.partitions.find(
+                                item =>
+                                    String(item.id) === String(sectionId)
+                            );
+
+                            if (!section) {
+
+                                throw new Error("Section not found.");
+
+                            }
+
+                            if (!Array.isArray(section.materials)) {
+
+                                section.materials = [];
+
+                            }
+
+                            section.materials.push(material);
+
+                        });
+
+                        if (!metadataSaved) {
+
+                            throw new Error("Unable to save material.");
+
+                        }
+
+                        collapsedSections.delete(
+                            String(sectionId)
+                        );
+
+                        $("tcMaterialDialog").close();
+
+                        renderCourseContent();
+
+                        window.eduMaterialUI.finish(
+                            "Upload Successful!",
+                            "Your material has been added to the course."
+                        );
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        if (fileSaved && !metadataSaved) {
+
+                            try {
+
+                                await removeStoredFile(fileId);
+
+                            } catch (cleanupError) {
+
+                                console.error(cleanupError);
+
+                            }
+
+                        }
+
+                        showError(
+                            "Unable to upload the file. Check available browser storage and try again.",
+                            "tcMaterialError"
+                        );
+
+                        window.eduMaterialUI.finish(
+                            "Upload Failed",
+                            "Unable to save your material. Please try again.",
+                            true
+                        );
+
+                    } finally {
+
+                        isUploading = false;
+
+                        uploadButton.disabled = false;
+
+                        uploadButton.innerHTML = `
+                <i data-lucide="upload"></i>
+                Upload Material
+            `;
+
+                        refreshIcons();
+
+                    }
+
+                }
+            );
+            /* =====================================
+               EDIT / MOVE MATERIAL
+            ===================================== */
+
+            function openEditMaterialDialog(sectionId, materialId) {
+
+                const section = findSection(sectionId);
+
+                const material = getMaterials(section).find(
+                    item => String(item.id) === String(materialId)
+                );
+
+                if (!material) return;
+
+                editingMaterialSectionId = sectionId;
+
+                editingMaterialId = materialId;
+
+                clearError("tcEditMaterialError");
+
+                $("tcEditMaterialTitle").value =
+                    material.title;
+
+                const select = $("tcMoveMaterialSection");
+
+                select.innerHTML = "";
+
+                getSections().forEach((item, index) => {
+
+                    const option = document.createElement("option");
+
+                    option.value = item.id;
+
+                    option.textContent =
+                        `Section ${index + 1} — ${item.title}`;
+
+                    select.appendChild(option);
+
+                });
+
+                select.value = sectionId;
+
+                $("tcEditMaterialDialog").showModal();
+
+            }
+
+            $("tcEditMaterialForm").addEventListener(
+                "submit",
+                event => {
+
+                    event.preventDefault();
+
+                    const title =
+                        $("tcEditMaterialTitle").value.trim();
+
+                    const targetId =
+                        $("tcMoveMaterialSection").value;
+
+                    if (!title) {
+
+                        showError(
+                            "Please enter a material title.",
+                            "tcEditMaterialError"
+                        );
+
+                        return;
+
+                    }
+
+                    const saved = updateCurrentCourse(course => {
+
+                        const source = course.partitions.find(
+                            item =>
+                                String(item.id) ===
+                                String(editingMaterialSectionId)
+                        );
+
+                        const target = course.partitions.find(
+                            item => String(item.id) === String(targetId)
+                        );
+
+                        if (!source || !target) {
+
+                            throw new Error("Section not found.");
+
+                        }
+
+                        const index = getMaterials(source).findIndex(
+                            item =>
+                                String(item.id) ===
+                                String(editingMaterialId)
+                        );
+
+                        if (index < 0) {
+
+                            throw new Error("Material not found.");
+
+                        }
+
+                        const material = source.materials[index];
+
+                        material.title = title;
+
+                        if (source !== target) {
+
+                            source.materials.splice(index, 1);
+
+                            if (!Array.isArray(target.materials)) {
+
+                                target.materials = [];
+
+                            }
+
+                            target.materials.push(material);
+
+                        }
+
+                    });
+
+                    if (!saved) {
+
+                        showError(
+                            "Unable to update material.",
+                            "tcEditMaterialError"
+                        );
+
+                        return;
+
+                    }
+
+                    collapsedSections.delete(String(targetId));
+
+                    $("tcEditMaterialDialog").close();
+
+                    renderCourseContent();
+
+                    showToast("Material updated successfully.");
+
+                }
+            );
+
+            /* =====================================
+               DELETE MATERIAL
+            ===================================== */
+
+            async function deleteMaterial(sectionId, materialId) {
+
+                const section = findSection(sectionId);
+
+                const material = getMaterials(section).find(
+                    item => String(item.id) === String(materialId)
+                );
+
+                if (!material) return;
+
+                if (!window.confirm(`Delete "${material.title}"?`)) {
+
+                    return;
+
+                }
+
+                const saved = updateCurrentCourse(course => {
+
+                    const target = course.partitions.find(
+                        item => String(item.id) === String(sectionId)
+                    );
+
+                    if (!target) {
+
+                        throw new Error("Section not found.");
+
+                    }
+
+                    target.materials = getMaterials(target).filter(
+                        item => String(item.id) !== String(materialId)
+                    );
+
+                });
+
+                if (!saved) return;
+
+                renderCourseContent();
+
+                showToast("Material deleted.");
+
+                await removeStoredFile(material.fileId);
+
+            }
+
+            /* =====================================
+               MATERIAL REORDERING
+            ===================================== */
+
+            function moveMaterial(sectionId, materialId, direction) {
+
+                const saved = updateCurrentCourse(course => {
+
+                    const section = course.partitions.find(
+                        item => String(item.id) === String(sectionId)
+                    );
+
+                    if (!section) return;
+
+                    const materials = getMaterials(section);
+
+                    const index = materials.findIndex(
+                        item => String(item.id) === String(materialId)
+                    );
+
+                    const target = index + direction;
+
+                    if (
+                        index < 0 ||
+                        target < 0 ||
+                        target >= materials.length
+                    ) return;
+
+                    [materials[index], materials[target]] =
+                        [materials[target], materials[index]];
+
+                });
+
+                if (saved) {
+
+                    renderCourseContent();
+
+                    showToast("Material order saved.");
+
+                }
+
+            }
+
+            /* =====================================
+   INLINE COURSE VIDEO PLAYER
+===================================== */
+
+            let tcActiveVideoUrl = null;
+
+            function resetCourseVideo() {
+
+                const player = $("tcVideoPlayer");
+
+                player.pause();
+
+                player.removeAttribute("src");
+
+                player.load();
+
+                player.hidden = true;
+
+                $("tcVideoPlaceholder").hidden = false;
+
+                if (tcActiveVideoUrl) {
+
+                    URL.revokeObjectURL(tcActiveVideoUrl);
+
+                    tcActiveVideoUrl = null;
+
+                }
+
+                $("tcCurrentPart").textContent = "COURSE VIDEO";
+
+                $("tcVideoTitle").textContent = "Select a lesson";
+
+                $("tcVideoDescription").textContent =
+                    "Your selected video will appear here.";
+
+            }
+
+            function playCourseVideo(section, material, file) {
+
+                resetCourseVideo();
+
+                const player = $("tcVideoPlayer");
+
+                tcActiveVideoUrl = URL.createObjectURL(file);
+
+                $("tcCurrentPart").textContent = section.title;
+
+                $("tcVideoTitle").textContent = material.title;
+
+                $("tcVideoDescription").textContent =
+                    material.fileName || "Course video";
+
+                player.src = tcActiveVideoUrl;
+
+                player.hidden = false;
+
+                $("tcVideoPlaceholder").hidden = true;
+
+                player.load();
+
+                player.play().catch(() => {
+
+                    // Native video controls remain available.
+
+                });
+
+                player.closest(".tc-player-card").scrollIntoView({
+
+                    behavior: "smooth",
+
+                    block: "start"
+
+                });
+
+            }
+
+            $("tcVideoPlayer").addEventListener("error", () => {
+
+                $("tcVideoDescription").textContent =
+                    "Unable to play this video. You can download the original file.";
+
+            });
+
+            $("tcInitialPlay").addEventListener("click", async () => {
+
+                if (!currentCourse) return;
+
+                for (const section of currentCourse.partitions || []) {
+
+                    const video = getMaterials(section).find(
+
+                        material => material.type === "video"
+
+                    );
+
+                    if (video) {
+
+                        await openMaterial(section.id, video.id);
+
+                        return;
+
+                    }
+
+                }
+
+                $("tcVideoDescription").textContent =
+                    "No videos available yet. Add a video to your course.";
+
+            });
+
+            window.addEventListener("pagehide", resetCourseVideo);
+
+            /* =====================================
+               PREVIEW / DOWNLOAD MATERIAL
+            ===================================== */
+
+            async function openMaterial(
+                sectionId,
+                materialId,
+                download = false
+            ) {
+
+                const section = findSection(sectionId);
+
+                const material = getMaterials(section).find(
+                    item => String(item.id) === String(materialId)
+                );
+
+                if (!material) return;
+
+                try {
+
+                    const storedFile = await getFile(material.fileId);
+
+                    if (!storedFile) {
+                        throw new Error("File not found.");
+                    }
+
+                    const isVideo = material.type === "video";
+
+                    const file = storedFile.slice(
+                        0,
+                        storedFile.size,
+                        isVideo ? "video/mp4" : "application/pdf"
+                    );
+
+                    const fileName = material.fileName ||
+                        (isVideo ? "video.mp4" : "document.pdf");
+
+                    if (download) {
+
+                        window.eduMaterialUI.download(
+                            file,
+                            fileName
+                        );
+
+                        return;
+
+                    }
+
+                    /* PLAY VIDEO INSIDE COURSE DETAILS */
+
+                    if (isVideo) {
+
+                        playCourseVideo(section, material, file);
+
+                        return;
+
+                    }
+
+                    /* KEEP EXISTING PDF PREVIEW */
+
+                    const url = URL.createObjectURL(file);
+
+                    const dialog = document.createElement("dialog");
+
+                    dialog.className = "tc-dialog";
+
+                    dialog.style.width =
+                        "min(900px, calc(100% - 32px))";
+
+                    dialog.setAttribute(
+                        "aria-label",
+                        "Material Preview"
+                    );
+
+                    dialog.innerHTML = `
+            <div class="tc-dialog-heading">
+
+                <div class="tc-section-icon">
+                    <i data-lucide="eye"></i>
+                </div>
+
+                <div class="tc-dialog-heading-info">
+
+                    <h2>Material Preview</h2>
+
+                    <p data-preview-name></p>
+
+                </div>
+
+                <button type="button"
+                        class="tc-icon-btn"
+                        data-preview-close
+                        aria-label="Close">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <div data-preview-content></div>
+
+            <p data-preview-error
+               class="tc-error"
+               hidden>
+                Preview is unavailable.
+                You can download the original file instead.
+            </p>
+
+            <div class="tc-dialog-actions">
+
+                <button type="button"
+                        class="tc-btn tc-btn-secondary"
+                        data-preview-close>
+
+                    Close
+
+                </button>
+
+                <button type="button"
+                        class="tc-btn tc-btn-primary"
+                        data-preview-download>
+
+                    <i data-lucide="download"></i>
+
+                    Download
+
+                </button>
+
+            </div>
+        `;
+
+                    dialog.querySelector(
+                        "[data-preview-name]"
+                    ).textContent = material.title;
+
+                    const content = dialog.querySelector(
+                        "[data-preview-content]"
+                    );
+
+                    if (isVideo) {
+
+                        const video = document.createElement("video");
+
+                        video.controls = true;
+                        video.playsInline = true;
+                        video.preload = "metadata";
+
+                        video.style.cssText = `
+                display: block;
+                width: 100%;
+                max-height: 60vh;
+                background: #000000;
+                border-radius: 12px;
+            `;
+
+                        video.addEventListener("error", () => {
+
+                            dialog.querySelector(
+                                "[data-preview-error]"
+                            ).hidden = false;
+
+                        });
+
+                        video.src = url;
+
+                        content.appendChild(video);
+
+                    } else {
+
+                        const frame = document.createElement("iframe");
+
+                        frame.title = "PDF Preview";
+
+                        frame.style.cssText = `
+                display: block;
+                width: 100%;
+                height: 60vh;
+                border: none;
+                border-radius: 12px;
+                background: #F8FAFC;
+            `;
+
+                        frame.src = url;
+
+                        content.appendChild(frame);
+
+                    }
+
+                    dialog.querySelectorAll(
+                        "[data-preview-close]"
+                    ).forEach(button => {
+
+                        button.addEventListener("click", () => {
+
+                            dialog.close();
+
+                        });
+
+                    });
+
+                    dialog.querySelector(
+                        "[data-preview-download]"
+                    ).addEventListener("click", () => {
+
+                        window.eduMaterialUI.download(
+                            file,
+                            fileName
+                        );
+
+                    });
+
+                    dialog.addEventListener("close", () => {
+
+                        const video = dialog.querySelector("video");
+
+                        if (video) {
+
+                            video.pause();
+
+                            video.removeAttribute("src");
+
+                            video.load();
+
+                        }
+
+                        dialog.remove();
+
+                        URL.revokeObjectURL(url);
+
+                    }, { once: true });
+
+                    document.body.appendChild(dialog);
+
+                    try {
+
+                        dialog.showModal();
+
+                    } catch (error) {
+
+                        dialog.remove();
+
+                        URL.revokeObjectURL(url);
+
+                        throw error;
+
+                    }
+
+                    window.lucide?.createIcons();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showError(
+                        "Unable to open this material. Please try again."
+                    );
+
+                }
+
+            }
+            /* =====================================
+               SECTION AND MATERIAL ACTIONS
+            ===================================== */
+
+            $("tcSections").addEventListener(
+                "click",
+                event => {
+
+                    const button = event.target.closest(
+                        "[data-action]"
+                    );
+
+                    if (!button) return;
+
+                    const sectionElement = button.closest(
+                        "[data-section-id]"
+                    );
+
+                    if (!sectionElement) return;
+
+                    const sectionId =
+                        sectionElement.dataset.sectionId;
+
+                    const materialId = button.closest(
+                        "[data-material-id]"
+                    )?.dataset.materialId;
+
+                    switch (button.dataset.action) {
+
+                        case "section-toggle":
+
+                            if (collapsedSections.has(sectionId)) {
+
+                                collapsedSections.delete(sectionId);
+
+                            } else {
+
+                                collapsedSections.add(sectionId);
+
+                            }
+
+                            renderSections();
+
+                            break;
+
+                        case "section-edit":
+
+                            openSectionDialog(sectionId);
+
+                            break;
+
+                        case "section-delete":
+
+                            deleteSection(sectionId);
+
+                            break;
+
+                        case "section-up":
+
+                            moveSection(sectionId, -1);
+
+                            break;
+
+                        case "section-down":
+
+                            moveSection(sectionId, 1);
+
+                            break;
+
+                        case "material-add":
+
+                            openMaterialDialog(sectionId);
+
+                            break;
+
+                        case "material-edit":
+
+                            openEditMaterialDialog(
+                                sectionId,
+                                materialId
+                            );
+
+                            break;
+
+                        case "material-delete":
+
+                            deleteMaterial(
+                                sectionId,
+                                materialId
+                            );
+
+                            break;
+
+                        case "material-up":
+
+                            moveMaterial(
+                                sectionId,
+                                materialId,
+                                -1
+                            );
+
+                            break;
+
+                        case "material-down":
+
+                            moveMaterial(
+                                sectionId,
+                                materialId,
+                                1
+                            );
+
+                            break;
+
+                        case "material-preview":
+
+                            openMaterial(
+                                sectionId,
+                                materialId
+                            );
+
+                            break;
+
+                        case "material-download":
+
+                            openMaterial(
+                                sectionId,
+                                materialId,
+                                true
+                            );
+
+                            break;
+
+                    }
+
+                }
+            );
+
+            /* =====================================
+               DRAG AND DROP
+            ===================================== */
+
+            function clearDragIndicators() {
+
+                $("tcSections").querySelectorAll(
+
+                    ".tc-drop-before, .tc-drop-after, .tc-drop-list"
+
+                ).forEach(element => {
+
+                    element.classList.remove(
+                        "tc-drop-before",
+                        "tc-drop-after",
+                        "tc-drop-list"
+                    );
+
+                });
+
+            }
+
+            function resetDragState() {
+
+                clearDragIndicators();
+
+                $("tcSections").querySelectorAll(
+                    ".tc-dragging"
+                ).forEach(element => {
+
+                    element.classList.remove("tc-dragging");
+
+                });
+
+                dragState = null;
+
+            }
+
+            function getDropPosition(element, event) {
+
+                const rect = element.getBoundingClientRect();
+
+                return event.clientY <
+                    rect.top + rect.height / 2
+                    ? "before"
+                    : "after";
+
+            }
+
+            $("tcSections").addEventListener(
+                "dragstart",
+                event => {
+
+                    const handle = event.target.closest(
+                        "[data-drag-type]"
+                    );
+
+                    if (!handle) {
+
+                        event.preventDefault();
+
+                        return;
+
+                    }
+
+                    const section = handle.closest(
+                        "[data-section-id]"
+                    );
+
+                    if (!section) return;
+
+                    const type = handle.dataset.dragType;
+
+                    const material = handle.closest(
+                        "[data-material-id]"
+                    );
+
+                    dragState = {
+
+                        type,
+
+                        sectionId: section.dataset.sectionId,
+
+                        materialId:
+                            material?.dataset.materialId || null
+
+                    };
+
+                    event.dataTransfer.effectAllowed = "move";
+
+                    event.dataTransfer.setData(
+                        "text/plain",
+                        JSON.stringify(dragState)
+                    );
+
+                    const draggedElement =
+                        type === "section"
+                            ? section
+                            : material;
+
+                    if (draggedElement) {
+
+                        event.dataTransfer.setDragImage(
+                            draggedElement,
+                            20,
+                            20
+                        );
+
+                        draggedElement.classList.add(
+                            "tc-dragging"
+                        );
+
+                    }
+
+                }
+            );
+
+            $("tcSections").addEventListener(
+                "dragover",
+                event => {
+
+                    if (!dragState) return;
+
+                    const section = event.target.closest(
+                        "[data-section-id]"
+                    );
+
+                    if (!section) return;
+
+                    clearDragIndicators();
+
+                    if (dragState.type === "section") {
+
+                        if (
+                            section.dataset.sectionId ===
+                            dragState.sectionId
+                        ) return;
+
+                        event.preventDefault();
+
+                        event.dataTransfer.dropEffect = "move";
+
+                        const position =
+                            getDropPosition(section, event);
+
+                        section.classList.add(
+                            `tc-drop-${position}`
+                        );
+
+                    } else {
+
+                        const row = event.target.closest(
+                            "[data-material-id]"
+                        );
+
+                        const list = event.target.closest(
+                            "[data-material-list]"
+                        );
+
+                        if (row) {
+
+                            if (
+                                row.dataset.materialId ===
+                                dragState.materialId
+                            ) return;
+
+                            event.preventDefault();
+
+                            event.dataTransfer.dropEffect = "move";
+
+                            row.classList.add(
+
+                                `tc-drop-${getDropPosition(row, event)}`
+
+                            );
+
+                        } else if (list) {
+
+                            event.preventDefault();
+
+                            event.dataTransfer.dropEffect = "move";
+
+                            list.classList.add("tc-drop-list");
+
+                        }
+
+                    }
+
+                }
+            );
+
+            $("tcSections").addEventListener(
+                "drop",
+                event => {
+
+                    if (!dragState) return;
+
+                    const targetSection = event.target.closest(
+                        "[data-section-id]"
+                    );
+
+                    if (!targetSection) {
+
+                        resetDragState();
+
+                        return;
+
+                    }
+
+                    event.preventDefault();
+
+                    const source = { ...dragState };
+
+                    const targetSectionId =
+                        targetSection.dataset.sectionId;
+
+                    let saved = false;
+
+                    if (source.type === "section") {
+
+                        if (source.sectionId === targetSectionId) {
+
+                            resetDragState();
+
+                            return;
+
+                        }
+
+                        const position = getDropPosition(
+                            targetSection,
+                            event
+                        );
+
+                        saved = updateCurrentCourse(course => {
+
+                            const sections = course.partitions;
+
+                            const sourceIndex = sections.findIndex(
+                                item =>
+                                    String(item.id) ===
+                                    source.sectionId
+                            );
+
+                            if (sourceIndex < 0) {
+
+                                throw new Error("Section not found.");
+
+                            }
+
+                            const [movedSection] =
+                                sections.splice(sourceIndex, 1);
+
+                            const targetIndex = sections.findIndex(
+                                item =>
+                                    String(item.id) ===
+                                    targetSectionId
+                            );
+
+                            if (targetIndex < 0) {
+
+                                throw new Error("Target section not found.");
+
+                            }
+
+                            sections.splice(
+
+                                targetIndex +
+                                (position === "after" ? 1 : 0),
+
+                                0,
+
+                                movedSection
+
+                            );
+
+                        });
+
+                    } else {
+
+                        const targetRow = event.target.closest(
+                            "[data-material-id]"
+                        );
+
+                        const targetList = event.target.closest(
+                            "[data-material-list]"
+                        );
+
+                        if (!targetRow && !targetList) {
+
+                            resetDragState();
+
+                            return;
+
+                        }
+
+                        const targetMaterialId =
+                            targetRow?.dataset.materialId || null;
+
+                        if (targetMaterialId === source.materialId) {
+
+                            resetDragState();
+
+                            return;
+
+                        }
+
+                        const position = targetRow
+                            ? getDropPosition(targetRow, event)
+                            : "after";
+
+                        saved = updateCurrentCourse(course => {
+
+                            const sourceSection = course.partitions.find(
+                                item =>
+                                    String(item.id) === source.sectionId
+                            );
+
+                            const destinationSection = course.partitions.find(
+                                item =>
+                                    String(item.id) === targetSectionId
+                            );
+
+                            if (!sourceSection || !destinationSection) {
+
+                                throw new Error("Section not found.");
+
+                            }
+
+                            const sourceIndex = getMaterials(
+                                sourceSection
+                            ).findIndex(
+                                item =>
+                                    String(item.id) === source.materialId
+                            );
+
+                            if (sourceIndex < 0) {
+
+                                throw new Error("Material not found.");
+
+                            }
+
+                            const [movedMaterial] =
+                                sourceSection.materials.splice(
+                                    sourceIndex,
+                                    1
+                                );
+
+                            if (!Array.isArray(destinationSection.materials)) {
+
+                                destinationSection.materials = [];
+
+                            }
+
+                            const targetMaterials =
+                                destinationSection.materials;
+
+                            if (!targetMaterialId) {
+
+                                targetMaterials.push(movedMaterial);
+
+                            } else {
+
+                                const targetIndex =
+                                    targetMaterials.findIndex(
+                                        item =>
+                                            String(item.id) ===
+                                            targetMaterialId
+                                    );
+
+                                if (targetIndex < 0) {
+
+                                    throw new Error("Target material not found.");
+
+                                }
+
+                                targetMaterials.splice(
+
+                                    targetIndex +
+                                    (position === "after" ? 1 : 0),
+
+                                    0,
+
+                                    movedMaterial
+
+                                );
+
+                            }
+
+                        });
+
+                    }
+
+                    resetDragState();
+
+                    if (saved) {
+
+                        renderCourseContent();
+
+                        showToast("New content order saved.");
+
+                    }
+
+                }
+            );
+
+            $("tcSections").addEventListener(
+                "dragend",
+                resetDragState
+            );
+
+            /* =====================================
+               PAGE EVENT LISTENERS
+            ===================================== */
+
+            $("tcSearchInput").addEventListener(
+                "input",
+                renderCourses
+            );
+
+            $("tcStatusFilter").addEventListener(
+                "change",
+                renderCourses
+            );
+
+            $("tcSortFilter").addEventListener(
+                "change",
+                renderCourses
+            );
+
+            $("tcAddSection").addEventListener(
+                "click",
+                () => openSectionDialog()
+            );
+
+            $("tcEmptyAddSection").addEventListener(
+                "click",
+                () => openSectionDialog()
+            );
+
+            document.querySelectorAll(
+                "[data-close-dialog]"
+            ).forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    if (
+                        isUploading &&
+                        button.dataset.closeDialog === "tcMaterialDialog"
+                    ) return;
+
+                    $(button.dataset.closeDialog).close();
+
+                });
+
+            });
+
+            $("tcMaterialDialog").addEventListener(
+                "cancel",
+                event => {
+
+                    if (isUploading) {
+
+                        event.preventDefault();
+
+                    }
+
+                }
+            );
+
+            document.querySelectorAll(
+                'input[name="tcMaterialType"]'
+            ).forEach(input => {
+
+                input.addEventListener(
+                    "change",
+                    updateMaterialType
+                );
+
+            });
+
+            $("tcUploadZone").addEventListener(
+                "click",
+                () => {
+
+                    if (!isUploading) {
+
+                        $("tcMaterialFile").click();
+
+                    }
+
+                }
+            );
+
+            $("tcMaterialFile").addEventListener(
+                "change",
+                event => {
+
+                    handleFileSelection(
+                        event.target.files[0]
+                    );
+
+                }
+            );
+
+            $("tcRemoveSelectedFile").addEventListener(
+                "click",
+                () => {
+
+                    if (!isUploading) {
+
+                        clearSelectedFile();
+
+                    }
+
+                }
+            );
+
+            $("tcUploadZone").addEventListener(
+                "dragover",
+                event => {
+
+                    event.preventDefault();
+
+                    $("tcUploadZone").classList.add(
+                        "tc-upload-active"
+                    );
+
+                }
+            );
+
+            $("tcUploadZone").addEventListener(
+                "dragleave",
+                () => {
+
+                    $("tcUploadZone").classList.remove(
+                        "tc-upload-active"
+                    );
+
+                }
+            );
+
+            $("tcUploadZone").addEventListener(
+                "drop",
+                event => {
+
+                    event.preventDefault();
+
+                    $("tcUploadZone").classList.remove(
+                        "tc-upload-active"
+                    );
+
+                    handleFileSelection(
+                        event.dataTransfer.files[0]
+                    );
+
+                }
+            );
+
+            window.addEventListener(
+                "pagehide",
+                revokeCoverUrls
+            );
+
+            /* =====================================
+               PAGE-SPECIFIC SHARED LAYOUT
+            ===================================== */
+
+            function initializeLayout() {
+
+                const sidebar = $("teacherSidebar");
+
+                if (sidebar) {
+
+                    sidebar.querySelectorAll(
+                        ".sd-side-nav .sd-side-link"
+                    ).forEach(link => {
+
+                        link.classList.remove("active");
+
+                        link.removeAttribute("aria-current");
+
+                        const text = link.querySelector("span")
+                            ?.textContent.trim();
+
+                        if (
+                            text === "Courses" ||
+                            text === "My Courses"
+                        ) {
+
+                            const courseLink =
+                                document.createElement("a");
+
+                            courseLink.className =
+                                "sd-side-link active";
+
+                            courseLink.href = "MyCourses.html";
+
+                            courseLink.setAttribute(
+                                "aria-current",
+                                "page"
+                            );
+
+                            courseLink.innerHTML = `
+
+                                <i data-lucide="book-open"></i>
+
+                                <span>My Courses</span>
+
+                            `;
+
+                            link.replaceWith(courseLink);
+
+                        }
+
+                    });
+
+                }
+
+                const navbarSearch = $("teacherSearchInput");
+
+                if (navbarSearch) {
+
+                    // Use the page search instead of duplicate search fields.
+
+                    const wrapper = navbarSearch.closest(
+                        ".sd-search"
+                    );
+
+                    if (wrapper) {
+
+                        const topbarTitle = document.createElement("div");
+
+                        topbarTitle.className = "tc-topbar-title";
+
+                        topbarTitle.innerHTML = `
+        <i data-lucide="book-open"></i>
+        <span>
+            ${currentCourse ? "Course Content" : "My Courses"}
+        </span>
+    `;
+
+                        wrapper.replaceWith(topbarTitle);
+
+                    }
+
+                }
+
+                const mobileBrand = document.querySelector(
+                    ".sd-mobile-brand"
+                );
+
+                if (mobileBrand) {
+
+                    mobileBrand.href = "MyCourses.html";
+
+                }
+
+                const menuButton = $("teacherMenuBtn");
+
+                const backdrop = $("teacherBackdrop");
+
+                if (sidebar && menuButton && backdrop) {
+
+                    function setSidebarOpen(open) {
+
+                        sidebar.classList.toggle(
+                            "tc-sidebar-open",
+                            open
+                        );
+
+                        backdrop.hidden = !open;
+
+                        menuButton.setAttribute(
+                            "aria-expanded",
+                            String(open)
+                        );
+
+                    }
+
+                    menuButton.addEventListener("click", () => {
+
+                        setSidebarOpen(
+
+                            !sidebar.classList.contains(
+                                "tc-sidebar-open"
+                            )
+
+                        );
+
+                    });
+
+                    backdrop.addEventListener(
+                        "click",
+                        () => setSidebarOpen(false)
+                    );
+
+                    document.addEventListener(
+                        "keydown",
+                        event => {
+
+                            if (event.key === "Escape") {
+
+                                setSidebarOpen(false);
+
+                            }
+
+                        }
+                    );
+
+                    window.addEventListener("resize", () => {
+
+                        if (window.innerWidth > 900) {
+
+                            setSidebarOpen(false);
+
+                        }
+
+                    });
+
+                }
+
+                refreshIcons();
+
+            }
+
+            /* =====================================
+               INITIALIZATION
+            ===================================== */
+
+            async function initialize() {
+
+                try {
+
+                    courses = loadCourses();
+
+                    if (requestedCourseId) {
+
+                        currentCourse = courses.find(
+                            course =>
+                                String(course.id) ===
+                                String(requestedCourseId)
+                        ) || null;
+
+                        if (currentCourse) {
+
+                            renderCourseContent();
+
+                        } else {
+
+                            renderCourses();
+
+                            showError(
+                                "The requested course could not be found."
+                            );
+
+                        }
+
+                    } else {
+
+                        renderCourses();
+
+                    }
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showError(
+                        "Unable to load courses from browser storage."
+                    );
+
+                }
+
+                try {
+
+                    if (window.eduLayouts?.ready) {
+
+                        await window.eduLayouts.ready;
+
+                    }
+
+                    initializeLayout();
+
+                } catch (error) {
+
+                    console.error("Layout error:", error);
+
+                }
+
+                refreshIcons();
+
+            }
+            /* =====================================
+   COURSE NAVIGATION & COMMUNICATION
+===================================== */
+
+            const TC_ANNOUNCEMENTS_KEY =
+                "edusaas.announcements.v1";
+
+            const TC_NOTIFICATIONS_KEY =
+                "edusaas.teacher.notifications.v1";
+
+            const tcCoursePanels = {
+
+                content: $("tcContentPanel"),
+
+                announcements: $("tcAnnouncementsPanel"),
+
+                notifications: $("tcNotificationsPanel")
+
+            };
+
+            let tcActiveCourseTab = "content";
+
+
+            /* READ SHARED DATA */
+
+            function readCourseFeed(key) {
+
+                try {
+
+                    const data = JSON.parse(
+                        localStorage.getItem(key) || "[]"
+                    );
+
+                    return Array.isArray(data)
+                        ? data
+                        : [];
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    return [];
+
+                }
+
+            }
+
+
+            /* FILTER BY CURRENT COURSE */
+
+            function getCurrentCourseFeed(key) {
+
+                if (!currentCourse) return [];
+
+                return readCourseFeed(key)
+
+                    .filter(item =>
+
+                        item &&
+                        String(item.courseId) ===
+                        String(currentCourse.id)
+
+                    )
+
+                    .sort((a, b) =>
+
+                        new Date(b.createdAt) -
+                        new Date(a.createdAt)
+
+                    );
+
+            }
+
+
+            /* FORMAT DATE */
+
+            function formatCourseFeedDate(value) {
+
+                const date = new Date(value);
+
+                if (Number.isNaN(date.getTime())) {
+
+                    return "";
+
+                }
+
+                return date.toLocaleString("en-US", {
+
+                    month: "short",
+
+                    day: "numeric",
+
+                    year: "numeric",
+
+                    hour: "numeric",
+
+                    minute: "2-digit"
+
+                });
+
+            }
+
+
+            /* RENDER FEED ITEMS */
+
+            function renderCourseFeedItems(
+                containerId,
+                emptyId,
+                items,
+                isAnnouncement = false
+            ) {
+
+                const container = $(containerId);
+
+                container.replaceChildren();
+
+                $(emptyId).hidden = items.length > 0;
+
+                const icons = {
+
+                    announcement: "megaphone",
+
+                    enrollment: "users",
+
+                    assessment: "clipboard-check",
+
+                    submission: "file-check",
+
+                    material: "book-open",
+
+                    system: "bell"
+
+                };
+
+                items.forEach(item => {
+
+                    const icon = isAnnouncement
+                        ? "megaphone"
+                        : icons[item.type] || "bell";
+
+                    const card =
+                        document.createElement("article");
+
+                    card.className = "tc-course-feed-item";
+
+                    card.innerHTML = `
+
+            <div class="tc-section-icon">
+
+                <i data-lucide="${icon}"></i>
+
+            </div>
+
+            <div class="tc-course-feed-info">
+
+                <h3>
+                    ${escapeHtml(item.title || "Notification")}
+                </h3>
+
+                <p>
+                    ${escapeHtml(item.message || "")}
+                </p>
+
+                <small>
+
+                    ${escapeHtml(
+                        formatCourseFeedDate(item.createdAt)
+                    )}
+
+                    ${isAnnouncement
+                            ? " · Enrolled students"
+                            : ""}
+
+                </small>
+
+            </div>
+
+        `;
+
+                    container.appendChild(card);
+
+                });
+
+                refreshIcons();
+
+            }
+
+
+            /* RENDER ANNOUNCEMENTS */
+
+            function renderCourseAnnouncements() {
+
+                const announcements =
+                    getCurrentCourseFeed(TC_ANNOUNCEMENTS_KEY);
+
+                renderCourseFeedItems(
+
+                    "tcCourseAnnouncements",
+
+                    "tcAnnouncementsEmpty",
+
+                    announcements,
+
+                    true
+
+                );
+
+            }
+
+
+            /* RENDER NOTIFICATIONS */
+
+            function renderCourseNotifications() {
+
+                const notifications =
+                    getCurrentCourseFeed(TC_NOTIFICATIONS_KEY)
+
+                        .filter(item =>
+                            item.type !== "announcement"
+                        );
+
+                renderCourseFeedItems(
+
+                    "tcCourseNotifications",
+
+                    "tcNotificationsEmpty",
+
+                    notifications
+
+                );
+
+            }
+
+
+            /* SWITCH COURSE TABS */
+
+            function switchCourseTab(tabName) {
+
+                if (!currentCourse) return;
+
+                if (!Object.hasOwn(tcCoursePanels, tabName)) return;
+
+                tcActiveCourseTab = tabName;
+
+                document.querySelectorAll("[data-course-tab]")
+
+                    .forEach(button => {
+
+                        const active =
+                            button.dataset.courseTab === tabName;
+
+                        button.classList.toggle(
+                            "active",
+                            active
+                        );
+
+                        button.setAttribute(
+                            "aria-pressed",
+                            String(active)
+                        );
+
+                    });
+
+                Object.entries(tcCoursePanels)
+
+                    .forEach(([name, panel]) => {
+
+                        panel.hidden = name !== tabName;
+
+                    });
+
+                if (tabName !== "content") {
+
+                    $("tcVideoPlayer").pause();
+
+                }
+
+                if (tabName === "announcements") {
+
+                    renderCourseAnnouncements();
+
+                }
+
+                if (tabName === "notifications") {
+
+                    renderCourseNotifications();
+
+                }
+
+                refreshIcons();
+
+            }
+
+
+            document.querySelectorAll("[data-course-tab]")
+
+                .forEach(button => {
+
+                    button.addEventListener("click", () => {
+
+                        switchCourseTab(
+                            button.dataset.courseTab
+                        );
+
+                    });
+
+                });
+
+
+            /* OPEN ANNOUNCEMENT POPUP */
+
+            $("tcNewAnnouncement").addEventListener(
+                "click",
+                () => {
+
+                    if (!currentCourse) return;
+
+                    $("tcAnnouncementForm").reset();
+
+                    $("tcAnnouncementError").hidden = true;
+
+                    $("tcAnnouncementCourseName").textContent =
+                        currentCourse.title;
+
+                    $("tcAnnouncementDialog").showModal();
+
+                    refreshIcons();
+
+                }
+            );
+
+
+            /* CLOSE ANNOUNCEMENT POPUP */
+
+            function closeCourseAnnouncement() {
+
+                $("tcAnnouncementDialog").close();
+
+                $("tcNewAnnouncement").focus();
+
+            }
+
+
+            $("tcCloseAnnouncement").addEventListener(
+
+                "click",
+
+                closeCourseAnnouncement
+
+            );
+
+
+            $("tcCancelAnnouncement").addEventListener(
+
+                "click",
+
+                closeCourseAnnouncement
+
+            );
+
+
+            /* SAVE ANNOUNCEMENT */
+
+            $("tcAnnouncementForm").addEventListener(
+                "submit",
+                event => {
+
+                    event.preventDefault();
+
+                    if (!currentCourse) return;
+
+                    const errorBox =
+                        $("tcAnnouncementError");
+
+                    errorBox.hidden = true;
+
+                    const title =
+                        $("tcAnnouncementTitle").value.trim();
+
+                    const message =
+                        $("tcAnnouncementMessage").value.trim();
+
+                    if (!title || !message) {
+
+                        errorBox.textContent =
+                            "Please enter a title and message.";
+
+                        errorBox.hidden = false;
+
+                        return;
+
+                    }
+
+                    const announcement = {
+
+                        id: generateId(),
+
+                        type: "announcement",
+
+                        courseId: String(currentCourse.id),
+
+                        courseTitle: currentCourse.title,
+
+                        title,
+
+                        message,
+
+                        audience: "enrolled-students",
+
+                        createdAt: new Date().toISOString()
+
+                    };
+
+                    try {
+
+                        const announcements =
+                            readCourseFeed(TC_ANNOUNCEMENTS_KEY);
+
+                        announcements.unshift(announcement);
+
+                        localStorage.setItem(
+
+                            TC_ANNOUNCEMENTS_KEY,
+
+                            JSON.stringify(announcements)
+
+                        );
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        errorBox.textContent =
+                            "Unable to save announcement. Please try again.";
+
+                        errorBox.hidden = false;
+
+                        return;
+
+                    }
+
+                    closeCourseAnnouncement();
+
+                    renderCourseAnnouncements();
+
+                    showToast("Announcement saved successfully!");
+
+                }
+            );
+
+
+            /* SYNC DATA BETWEEN BROWSER TABS */
+
+            window.addEventListener("storage", event => {
+
+                if (!currentCourse) return;
+
+                if (
+
+                    event.key === TC_ANNOUNCEMENTS_KEY &&
+
+                    tcActiveCourseTab === "announcements"
+
+                ) {
+
+                    renderCourseAnnouncements();
+
+                }
+
+                if (
+
+                    event.key === TC_NOTIFICATIONS_KEY &&
+
+                    tcActiveCourseTab === "notifications"
+
+                ) {
+
+                    renderCourseNotifications();
+
+                }
+
+            });
+
+            initialize();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
